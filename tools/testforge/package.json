@@ -1,0 +1,7 @@
+{
+  "name": "@machina-tools/testforge",
+  "version": "1.0.0",
+  "description": "Prompt generator for bootstrapping end-to-end test suites — describe a target app, get a self-contained prompt that instructs Claude/Codex to build a Playwright-based test harness with local runner UI.",
+  "keywords": ["testing", "e2e", "playwright", "prompt-engineering", "ai", "test-generation"],
+  "license": "MIT"
+}

@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestForge — Bootstrap E2E test suites from a prompt · Machina</title>
+  <meta name="description" content="Describe a target app, get a self-contained prompt that instructs Claude Code or Codex to build a Playwright-based E2E test harness with local runner UI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080e;
+      --bg2: #0c0d16;
+      --surface: #111220;
+      --surface2: #181930;
+      --surface3: #1e2038;
+      --border: #1f2040;
+      --border-strong: #2a2d50;
+      --teal: #00c8e0;
+      --teal-dim: #009bb0;
+      --teal-glow: rgba(0,200,224,.15);
+      --purple: #7c3aed;
+      --purple-glow: rgba(124,58,237,.15);
+      --text: #f0f4ff;
+      --text-dim: #8899bb;
+      --text-muted: #4a5a7a;
+      --red: #f87171;
+      --yellow: #fbbf24;
+      --green: #4ade80;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 32px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+    header::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--purple) 100%);
+      opacity: 0.35;
+    }
+    .logo {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--teal);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--text); }
+    .tagline {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+    .back-link {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .back-link:hover { color: var(--teal); }
+
+    /* ── Layout ────────────────────────────────────────── */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+      min-height: calc(100vh - 62px);
+    }
+    .form-pane {
+      padding: 28px 32px 60px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+    }
+    .output-pane {
+      padding: 28px 32px 60px;
+      background: var(--bg2);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 62px;
+      max-height: calc(100vh - 62px);
+    }
+    @media (max-width: 1100px) {
+      main { grid-template-columns: 1fr; }
+      .output-pane { position: static; max-height: none; }
+    }
+
+    /* ── Sections ─────────────────────────────────────── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-num {
+      background: var(--teal-glow);
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .section-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .section-desc {
+      color: var(--text-dim);
+      font-size: 12px;
+      margin-left: auto;
+    }
+    .section-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── Fields ────────────────────────────────────────── */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    label .req { color: var(--red); margin-left: 2px; }
+    label .opt { color: var(--text-muted); font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 4px; }
+    input[type=text], input[type=url], input[type=number], input[type=password], select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 13px;
+      transition: border-color .15s, box-shadow .15s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-glow);
+    }
+    textarea {
+      resize: vertical;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      min-height: 90px;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── Tabs ─────────────────────────────────────────── */
+    .tabs {
+      display: flex;
+      gap: 2px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 4px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--text-dim);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px 6px 0 0;
+      transition: all .15s;
+      position: relative;
+      top: 1px;
+    }
+    .tab:hover { color: var(--text); background: var(--surface2); }
+    .tab.active {
+      color: var(--teal);
+      background: var(--bg);
+      border-color: var(--border-strong);
+      border-bottom-color: var(--bg);
+    }
+    .tab-panel { display: none; padding-top: 6px; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 14px; }
+
+    /* ── User cards (existing users) ──────────────────── */
+    .users-list { display: flex; flex-direction: column; gap: 10px; }
+    .user-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .user-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .user-card-title {
+      font-size: 12px;
+      color: var(--teal);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+    .user-card .btn-icon { margin-left: auto; }
+    .user-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .user-card textarea { min-height: 60px; }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-dim);
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all .15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-icon:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+    .btn-add {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      color: var(--teal);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: var(--sans);
+      font-weight: 600;
+    }
+    .btn-add:hover { border-color: var(--teal); background: var(--teal-glow); }
+
+    /* ── Radio groups ─────────────────────────────────── */
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .radio-option {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+      position: relative;
+      transition: all .15s;
+    }
+    .radio-option:hover { border-color: var(--teal-dim); }
+    .radio-option input { position: absolute; opacity: 0; }
+    .radio-option.active {
+      border-color: var(--teal);
+      background: var(--teal-glow);
+    }
+    .radio-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .radio-desc {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.35;
+    }
+
+    /* ── Drop zone ────────────────────────────────────── */
+    .dropzone {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--text-dim);
+      font-size: 12.5px;
+    }
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--teal);
+      background: var(--teal-glow);
+      color: var(--teal);
+    }
+    .dropzone strong { color: var(--teal); font-weight: 600; }
+    .dropzone input[type=file] { display: none; }
+
+    .file-list { display: flex; flex-direction: column; gap: 6px; }
+    .file-item {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .file-item-row { display: flex; align-items: center; gap: 10px; }
+    .file-item .file-name { font-family: var(--mono); color: var(--text); flex: 1; word-break: break-all; }
+    .file-item .file-size { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+    .file-item .file-status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .file-item .file-status.ok { background: rgba(74,222,128,0.15); color: var(--green); }
+    .file-item .file-status.skip { background: rgba(251,191,36,0.15); color: var(--yellow); }
+    .file-item .file-path-input {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 6px 10px;
+    }
+    .file-item .file-path-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: var(--sans);
+    }
+
+    /* ── Output pane ──────────────────────────────────── */
+    .output-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .output-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .char-count {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .output-box {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-dim);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 400px;
+      max-height: calc(100vh - 220px);
+    }
+    .output-box.placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      text-align: center;
+      padding: 40px;
+    }
+    .output-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dim));
+      color: var(--bg);
+      flex: 1;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { color: var(--red); border-color: var(--red); }
+
+    /* ── Toast ─────────────────────────────────────────── */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+    }
+    .toast {
+      background: var(--surface2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      animation: slideIn .2s ease-out;
+    }
+    .toast.success { border-color: var(--green); color: var(--green); }
+    .toast.error { border-color: var(--red); color: var(--red); }
+    .toast.info { border-color: var(--teal); color: var(--teal); }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ── Warning banner ────────────────────────────────── */
+    .warning {
+      background: rgba(251,191,36,0.08);
+      border-left: 3px solid var(--yellow);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #d4a417;
+      line-height: 1.5;
+    }
+    .warning code {
+      background: rgba(251,191,36,0.15);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .note-info {
+      background: var(--teal-glow);
+      border-left: 3px solid var(--teal);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--teal);
+      line-height: 1.5;
+    }
+
+    /* ── Info box ──────────────────────────────────────── */
+    .info-box {
+      background: var(--teal-glow);
+      border-left: 3px solid var(--teal);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 20px;
+    }
+    .info-box h3 {
+      font-size: 13px;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .info-box p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* ── Scrollbar ─────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--teal-dim); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Test<span>Forge</span></div>
+  <div class="tagline">Bootstrap E2E test suites from a prompt</div>
+  <a href="/" class="back-link">← machina.chat</a>
+</header>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════════════════ FORM PANE -->
+  <div class="form-pane">
+
+    <div class="info-box">
+      <h3>How it works</h3>
+      <p>Fill in what you know about the app you want to test. TestForge generates a self-contained prompt that instructs an AI coding agent (Claude Code, Codex, Cursor) to explore your target with Playwright, then scaffold a local test harness with a runner UI — Node server, SSE-streamed logs, phase-by-phase execution.</p>
+    </div>
+
+    <!-- ── Section 1: Target ─────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Target project</span>
+        <span class="section-desc">what you want to test</span>
+      </div>
+      <div class="section-body">
+
+        <div class="field-row">
+          <div class="field">
+            <label>Project name <span class="req">*</span></label>
+            <input type="text" id="f-name" placeholder="e.g. myapp-e2e" required>
+            <span class="hint">Short slug — used for folder name and output artifacts.</span>
+          </div>
+          <div class="field">
+            <label>Target base URL <span class="req">*</span></label>
+            <input type="url" id="f-url" placeholder="https://example.com/app" required>
+            <span class="hint">The URL where the target app is running.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Tech stack</label>
+            <select id="f-stack">
+              <option value="auto">Auto-detect (recon phase)</option>
+              <option value="joomla-fabrik">Joomla + Fabrik</option>
+              <option value="wordpress">WordPress</option>
+              <option value="laravel">Laravel (PHP)</option>
+              <option value="symfony">Symfony (PHP)</option>
+              <option value="php-generic">PHP generic</option>
+              <option value="django">Django (Python)</option>
+              <option value="flask">Flask (Python)</option>
+              <option value="python-generic">Python generic</option>
+              <option value="spring">Spring / Java EE</option>
+              <option value="jsf">JSF / PrimeFaces (Java)</option>
+              <option value="dotnet">ASP.NET / .NET</option>
+              <option value="rails">Ruby on Rails</option>
+              <option value="express">Node / Express</option>
+              <option value="nextjs">Next.js</option>
+              <option value="react-spa">React SPA (CSR)</option>
+              <option value="vue-spa">Vue SPA (CSR)</option>
+              <option value="angular">Angular</option>
+              <option value="static">Static HTML</option>
+              <option value="other">Other / unknown</option>
+            </select>
+            <span class="hint">Guides the AI on framework-specific auth patterns and selectors.</span>
+          </div>
+          <div class="field">
+            <label>UI language</label>
+            <select id="f-lang">
+              <option value="en">English</option>
+              <option value="it" selected>Italian</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="pt">Portuguese</option>
+              <option value="other">Other / mixed</option>
+            </select>
+            <span class="hint">Text-based selectors depend on this (e.g. buttons labeled "Salva" vs "Save").</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Local source code path <span class="opt">(optional but recommended)</span></label>
+          <input type="text" id="f-src" placeholder="/home/user/projects/app-source">
+          <span class="hint">If provided, the AI can read schema, routes, env/config files (including DB credentials to create test users automatically). Leave empty for black-box testing.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Section 2: Roles & users — TABS ──────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Roles &amp; users</span>
+        <span class="section-desc">who plays each phase</span>
+      </div>
+      <div class="section-body">
+
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="existing" onclick="switchTab('existing')">Use existing users</button>
+          <button type="button" class="tab" data-tab="create" onclick="switchTab('create')">Let AI create users</button>
+          <button type="button" class="tab" data-tab="other" onclick="switchTab('other')">Other / paste raw</button>
+        </div>
+
+        <!-- Tab A: existing users -->
+        <div class="tab-panel active" id="tab-existing">
+          <div class="warning">
+            <strong>Note:</strong> credentials you enter here are embedded in the generated prompt. If your security policy forbids that, use placeholders like <code>$TEST_PWD</code> and set them as env vars — the AI will be instructed to read from environment.
+          </div>
+
+          <div class="field">
+            <label>Existing test users</label>
+            <div class="users-list" id="users-list"></div>
+            <button type="button" class="btn-add" onclick="addUser()">+ Add user</button>
+            <span class="hint">Add one entry per user account you already have on the target. The notes field explains what the user is/does — role, permissions, workflow steps, edge cases — and is inserted verbatim into the prompt.</span>
+          </div>
+        </div>
+
+        <!-- Tab B: let AI create users -->
+        <div class="tab-panel" id="tab-create">
+          <div class="note-info" id="create-src-hint">
+            <strong>Recommended:</strong> if you provided a source code path in Section 01, the AI will read the app's <code>.env</code> / config files, connect to the database, inspect the roles/permissions tables, and create one test user per role automatically.
+          </div>
+
+          <div class="warning" id="create-no-src-warning" style="display:none">
+            <strong>No source code path provided.</strong> Without access to the app's config, the AI cannot discover the DB automatically. Either add a source path in Section 01, or provide DB credentials below so the AI can connect and create users on its own.
+          </div>
+
+          <div class="field">
+            <label>Database access <span class="opt">(fill only if source code is unavailable)</span></label>
+            <div class="field-row">
+              <div class="field">
+                <input type="text" id="f-db-host" placeholder="Host (e.g. 127.0.0.1 or via SSH tunnel)">
+              </div>
+              <div class="field">
+                <input type="text" id="f-db-port" placeholder="Port (e.g. 3306)">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <input type="text" id="f-db-name" placeholder="Database name">
+              </div>
+              <div class="field">
+                <input type="text" id="f-db-prefix" placeholder="Table prefix (optional, e.g. wp_)">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <input type="text" id="f-db-user" placeholder="DB username">
+              </div>
+              <div class="field">
+                <input type="password" id="f-db-pass" placeholder="DB password">
+              </div>
+            </div>
+            <div class="field">
+              <input type="text" id="f-db-ssh" placeholder="SSH tunnel command (optional, e.g. root@host)">
+            </div>
+            <span class="hint">The AI will use these to run introspection queries and CREATE test users. Password is included in the prompt — treat the prompt as sensitive.</span>
+          </div>
+
+          <div class="field">
+            <label>Roles the AI should create <span class="opt">(optional — leave empty to let AI deduce)</span></label>
+            <textarea id="f-roles-list" placeholder="One per line, or leave empty. Example:
+proponent — can create and submit requests
+inspector — can review and approve requests
+admin — can manage everything"></textarea>
+            <span class="hint">If you already know the role names, list them. Otherwise the AI will infer them from the DB/permissions structure.</span>
+          </div>
+        </div>
+
+        <!-- Tab C: paste raw user data -->
+        <div class="tab-panel" id="tab-other">
+          <div class="note-info">
+            Paste anything about users and credentials here — a table copied from a spreadsheet, a chat message, a list of accounts. The AI will parse it, deduce which user plays which role, and use them.
+          </div>
+
+          <div class="field">
+            <label>Raw user data</label>
+            <textarea id="f-users-raw" rows="10" placeholder="Paste user table, credentials list, or any free-form notes about accounts. Example:
+
+Username           Group           Active
+test_editor        Editors         ✓
+test_submitter     Submitters      ✓
+test_admin         Admins          ✓
+...
+
+Password for all: SharedPwd2026!"></textarea>
+            <span class="hint">Included verbatim in the prompt. The AI is instructed to parse it, map users → roles, and reference them by username in the test harness. Treat the prompt as sensitive if it contains real passwords.</span>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px">
+          <label>Authentication notes <span class="opt">(optional)</span></label>
+          <textarea id="f-auth" placeholder="E.g. login form at /login with username+password. CSRF token in meta[name=csrf]. Session cookie is 'app_session'. SSO via SAML (skip). MFA disabled in test env."></textarea>
+          <span class="hint">Anything non-obvious about how users authenticate. Skip if standard form login.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Section 3: Workflow ──────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Workflow to test</span>
+        <span class="section-desc">what happens end-to-end</span>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>Workflow description <span class="req">*</span></label>
+          <textarea id="f-workflow" rows="8" placeholder="Describe in plain language the end-to-end scenario. Example:
+
+The user logs in and creates a new request, filling in details and uploading a PDF. Once submitted, an administrator sees it in their dashboard and assigns it to an inspector. The inspector reviews documents, may request integrations, and finally issues a decision that closes the workflow.
+
+Bonus: mention edge cases (permission denied for wrong role, mandatory fields, etc.)"></textarea>
+          <span class="hint">The AI will decompose this into numbered phases automatically. Be specific about state transitions and role handoffs.</span>
+        </div>
+
+        <div class="field">
+          <label>Reference documents <span class="opt">(optional — drop files or paste paths)</span></label>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('doc-input').click()">
+            <strong>Drop files here</strong> or click to browse
+            <input type="file" id="doc-input" multiple>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Text files (.md, .txt, .json, .yaml, .csv, .xml, .html) are read and embedded in the prompt. Binary files (.pdf, .docx) are referenced by name — the AI will read them from your project if you also list their local path below.</div>
+          </div>
+          <div class="file-list" id="file-list"></div>
+          <textarea id="f-doc-paths" placeholder="Additional file paths or URLs the AI should read (one per line):
+/home/user/project/spec.pdf
+/home/user/project/CHANGELOG.md
+https://example.com/api-docs.html"></textarea>
+          <span class="hint">Any document that describes workflows, requirements, changes, features, business rules, or design decisions — operational workflows, functional specs, project docs, recent modifications, anything.</span>
+        </div>
+
+        <div class="field">
+          <label>Include a "negative path" phase?</label>
+          <select id="f-negative">
+            <option value="yes">Yes — test that unauthorized users are blocked</option>
+            <option value="no">No</option>
+          </select>
+          <span class="hint">Recommended: catches permission regressions.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Section 4: Output ────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Output</span>
+        <span class="section-desc">where the harness lives</span>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>Project directory <span class="req">*</span></label>
+          <input type="text" id="f-dir" placeholder="/home/user/tests/myapp-e2e" required>
+          <span class="hint">Where the AI will scaffold the test harness. Everything else (port, report format, output filenames) is decided later in the generated runner UI.</span>
+        </div>
+
+        <div class="field">
+          <label>Notes for this section <span class="opt">(optional)</span></label>
+          <textarea id="f-output-notes" placeholder="Any preference about how the harness is organized. E.g. 'use port 4131 instead of default', 'skip DOCX report — HTML report only', 'name the runner UI section for our internal branding', 'keep screenshots in /var/log/e2e'."></textarea>
+          <span class="hint">Free-form. Overrides defaults on port, report format, screenshot location, etc.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Section 5: Advanced ──────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-title">Advanced</span>
+        <span class="section-desc">optional prompt tuning</span>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>Target AI agent <span class="opt">(optional — tunes tool hints in the prompt)</span></label>
+          <select id="f-agent">
+            <option value="">Generic — works with any coding agent</option>
+            <option value="claude-code">Claude Code (Anthropic CLI)</option>
+            <option value="codex">Codex CLI (OpenAI)</option>
+            <option value="cursor">Cursor / Windsurf</option>
+            <option value="aider">Aider</option>
+          </select>
+          <span class="hint">Leave blank for a portable prompt. Pick an agent only if you want agent-specific tool hints (bash, MCP browsers, file editing conventions).</span>
+        </div>
+
+        <div class="field">
+          <label>Extra constraints or notes <span class="opt">(optional)</span></label>
+          <textarea id="f-notes" placeholder="E.g. use TypeScript instead of plain JS. Prefer selectors with data-testid. VPN required to reach the target. Runs must complete under 5 minutes."></textarea>
+          <span class="hint">Anything that should shape the AI's decisions but doesn't fit above.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /form-pane -->
+
+  <!-- ═══════════════════════════════════════════════════════ OUTPUT PANE -->
+  <div class="output-pane">
+    <div class="output-header">
+      <h2>Generated prompt</h2>
+      <span class="char-count" id="char-count">0 chars</span>
+    </div>
+
+    <div class="output-box placeholder" id="output-box">
+      Fill the form on the left and click <strong style="color: var(--teal); margin: 0 4px;">Generate prompt</strong> to produce a self-contained instruction set for your AI agent.
+    </div>
+
+    <div class="output-actions">
+      <button class="btn btn-primary" id="btn-generate" onclick="generate()">Generate prompt</button>
+      <button class="btn btn-secondary" onclick="copyPrompt()">Copy</button>
+      <button class="btn btn-secondary" onclick="downloadPrompt()">Download .md</button>
+      <button class="btn btn-ghost" onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════ State
+const state = {
+  activeTab: 'existing',
+  users: [
+    { username: '', password: '', notes: '' },
+  ],
+  uploadedFiles: [],  // { name, size, type, content|null, embedded: bool }
+};
+
+// ═══════════════════════════════════════════════════════ Tabs
+function switchTab(name) {
+  state.activeTab = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}
+
+// ═══════════════════════════════════════════════════════ Existing users
+function renderUsers() {
+  const list = document.getElementById('users-list');
+  list.innerHTML = '';
+  state.users.forEach((u, i) => {
+    const card = document.createElement('div');
+    card.className = 'user-card';
+    card.innerHTML = `
+      <div class="user-card-header">
+        <span class="user-card-title">user #${i + 1}</span>
+        <button type="button" class="btn-icon" onclick="removeUser(${i})" title="Remove user">×</button>
+      </div>
+      <div class="user-fields">
+        <input type="text" placeholder="username" value="${escapeHtml(u.username)}" data-uf="username" data-idx="${i}">
+        <input type="text" placeholder="password (or $ENV_VAR)" value="${escapeHtml(u.password)}" data-uf="password" data-idx="${i}">
+      </div>
+      <textarea placeholder="Notes for this user — what role, what permissions, what they do in the workflow, edge cases they trigger, etc. This text is inserted verbatim into the prompt." data-uf="notes" data-idx="${i}">${escapeHtml(u.notes)}</textarea>
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('[data-uf]').forEach(el => {
+    el.addEventListener('input', (e) => {
+      const idx = +e.target.dataset.idx;
+      const fld = e.target.dataset.uf;
+      state.users[idx][fld] = e.target.value;
+    });
+  });
+}
+function addUser() {
+  state.users.push({ username: '', password: '', notes: '' });
+  renderUsers();
+}
+function removeUser(i) {
+  state.users.splice(i, 1);
+  if (state.users.length === 0) state.users.push({ username: '', password: '', notes: '' });
+  renderUsers();
+}
+
+// ═══════════════════════════════════════════════════════ Source path → toggle create-users hint
+function updateCreateHint() {
+  const hasSrc = !!document.getElementById('f-src').value.trim();
+  document.getElementById('create-src-hint').style.display = hasSrc ? '' : 'none';
+  document.getElementById('create-no-src-warning').style.display = hasSrc ? 'none' : '';
+}
+
+// ═══════════════════════════════════════════════════════ File upload
+const TEXT_EXTENSIONS = ['md','txt','json','yaml','yml','csv','xml','html','htm','log','ini','conf','cfg','env','sql','sh','py','js','ts','php','rb','java','go','rs'];
+const MAX_EMBED_SIZE = 100 * 1024; // 100 KB per file
+
+function isTextFile(filename) {
+  const ext = filename.split('.').pop().toLowerCase();
+  return TEXT_EXTENSIONS.includes(ext);
+}
+
+function handleFiles(fileList) {
+  Array.from(fileList).forEach(file => {
+    const entry = { name: file.name, size: file.size, type: file.type, content: null, embedded: false, absPath: '' };
+    if (isTextFile(file.name) && file.size <= MAX_EMBED_SIZE) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        entry.content = reader.result;
+        entry.embedded = true;
+        renderFiles();
+      };
+      reader.readAsText(file);
+    }
+    state.uploadedFiles.push(entry);
+  });
+  renderFiles();
+}
+
+function renderFiles() {
+  const list = document.getElementById('file-list');
+  list.innerHTML = '';
+  state.uploadedFiles.forEach((f, i) => {
+    const row = document.createElement('div');
+    row.className = 'file-item';
+    const kb = (f.size / 1024).toFixed(1);
+    const status = f.embedded
+      ? '<span class="file-status ok">embedded</span>'
+      : '<span class="file-status skip">needs path</span>';
+
+    // Header row (name, size, status, remove)
+    let inner = `
+      <div class="file-item-row">
+        <span class="file-name">${escapeHtml(f.name)}</span>
+        <span class="file-size">${kb} KB</span>
+        ${status}
+        <button type="button" class="btn-icon" onclick="removeFile(${i})" title="Remove">×</button>
+      </div>
+    `;
+
+    // For non-embedded (binary) files: input for absolute path
+    if (!f.embedded) {
+      inner += `
+        <input type="text" class="file-path-input" placeholder="Absolute local path to this file — e.g. /home/user/docs/${escapeHtml(f.name)}"
+               value="${escapeHtml(f.absPath || '')}" data-file-idx="${i}">
+        <span class="file-path-hint">Browsers cannot read the local path automatically. Paste it here so the AI can open the file.</span>
+      `;
+    }
+
+    row.innerHTML = inner;
+    list.appendChild(row);
+  });
+
+  // Wire up path inputs
+  list.querySelectorAll('.file-path-input').forEach(inp => {
+    inp.addEventListener('input', (e) => {
+      const idx = +e.target.dataset.fileIdx;
+      state.uploadedFiles[idx].absPath = e.target.value;
+    });
+  });
+}
+
+function removeFile(i) {
+  state.uploadedFiles.splice(i, 1);
+  renderFiles();
+}
+
+// ═══════════════════════════════════════════════════════ Radio groups (advanced only — kept for future use)
+document.querySelectorAll('.radio-option input').forEach(inp => {
+  inp.addEventListener('change', (e) => {
+    const group = e.target.name;
+    document.querySelectorAll(`input[name="${group}"]`).forEach(r => {
+      r.closest('.radio-option').classList.toggle('active', r.checked);
+    });
+  });
+});
+
+// ═══════════════════════════════════════════════════════ Helpers
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+function val(id) { return document.getElementById(id).value.trim(); }
+function toast(msg, type) {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type || 'info'}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+// ═══════════════════════════════════════════════════════ Stack-specific hints
+const STACK_HINTS = {
+  'auto': `The stack is unknown. Begin with a recon step: view the page source, inspect response headers (X-Powered-By, Server), look for framework fingerprints in HTML/JS bundles (Joomla generator meta, wp-content paths, __NEXT_DATA__ script tag, ng-version attribute, Laravel CSRF meta, Django csrfmiddlewaretoken input, etc.). Document what you find in \`docs/recon.md\` before scaffolding.`,
+
+  'joomla-fabrik': `Stack: Joomla + Fabrik.
+- Login endpoint: \`index.php?option=com_users&view=login\` or a com_users form; session cookie is a hash-named PHPSESSID.
+- CSRF: hidden field with name matching \`[a-f0-9]{32}\` and value 1.
+- Fabrik forms: URLs like \`index.php?option=com_fabrik&view=form&formid=<N>\`. Fields have auto-generated IDs like \`<table>___<column>\`. Prefer text-based selectors (labels) over IDs.
+- Fabrik lists: \`index.php?option=com_fabrik&view=list&listid=<N>\`. Ajax pagination.
+- PHP Debug Bar may float over content — hide it via \`page.addStyleTag({content: '.phpdebugbar{display:none!important}'})\`.
+- Wait for Fabrik ajax: watch for \`.fabrikLoading\` to disappear or use \`page.waitForResponse(r => r.url().includes('fabrik'))\`.`,
+
+  'wordpress': `Stack: WordPress.
+- Login at \`/wp-login.php\`. Fields \`log\` and \`pwd\`. Nonce field \`_wpnonce\`.
+- Admin dashboard: \`/wp-admin/\`. REST API at \`/wp-json/wp/v2/\`.
+- Content types: posts, pages, custom post types. Use \`data-title\` or CSS classes with post ID.
+- Common plugins to detect: WooCommerce, ACF, Elementor. Adjust selectors accordingly.`,
+
+  'laravel': `Stack: Laravel.
+- CSRF: meta tag \`<meta name="csrf-token">\` or hidden \`_token\` input.
+- Session cookie name matches app name in lowercase (from \`.env APP_NAME\`).
+- Livewire/Inertia — if present, watch for \`wire:*\` attributes or \`data-page\` script tag.
+- If source code is provided, read \`routes/web.php\` and \`app/Http/Controllers/\` to map URLs.`,
+
+  'symfony': `Stack: Symfony.
+- Login form typically at \`/login\`. Fields \`_username\`, \`_password\`, CSRF \`_csrf_token\`.
+- Twig templates — if source is provided, read \`templates/\` for form field names.
+- Doctrine forms may use \`form_<name>_<field>\` naming.
+- Symfony debug toolbar — hide with \`.sf-toolbar { display: none !important }\`.`,
+
+  'php-generic': `Stack: PHP (generic).
+- No opinion on framework. Do a recon step: check for framework fingerprints in HTML source.
+- If unknown, treat as raw PHP: forms POST to same URL, sessions via PHPSESSID cookie, minimal CSRF.`,
+
+  'django': `Stack: Django.
+- CSRF: input \`csrfmiddlewaretoken\` in every form. Must be included in POST body.
+- Login at \`/accounts/login/\` (django.contrib.auth) or custom URL.
+- Admin at \`/admin/\`. Django Debug Toolbar (djdt) — hide with \`#djDebug{display:none}\`.
+- Session cookie: \`sessionid\`.`,
+
+  'flask': `Stack: Flask.
+- Session cookie: usually \`session\`, signed with SECRET_KEY.
+- CSRF: only if Flask-WTF is used. Look for \`csrf_token\` input.
+- Routes vary — read source \`app.py\` or \`routes/\` if available.`,
+
+  'python-generic': `Stack: Python (generic).
+- Do a recon step to identify the actual framework (Flask, Django, FastAPI, etc.).
+- Fingerprints: response header \`Server: Werkzeug\` (Flask), \`csrfmiddlewaretoken\` (Django), OpenAPI at \`/docs\` (FastAPI).`,
+
+  'spring': `Stack: Spring / Java EE.
+- CSRF: \`X-XSRF-TOKEN\` header derived from cookie, or \`_csrf\` hidden field.
+- Login at \`/login\` (Spring Security default) with fields \`username\`, \`password\`.
+- Session: \`JSESSIONID\` cookie.
+- If Thymeleaf, field names come from model attribute paths (e.g. \`user.email\`).`,
+
+  'jsf': `Stack: JSF / PrimeFaces.
+- Component IDs are prefixed (e.g. \`form:field\`). Colons in IDs — escape with \`\\\\:\` in CSS selectors.
+- ViewState: hidden \`javax.faces.ViewState\` field, must be sent on every POST.
+- Ajax requests via \`primefaces.PrimeFaces.ab()\`. Wait for \`.ui-blockui\` to disappear.
+- Selectors: prefer text-based (\`button:has-text('Salva')\`) since IDs are unstable.`,
+
+  'dotnet': `Stack: ASP.NET / .NET.
+- CSRF: \`__RequestVerificationToken\` hidden field.
+- Session/auth cookie: \`.AspNetCore.Session\`, \`.AspNetCore.Identity.Application\`.
+- Razor pages use \`asp-*\` attributes at compile-time only.
+- Blazor Server — watch for SignalR reconnection, wait for \`document.querySelector('.blazor-error-boundary')\` to remain hidden.`,
+
+  'rails': `Stack: Ruby on Rails.
+- CSRF: \`<meta name="csrf-token">\` and hidden \`authenticity_token\`.
+- Login typically via Devise: form at \`/users/sign_in\`, fields \`user[email]\`, \`user[password]\`.
+- Turbo/Hotwire — pages use turbo-frames. Wait for \`turbo-frame\` to be loaded, not just navigation complete.`,
+
+  'express': `Stack: Node / Express.
+- No conventions — read source to find routes.
+- CSRF: only if middleware like \`csurf\` is used.
+- Session: check \`connect.sid\` cookie (express-session default) or JWT in localStorage/header.`,
+
+  'nextjs': `Stack: Next.js.
+- App may be SSR (pages/), RSC (app/), or CSR. Detect \`__NEXT_DATA__\` script tag for pages router or streaming markers for RSC.
+- API routes at \`/api/*\`. Auth often via NextAuth (\`/api/auth/*\`) or Clerk/Auth0.
+- Client-side navigation — use \`page.waitForURL()\` and check for content, not just URL changes.`,
+
+  'react-spa': `Stack: React SPA (client-rendered).
+- Routing is client-side (React Router / TanStack Router). Initial HTML is empty — always \`waitForSelector\` for the actual content.
+- No \`data-testid\` guaranteed — inspect the app and prefer role-based Playwright locators: \`page.getByRole('button', { name: /save/i })\`.
+- Auth typically via token in localStorage or cookie; login endpoint is API-based, not form-based.
+- Wait for network idle after navigation before asserting.`,
+
+  'vue-spa': `Stack: Vue SPA.
+- Same considerations as React SPA. Vue Router client-side.
+- If Vuetify or Element Plus, components have class prefixes (\`.v-btn\`, \`.el-button\`) — use those + text as selectors.`,
+
+  'angular': `Stack: Angular.
+- Look for \`ng-version\` attribute on \`<app-root>\`.
+- Directives \`*ngIf\`, \`*ngFor\` — content appears async. Always wait for expected content.
+- Reactive forms — inputs have \`formcontrolname\` attribute. Use \`page.locator('input[formcontrolname="email"]')\`.`,
+
+  'static': `Stack: Static HTML.
+- No auth, no forms typically. Test navigation, visible content, and any JavaScript-driven behaviors.
+- If forms exist, they POST to an external service or use client-side JS handlers.`,
+
+  'other': `Stack: unknown / custom.
+- Start with a full recon step. Read the HTML source, headers, cookies. Try opening the site with Playwright in headed mode and inspect the DOM structure.`,
+};
+
+// ═══════════════════════════════════════════════════════ Agent-specific hints
+const AGENT_HINTS = {
+  '': `You are a capable coding agent with file-editing and shell-execution abilities. Use whatever tools you have to explore the target, edit files, and validate your work. If you lack a tool for a step, describe what the user should do manually and continue.`,
+  'claude-code': `You are running as Claude Code (Anthropic's CLI). You have bash, file editing, and can install Playwright via npm. If MCP browser servers are available (playwright MCP, chrome-devtools MCP), use them for the exploratory recon. Use TaskCreate/TaskUpdate to plan your steps. Always verify with concrete evidence (curl, file diff, one full test run) before declaring a step complete.`,
+  'codex': `You are running as OpenAI Codex CLI. You have bash and file editing. Install Playwright via \`npm install playwright && npx playwright install chromium\`. Use plain \`node\` scripts unless the user asks otherwise.`,
+  'cursor': `You are running inside Cursor / Windsurf. The user pastes this in the composer. You can edit files across the workspace. Batch related edits when possible.`,
+  'aider': `You are running as Aider. Edits happen via search/replace blocks. Keep patches small and focused so each block applies cleanly.`,
+};
+
+// ═══════════════════════════════════════════════════════ Prompt builder
+function buildPrompt() {
+  const name = val('f-name') || 'myapp-e2e';
+  const url = val('f-url');
+  const stack = val('f-stack');
+  const lang = val('f-lang');
+  const src = val('f-src');
+  const auth = val('f-auth');
+  const workflow = val('f-workflow');
+  const negative = val('f-negative');
+  const dir = val('f-dir') || `~/tests/${name}`;
+  const outputNotes = val('f-output-notes');
+  const agent = val('f-agent');
+  const notes = val('f-notes');
+
+  const stackHint = STACK_HINTS[stack] || STACK_HINTS.other;
+  const agentHint = AGENT_HINTS[agent] || AGENT_HINTS[''];
+  const userMode = state.activeTab;  // 'existing' or 'create'
+  const usersClean = state.users.filter(u => u.username.trim() || u.notes.trim());
+
+  // Reference documents block
+  const docPaths = val('f-doc-paths');
+  const docPathsList = docPaths.split('\n').map(l => l.trim()).filter(Boolean);
+  const embeddedFiles = state.uploadedFiles.filter(f => f.embedded && f.content);
+  const referencedFiles = state.uploadedFiles.filter(f => !f.embedded);
+
+  // ─── Prompt template ───
+  let p = `# TestForge — E2E Test Suite Bootstrap Prompt
+
+## Context
+
+You are about to build an **end-to-end test harness** for a running web application. This prompt gives you the full specification. Work autonomously, but stop and ask if you hit a blocker that requires a decision from the user.
+
+**Target project:** \`${name}\`
+**Target base URL:** ${url || '(not specified — ask the user)'}
+**UI language:** ${lang}
+**Test project directory:** \`${dir}\`
+
+${agentHint}
+
+---
+
+## Deliverable
+
+A self-contained test harness at \`${dir}\` with this structure:
+
+\`\`\`
+${dir}/
+├── server.js               ← Node HTTP server, SSE stream, local runner
+├── start.sh                ← launches server + opens browser
+├── package.json            ← declares playwright dep + npm scripts
+├── public/
+│   └── index.html          ← runner UI: phase list, user selectors, terminal,
+│                             AND choice of test mode (test-only / test+report)
+│                             AND choice of report format + output path
+├── e2e/
+│   ├── e2e_main.js         ← Playwright test — orchestrates all phases
+│   ├── e2e_runner.js       ← patches e2e_main.js at runtime with UI args
+│   ├── phases/
+│   │   ├── phase1_<name>.js
+│   │   ├── phase2_<name>.js
+│   │   └── …               ← one file per phase, importable
+│   ├── helpers/
+│   │   ├── utils.js        ← login/logout/screenshot/wait
+│   │   └── known_bugs.js   ← flaky selectors + workarounds found during recon
+│   └── fixtures/
+│       └── test_data.json  ← sample form values, PDFs to upload, etc.
+├── reporters/
+│   ├── docx.py             ← Word report generator (used if user selects DOCX mode)
+│   └── html.js             ← HTML report generator (fallback / preview)
+├── scripts/
+│   └── setup_users.sh      ← creates test users (if user opted to have you create them — see Roles section)
+├── docs/
+│   └── recon.md            ← YOUR recon findings — selectors, auth pattern, quirks
+├── .env.example            ← credentials as env vars (never commit real secrets)
+└── README.md               ← how to install, run, interpret output
+\`\`\`
+
+**Important:** the runner UI in \`public/index.html\` is where the *user* configures port, test mode (test-only vs test+report), report format (DOCX / HTML / JSON), and output paths at run time. Do **NOT** hardcode these — they are UI-driven decisions, not scaffold-time decisions. Pick a sensible default port (3131) and let the user override in the UI.
+
+---
+
+## Architecture reference (AIUnitTest DNA)
+
+The harness follows a proven pattern. Replicate this architecture — do not invent a different one.
+
+### Node server (\`server.js\`) — ~200 lines
+
+Responsibilities:
+
+1. Serve static files from \`public/\`.
+2. \`POST /api/run\` — accepts JSON \`{ phases, users, options }\`, spawns a bash wrapper that invokes Playwright, streams stdout/stderr over SSE.
+3. \`POST /api/stop\` — kills the running job.
+4. \`GET /api/stream\` — Server-Sent Events endpoint; broadcasts \`{ type, data }\` frames: \`status\`, \`start\`, \`stdout\`, \`stderr\`, \`end\`, \`stopped\`.
+5. \`GET /api/status\` — returns \`{ running: boolean, pid, startedAt, params }\`.
+6. State: a single global \`activeJob\` object; only one test may run at a time (return HTTP 409 on second attempt).
+
+Skeleton:
+
+\`\`\`js
+const http = require('http');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const PORT = process.env.PORT || 3131;
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+let activeJob = null;
+const sseClients = [];
+
+function broadcast(type, data) {
+  const msg = \`data: \${JSON.stringify({ type, data })}\\n\\n\`;
+  for (let i = sseClients.length - 1; i >= 0; i--) {
+    try { sseClients[i].write(msg); } catch(e) { sseClients.splice(i, 1); }
+  }
+}
+// … /api/stream, /api/run, /api/stop, /api/status handlers
+// … static file serving with MIME map
+// … server.listen(PORT, '127.0.0.1', …)
+\`\`\`
+
+### Runner UI (\`public/index.html\`) — single-file HTML+CSS+JS
+
+Layout: two columns.
+
+**Left column:**
+- Card "Test phases": grid of phase items, each with checkbox, number, name, role badge, description, step list, warnings for dependencies.
+- Card "Users by role": one \`<select>\` per role, populated with usernames from env or from the credentials list you were given.
+- Card "Run configuration": **port** input (default 3131), **test mode** toggle (test-only / test + report), **report format** dropdown (DOCX / HTML / JSON), **report output directory** input, **report filename** input, **headed / headless** toggle.
+
+**Right column (sticky):**
+- Run panel with Start / Stop buttons.
+- Terminal card: dark background (\`#1a1d21\`), monospace font, SSE-fed line stream with semantic coloring (green ✅/PASS, red ❌/errors, yellow ⚠️, blue for phase headers), status bar with elapsed time.
+
+**Style:**
+- CSS custom properties. Neutral palette with a single accent color — you may pick one that fits the target's brand if hinted, otherwise use teal (\`#00c8e0\`) on dark (\`#0f1117\`).
+- Cards with border-radius 10px, subtle shadows.
+- Responsive: collapse to single column below 960px.
+
+**JS:**
+- \`selectedPhases\` Set — tracks checked phases.
+- \`connectSSE()\` on load — reconnects on error.
+- \`runTest()\` — POST to \`/api/run\` with selected phases + user picks + run configuration.
+- \`appendLine(text, cls)\` — routes lines to the terminal with semantic coloring.
+
+### Playwright orchestration (\`e2e/e2e_main.js\`)
+
+- Reads env vars: usernames, passwords, base URL, screenshot dir.
+- Global \`REPORT\` object — accumulates phase results, screenshots, timings.
+- Per phase: try/catch around a phase function; on failure record the error and \`continue\` (do not \`throw\` — the whole run should complete).
+- Screenshots: numbered, full-page, saved under a timestamped directory.
+- After all phases: write \`REPORT.json\` next to screenshots. The report generators read it.
+- Helper \`hideDebugBar(page)\` — inject CSS to hide any framework debug bars (see stack hints).
+- Helper \`acceptCookies(page)\` — click cookie banner if present (multi-locale button texts).
+
+### Phase files (\`e2e/phases/phaseN_<slug>.js\`)
+
+Each phase exports an async function:
+
+\`\`\`js
+module.exports = async function phaseN({ page, users, report, screenshot, log }) {
+  log('▶ Phase N: <human name>');
+  await login(page, users.<role>);
+  await page.goto(\`\${BASE_URL}/…\`);
+  await screenshot('phaseN_step1', 'landing after login');
+  // …assertions…
+  report.phases.push({ id: N, status: 'ok', screenshots: [...], notes: '…' });
+};
+\`\`\`
+
+Rules: **each phase is idempotent when possible**, **produces at least 3 screenshots** (start, mid-action, end state), and **never throws** — errors are recorded to REPORT.
+
+### Bash wrapper (\`scripts/run_e2e_${name}.sh\`)
+
+Parses CLI args (\`--phases\`, \`--user-<name>\`, \`--headed\`, \`--test-only\`, \`--report-format\`, \`--report-out\`, \`--port\`), sets env vars, invokes:
+
+\`\`\`bash
+node e2e/e2e_runner.js
+# If report requested and format=docx: python3 reporters/docx.py …
+# If report requested and format=html: node reporters/html.js …
+\`\`\`
+
+### Report generators
+
+- \`reporters/docx.py\` uses \`python-docx\`. Loads \`REPORT.json\`, iterates phases, adds title, per-phase H2 with description, embedded screenshots, pass/fail badge. Requires \`pip install python-docx\` — document that in README.
+- \`reporters/html.js\` — pure Node, produces a self-contained \`.html\` with inlined base64 screenshots. No external deps.
+
+The user picks the format at run time from the runner UI; the wrapper invokes the right one.
+
+---
+
+## Target-specific specification
+
+### Stack
+
+${stackHint}
+
+### Number of phases
+
+**You decide.** Read the workflow description below and split it into as many phases as naturally emerge. Typical range: 5-15. Do not force a number — let the workflow dictate. Each phase must have exactly one role transition or one atomic user action. Document your phase breakdown at the top of \`docs/recon.md\` before you start writing code.
+
+### Authentication notes
+${auth || '(none provided — use the framework defaults from the stack hint above)'}
+
+`;
+
+  // ─── Users section: existing vs create vs other ───
+  if (userMode === 'other') {
+    const raw = val('f-users-raw');
+    p += `### Users to use — raw notes provided by the user
+
+The user pasted the following free-form notes about users and credentials. **Parse them, deduce which user plays which role in the workflow below, and use them.** Do not create new users. If the mapping is ambiguous, ask the user to confirm before scaffolding.
+
+\`\`\`
+${raw || '(the user selected this mode but left the notes empty — ask them for user data before proceeding)'}
+\`\`\`
+
+When you extract users from the notes above:
+1. Identify each username and its role/group.
+2. Identify the password(s) — often a single shared password stated once at the end.
+3. Add each user to \`.env\` with a clear variable name (e.g. \`USER_<ROLE>=<username>\`, \`PWD_<ROLE>=<password>\`).
+4. Populate the runner UI role selectors from these variables at server start-up.
+5. If a role in the workflow has no matching user in the notes, stop and ask the user before proceeding.
+
+`;
+  } else if (userMode === 'existing') {
+    p += `### Users to use — existing accounts
+
+You have been given the following existing user accounts on the target. Use them as-is. **Do not create new users.** If a role is not covered, ask the user before proceeding.
+
+`;
+    if (usersClean.length === 0) {
+      p += `_(no users listed — ask the user to provide them before scaffolding)_\n\n`;
+    } else {
+      usersClean.forEach((u, i) => {
+        p += `**User #${i + 1}**
+- Username: \`${u.username || '(not provided)'}\`
+- Password: ${u.password ? (u.password.startsWith('$') ? `read from env: \`${u.password}\`` : `\`${u.password}\``) : '(not provided — ask the user or read from env)'}
+- Notes: ${u.notes || '(no notes)'}
+
+`;
+      });
+    }
+    p += `Set these credentials in \`.env\` and reference them from the runner UI role selectors. Never commit \`.env\` — commit \`.env.example\` with placeholders only.
+
+`;
+  } else {
+    p += `### Users to use — you must create them
+
+The user did **not** provide existing accounts. You must create test users yourself. Follow this procedure:
+
+`;
+    if (src) {
+      p += `1. Read the source code at \`${src}\`.
+2. Locate the app's configuration file (\`.env\`, \`config.php\`, \`settings.py\`, \`application.yml\`, \`appsettings.json\`, etc.) and extract the database credentials.
+3. Connect to the database.
+4. Inspect the roles/permissions/user_group tables to identify what roles exist and what capabilities each role has.
+5. For each role relevant to the workflow, CREATE a test user. Naming convention: \`test_<role>_<timestamp>\` or similar — must not collide with existing users.
+6. Record the created credentials in \`.env\` (never commit) and \`.env.example\` with placeholders.
+7. Write \`scripts/setup_users.sh\` (or \`.py\` / \`.js\` as fits the stack) that re-creates these users idempotently — useful for CI or if the test DB is wiped.
+
+`;
+    } else {
+      const dbHost = val('f-db-host'), dbPort = val('f-db-port'), dbName = val('f-db-name'),
+            dbPrefix = val('f-db-prefix'), dbUser = val('f-db-user'), dbPass = val('f-db-pass'),
+            dbSsh = val('f-db-ssh');
+      p += `**No source code path was provided.** The user supplied DB access credentials directly:
+
+- Host: \`${dbHost || '(not provided)'}\`
+- Port: \`${dbPort || '(default for the DB engine)'}\`
+- Database: \`${dbName || '(not provided)'}\`
+- Table prefix: \`${dbPrefix || '(none)'}\`
+- User: \`${dbUser || '(not provided)'}\`
+- Password: ${dbPass ? `\`${dbPass}\` — **treat this prompt as sensitive**` : '(not provided — ask the user)'}
+- SSH tunnel: ${dbSsh ? `\`${dbSsh}\`` : '(not needed / direct connection)'}
+
+Use these to:
+1. Open a connection (via SSH tunnel first if provided).
+2. Inspect the roles/permissions tables. Common table names: \`users\`, \`roles\`, \`user_roles\`, \`groups\`, \`user_groups\`, \`permissions\`, \`role_permissions\`. Adjust for the stack.
+3. Identify each role's capabilities.
+4. CREATE one test user per role needed by the workflow. Naming: \`test_<role>_<timestamp>\`.
+5. Record credentials in \`.env\` (never commit).
+
+`;
+    }
+
+    const rolesList = val('f-roles-list');
+    if (rolesList) {
+      p += `**Roles the user has already identified** (create one test user per role):
+
+${rolesList.split('\n').filter(l => l.trim()).map(l => `- ${l.trim()}`).join('\n')}
+
+`;
+    } else {
+      p += `**Roles**: not pre-specified. Deduce them from the DB structure and the workflow description below.
+
+`;
+    }
+  }
+
+  p += `### Workflow to test
+
+${workflow || '(the user did not provide a workflow — ask them before scaffolding)'}
+
+${negative === 'yes' ? '\n**Include a negative-path phase**: at least one phase must attempt an action as an unauthorized role and assert that access is denied (403, redirect, or visible error message). This catches ACL regressions.\n' : ''}
+
+`;
+
+  // ─── Reference documents ───
+  if (embeddedFiles.length || referencedFiles.length || docPathsList.length) {
+    p += `### Reference documents
+
+Read these documents before scaffolding. They contain domain knowledge (workflows, requirements, business rules, recent changes).
+
+`;
+    if (embeddedFiles.length) {
+      p += `**Embedded documents** (content below):\n\n`;
+      embeddedFiles.forEach(f => {
+        p += `#### File: \`${f.name}\`\n\n\`\`\`\n${f.content}\n\`\`\`\n\n`;
+      });
+    }
+    if (referencedFiles.length) {
+      const withPath = referencedFiles.filter(f => f.absPath && f.absPath.trim());
+      const withoutPath = referencedFiles.filter(f => !f.absPath || !f.absPath.trim());
+      if (withPath.length) {
+        p += `**Binary reference files** — read each of these from its absolute local path:\n\n`;
+        withPath.forEach(f => {
+          p += `- \`${f.absPath.trim()}\` (${f.name}, ${(f.size / 1024).toFixed(1)} KB, ${f.type || 'binary'})\n`;
+        });
+        p += `\n`;
+      }
+      if (withoutPath.length) {
+        p += `**Binary reference files — path NOT provided by the user.** For each of these, STOP and ask the user for the absolute local path before starting. Do not skip these documents — they contain domain knowledge you need:\n\n`;
+        withoutPath.forEach(f => {
+          p += `- \`${f.name}\` (${(f.size / 1024).toFixed(1)} KB, ${f.type || 'binary'})\n`;
+        });
+        p += `\n`;
+      }
+    }
+    if (docPathsList.length) {
+      p += `**Additional file paths or URLs to read**:\n\n`;
+      docPathsList.forEach(dp => {
+        p += `- ${dp}\n`;
+      });
+      p += `\n`;
+    }
+  }
+
+  if (src) {
+    p += `### Source code available
+
+The target application source is at: \`${src}\`
+
+Read it selectively — do NOT ingest the whole codebase. Focus on:
+- Routes / URL definitions (framework-specific — \`routes/web.php\`, \`urls.py\`, \`config/routes.rb\`, etc.)
+- Form/model definitions for the entities the workflow touches
+- Auth middleware/guards
+- Configuration files (for DB creds if creating users, see Users section above)
+- Any test fixtures that reveal valid input shapes
+
+`;
+  }
+
+  if (outputNotes) {
+    p += `### Output preferences
+
+${outputNotes}
+
+`;
+  }
+
+  if (notes) {
+    p += `### Extra constraints from user
+
+${notes}
+
+`;
+  }
+
+  p += `---
+
+## Before you write any code — pre-flight check
+
+Everything you need should be in the sections above. Before you start scaffolding, verify you have unambiguous answers to each of the following. If any answer is missing, unclear, or contradictory, **STOP and ASK the user in a single consolidated message** — do not proceed with assumptions on the essentials.
+
+- [ ] **Users → roles mapping:** for every role that participates in the workflow, do I know which username plays it?
+- [ ] **Passwords:** do I have (or an env-var reference for) every password I need?
+- [ ] **Reference documents:** for every reference file listed above, do I have a way to read it (embedded content, absolute path, URL)? If any is "path NOT provided", ask for the path.
+- [ ] **Workflow steps:** is each step concrete enough to translate into a Playwright phase? If any step is ambiguous ("do everything the docs describe" is not concrete — read the docs first, then propose a phase list back to the user).
+- [ ] **DB access** (only if you were asked to create users): do I have credentials or a source-code path from which to derive them?
+- [ ] **Base URL reachability:** can I actually reach the target from where I am running? If VPN or special access is required, confirm before recon.
+
+Ask everything in **one** message. Wait for answers. Then proceed.
+
+---
+
+## Your working sequence
+
+Follow these steps in order. **Do not skip step 1.** Skipping recon is the #1 cause of tests that "compile but do not work".
+
+### STEP 1 — Recon (mandatory, 15-45 min of your time)
+
+**Do not write test code yet.** First, understand the target.
+
+1. Open the target base URL in a browser (via MCP Playwright if available, or ask the user to open it and paste screenshots).
+2. Identify the login mechanism. Confirm the session cookie name. Note the CSRF pattern.
+3. For each user${userMode === 'create' ? ' role you plan to create' : ''}:
+   - Log in.
+   - Note the landing page URL.
+   - Identify visible menu items and their URLs.
+   - Screenshot the dashboard.
+4. Walk the workflow. For each step, record:
+   - The URL.
+   - The button/link that triggers the transition.
+   - Robust selector candidates in priority order: \`data-testid\` > \`role+name\` > \`text=\` > CSS.
+   - Any waits needed (network idle, specific selector visible).
+5. Write findings to \`docs/recon.md\`:
+
+\`\`\`markdown
+# Recon: ${name}
+
+## Auth
+- Login URL: …
+- Session cookie: …
+- CSRF: …
+
+## Phase breakdown (decided by AI)
+- Phase 1: <name> — role: <role>
+- Phase 2: …
+
+## Selectors
+### Phase 1
+- Trigger: button "…" — primary: \`…\` — fallback: \`…\`
+- Wait: …
+- Screenshots: …
+\`\`\`
+
+6. Show \`docs/recon.md\` to the user and get confirmation before proceeding.
+
+### STEP 2 — Scaffold
+
+Create the directory structure listed in **Deliverable**. Start with empty stubs. \`git init\`.
+
+### STEP 3 — Implement helpers first
+
+Write \`e2e/helpers/utils.js\`:
+- \`login(page, user)\` — full login flow with retries.
+- \`logout(page)\`
+- \`hideDebugBar(page)\`
+- \`acceptCookies(page)\`
+- \`screenshot(page, label, desc)\` — numbered, full-page, appended to REPORT.
+- \`waitFor…(page)\` — stack-specific ajax wait.
+
+Test each helper interactively once before using it in phases.
+
+### STEP 4 — Implement phases one at a time
+
+For each phase:
+1. Write the phase file in \`e2e/phases/\`.
+2. Run it in isolation (\`node -e "require('./e2e/phases/phaseN')(…)"\` or via the runner filtered to that phase).
+3. **Confirm the run passes and produces the expected screenshots** before moving on.
+4. Do not batch-write all phases and pray. Ship-and-verify each one.
+
+### STEP 5 — Runner UI
+
+Build \`public/index.html\` following the architecture reference. Populate the phase list from what you actually implemented in Step 4 — not from assumptions. Include the run-configuration card (port, test mode, report format, report filename, output dir, headless toggle).
+
+### STEP 6 — Reporters
+
+Write \`reporters/docx.py\` and \`reporters/html.js\`. Verify one full run in each mode.
+
+### STEP 7 — Documentation
+
+Write \`README.md\`:
+- Prerequisites (node, Playwright browsers, python + python-docx if DOCX report used, bash).
+- Installation (\`npm install && npx playwright install chromium\`).
+- How to run (\`bash start.sh\` → open localhost:3131 → configure and click Start).
+- How to interpret output.
+- Where screenshots and reports land.
+- Known limitations (from \`known_bugs.js\`).
+
+### STEP 8 — Validation before declaring done
+
+- Run the full pipeline once, all phases selected. Confirm exit code 0.
+- Open the runner UI in a browser. Click Start. Verify SSE streaming works, buttons enable/disable correctly, terminal shows colored lines.
+- Run once in each report mode (DOCX and HTML). Open each artifact and confirm it renders correctly.
+- Only then say the harness is complete.
+
+---
+
+## Constraints and defaults
+
+- **Language:** English for code, comments, and UI labels — unless the UI language field indicates otherwise, in which case match the target's language for user-visible strings.
+- **No secrets in code.** Ever. All passwords via env vars. \`.env.example\` committed with placeholders, \`.env\` gitignored.
+- **No hardcoded paths.** Use \`path.join(__dirname, …)\` and env vars for user directories.
+- **Playwright:** \`chromium\` in headless by default; headed toggle in runner UI.
+- **Timeouts:** default 30s page timeout; explicit \`waitForSelector\` with 15s for known-slow interactions.
+- **Retries:** each phase retries a failing selector once with a 1s delay before giving up. Log retry to stderr.
+- **Screenshots on failure:** always take a screenshot at the failure point, named \`FAIL_phase<N>_<label>.png\`.
+
+---
+
+## Final report — output in this exact schema
+
+When you finish, print the following block. Keep it tight and schematic — no prose paragraphs, only bullets. This is what the user will read to decide next steps.
+
+\`\`\`
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TestForge scaffold — completion report
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+▸ WHAT WAS BUILT
+  · Directory: <absolute path>
+  · Phases implemented: <N>
+    1. <phase name> — role: <role>
+    2. …
+  · Roles wired: <role1, role2, …>
+  · Reporters: <docx | html | both>
+  · Runner UI: http://localhost:<port>/  (start with: bash start.sh)
+
+▸ LAST FULL RUN
+  · Result: <PASS / PARTIAL / FAIL>
+  · Passed: <N>/<total>   Failed: <N>   Skipped: <N>
+  · Per-phase: <p1:✓, p2:✓, p3:✗ (reason), …>
+  · Artifacts: <docs/recon.md, screenshots/, REPORT.json>
+
+▸ UNCLEAR / ASSUMED
+  Things I had to guess or that were ambiguous in the input:
+  · <bullet — be specific>
+  · …
+  (write "none" if nothing)
+
+▸ TO IMPROVE THE TESTS, PROVIDE:
+  Concrete asks — what the user should give me next to make tests more robust:
+  · <bullet — e.g. "spec doc for the CTS commission workflow (phase 10-12)">
+  · <bullet — e.g. "credentials for a role that can approve integrations">
+  · <bullet — e.g. "example valid attachment PDF that passes server-side validation">
+  (write "none" if the harness is already complete)
+
+▸ KNOWN LIMITATIONS
+  · <selector X is flaky, works with retry>
+  · <IRIDE not reachable in test env — verified UI path only>
+  (write "none" if none)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+\`\`\`
+
+Do not close the loop with "done" until STEP 8 (validation) passed with observable evidence AND the report above was printed.
+
+---
+
+**Prompt generated by [TestForge](https://machina.chat/tools/testforge/) — part of the [Machina](https://machina.chat) open-source AI developer toolkit.**
+`;
+
+  return p;
+}
+
+// ═══════════════════════════════════════════════════════ Actions
+function generate() {
+  const url = val('f-url');
+  const name = val('f-name');
+  const workflow = val('f-workflow');
+  const dir = val('f-dir');
+  const missing = [];
+  if (!name) missing.push('project name');
+  if (!url) missing.push('target URL');
+  if (!workflow) missing.push('workflow description');
+  if (!dir) missing.push('project directory');
+  if (missing.length) {
+    toast('Missing required fields: ' + missing.join(', '), 'error');
+    return;
+  }
+
+  const prompt = buildPrompt();
+  const box = document.getElementById('output-box');
+  box.classList.remove('placeholder');
+  box.textContent = prompt;
+  document.getElementById('char-count').textContent = `${prompt.length.toLocaleString()} chars`;
+  toast('Prompt generated', 'success');
+}
+
+function copyPrompt() {
+  const box = document.getElementById('output-box');
+  if (box.classList.contains('placeholder')) {
+    toast('Generate the prompt first', 'error');
+    return;
+  }
+  navigator.clipboard.writeText(box.textContent).then(
+    () => toast('Copied to clipboard', 'success'),
+    () => toast('Copy failed — select and copy manually', 'error')
+  );
+}
+
+function downloadPrompt() {
+  const box = document.getElementById('output-box');
+  if (box.classList.contains('placeholder')) {
+    toast('Generate the prompt first', 'error');
+    return;
+  }
+  const name = val('f-name') || 'testforge';
+  const blob = new Blob([box.textContent], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `testforge-prompt-${name}.md`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Downloaded', 'success');
+}
+
+function resetForm() {
+  if (!confirm('Clear all fields?')) return;
+  document.querySelectorAll('input[type=text], input[type=url], input[type=number], input[type=password], textarea').forEach(el => {
+    el.value = '';
+  });
+  document.getElementById('f-stack').value = 'auto';
+  document.getElementById('f-lang').value = 'it';
+  document.getElementById('f-negative').value = 'yes';
+  document.getElementById('f-agent').value = '';
+  state.users = [{ username: '', password: '', notes: '' }];
+  state.uploadedFiles = [];
+  state.activeTab = 'existing';
+  switchTab('existing');
+  renderUsers();
+  renderFiles();
+  updateCreateHint();
+  const box = document.getElementById('output-box');
+  box.classList.add('placeholder');
+  box.innerHTML = 'Fill the form on the left and click <strong style="color: var(--teal); margin: 0 4px;">Generate prompt</strong> to produce a self-contained instruction set for your AI agent.';
+  document.getElementById('char-count').textContent = '0 chars';
+  toast('Form cleared', 'info');
+}
+
+// ═══════════════════════════════════════════════════════ Init
+renderUsers();
+updateCreateHint();
+document.getElementById('f-src').addEventListener('input', updateCreateHint);
+
+// File input + drag-drop
+const dropzone = document.getElementById('dropzone');
+const docInput = document.getElementById('doc-input');
+docInput.addEventListener('change', (e) => handleFiles(e.target.files));
+dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropzone.classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+});
+</script>
+
+</body>
+</html>

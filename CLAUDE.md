@@ -25,6 +25,7 @@ Target: developers using AI agents (Copilot, Claude) for debugging.
 | ContextForge | 4328 | Git diff + SSH log + BugCapture → AI pre-session briefing |
 | LearnBoard | 4331 | UI for LEARNING.md — persistent AI memory with statistics |
 | PromptBoard | — | Single-file drag-and-drop canvas for building structured AI prompts |
+| TestForge | — | Single-file prompt generator — describe a target app, get a self-contained prompt that instructs Claude/Codex to build a Playwright E2E test harness |
 | Transcriber | 4324 | Local Whisper service — voice backend for PromptBoard (Firefox/Brave) and web tools |
 
 Web versions (no server needed, run on machina.chat): `index-web.html` in learnboard/ and bugcapture/. Voice cascade: Web Speech API (Chrome) → Transcriber 4324 → manual textarea.
@@ -43,6 +44,9 @@ Setup: `bash setup.sh` from the repo root.
 - [x] Demo videos — BugCapture, LearnBoard, PromptBoard (YouTube)
 - [x] Email contact@machina.chat — active on Hostinger Mail
 - [x] Blog post: "How I Built PromptBoard"
+- [x] TestForge — single-file prompt generator for bootstrapping E2E test harnesses
+- [x] Blog post: "How I Built TestForge"
+- [ ] TestForge demo video on YouTube
 - [ ] Launch on Product Hunt + Hacker News
 
 ## Conventions

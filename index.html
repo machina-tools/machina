@@ -556,6 +556,60 @@
   </div>
 </div>
 
+<!-- ── FEATURED: TESTFORGE ── -->
+<div class="section">
+  <div class="feature-wide">
+    <div>
+      <div class="fw-label" style="color:var(--purple)">E2E test bootstrap</div>
+      <div class="fw-title">TestForge — Bootstrap<br>E2E test suites from a prompt</div>
+      <p class="fw-desc">
+        Writing an end-to-end test harness for a web app from scratch takes a full day of exploring
+        the site, hunting selectors, wiring Playwright, building a runner UI. TestForge turns that day
+        into a form: describe your target, click generate, get a self-contained prompt for Claude Code
+        or Codex. The AI does the recon and scaffolds a full local test harness — SSE-streamed runner
+        UI, phase-by-phase execution, optional Word report.
+      </p>
+      <div class="fw-steps">
+        <div class="fw-step">
+          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">1</div>
+          <div class="fw-step-text"><strong>Describe your target</strong> — URL, stack, roles, workflow in plain language. Any tech: PHP, Java, Python, WordPress, SPA.</div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">2</div>
+          <div class="fw-step-text"><strong>Generate the prompt</strong> — TestForge produces a ~15k-word instruction set with recon plan, architecture blueprint, and stack-specific selectors.</div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">3</div>
+          <div class="fw-step-text"><strong>Paste into Claude Code</strong> — the AI explores your app with Playwright, scaffolds the harness, and validates every phase before declaring done.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+        <a href="tools/testforge/index.html" class="btn-lg btn-teal" style="display:inline-block;">Try TestForge →</a>
+        <a href="https://github.com/machina-tools/machina/tree/main/tools/testforge" target="_blank" class="btn-lg btn-outline" style="display:inline-block;">View source →</a>
+      </div>
+    </div>
+    <div class="fw-visual">
+      <div class="fwv-bar">
+        <div class="fwv-dot" style="background:#f87171"></div>
+        <div class="fwv-dot" style="background:#fbbf24;margin-left:4px"></div>
+        <div class="fwv-dot" style="background:#34d399;margin-left:4px"></div>
+        <span class="fwv-title">testforge-prompt-myapp.md</span>
+      </div>
+      <div class="fwv-body">
+        <div class="fwv-line"><span class="fwv-key"># TestForge — E2E Bootstrap</span></div>
+        <div class="fwv-line" style="margin-top:6px"><span class="fwv-key">**Target:**</span> <span class="fwv-val">https://myapp.example.com</span></div>
+        <div class="fwv-line"><span class="fwv-key">**Stack:**</span> <span class="fwv-val">Laravel + Livewire</span></div>
+        <div class="fwv-line"><span class="fwv-key">**Phases:**</span> <span class="fwv-val highlight">7 · negative path ✓</span></div>
+        <div class="fwv-line" style="margin-top:8px"><span class="fwv-key">## STEP 1 — Recon</span></div>
+        <div class="fwv-line"><span class="fwv-val">Do not write test code yet. First, log in as each role, walk the workflow, record selectors in docs/recon.md...</span></div>
+        <div class="fwv-line" style="margin-top:6px"><span class="fwv-key">## STEP 2 — Scaffold</span></div>
+        <div class="fwv-line"><span class="fwv-val">server.js (SSE) + public/index.html (runner UI) + e2e/phases/*.js...</span></div>
+        <div class="fwv-line" style="margin-top:10px;color:var(--purple)">→ Full harness in one Claude Code session</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── CONSULTING ── -->
 <div class="section" id="consulting">
   <div class="consulting-wrap">
