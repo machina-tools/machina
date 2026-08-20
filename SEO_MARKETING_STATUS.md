@@ -31,7 +31,7 @@
 | BugCapture demo | https://youtu.be/Qb9yuSKKojU |
 | LearnBoard demo | https://youtu.be/IZajNU90-Fg |
 | PromptBoard demo | https://youtu.be/GcjuYV4cH04 |
-| TestForge demo | ⏳ Da registrare |
+| TestForge demo | https://youtu.be/LsaWGmWG-_g |
 
 ---
 

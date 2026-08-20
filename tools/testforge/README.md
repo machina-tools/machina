@@ -5,6 +5,7 @@ Describe a web app you want to test end-to-end. Get a self-contained prompt that
 Part of [Machina](https://machina.chat) · MIT · Single-file HTML · No install
 
 **Try it live:** https://machina.chat/tools/testforge/
+**Demo (95s):** https://www.youtube.com/watch?v=LsaWGmWG-_g
 
 ---
 

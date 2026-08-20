@@ -5,6 +5,7 @@ date: "2026-08-18"
 description: "Bootstrapping an end-to-end test harness for a web app you didn't build takes a full day. TestForge turns that day into a form: describe your target, get a self-contained prompt that instructs Claude Code or Codex to explore the app with Playwright and scaffold the whole harness."
 tag: "devtools"
 readingTime: 9
+youtube: "LsaWGmWG-_g"
 github: "https://github.com/machina-tools/machina/tree/main/tools/testforge"
 ---
 

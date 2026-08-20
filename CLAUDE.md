@@ -46,7 +46,7 @@ Setup: `bash setup.sh` from the repo root.
 - [x] Blog post: "How I Built PromptBoard"
 - [x] TestForge — single-file prompt generator for bootstrapping E2E test harnesses
 - [x] Blog post: "How I Built TestForge"
-- [ ] TestForge demo video on YouTube
+- [x] TestForge demo video on YouTube (LsaWGmWG-_g)
 - [ ] Launch on Product Hunt + Hacker News
 
 ## Conventions
