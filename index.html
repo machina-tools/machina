@@ -46,6 +46,9 @@
       --purple: #7c3aed;
       --purple-dim: #6d28d9;
       --purple-glow: rgba(124,58,237,.15);
+      --orange: #f97316;
+      --orange-dim: #ea580c;
+      --orange-glow: rgba(249,115,22,.15);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -415,6 +418,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
         <a href="tools/learnboard/index-web.html" class="btn-lg btn-teal" style="display:inline-block;">Try LearnBoard →</a>
         <a href="https://github.com/machina-tools/machina/tree/main/tools/learnboard" target="_blank" class="btn-lg btn-outline" style="display:inline-block;">Install &amp; run locally →</a>
+        <a href="blog/posts/how-i-built-learnboard/" class="btn-lg btn-outline" style="display:inline-block;">Read article →</a>
       </div>
     </div>
     <div class="fw-visual">
@@ -495,6 +499,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
         <a href="tools/bugcapture/index-web.html" class="btn-lg btn-teal" style="display:inline-block;">Try BugCapture →</a>
         <a href="https://github.com/machina-tools/machina/tree/main/tools/bugcapture" target="_blank" class="btn-lg btn-outline" style="display:inline-block;">Install &amp; run locally →</a>
+        <a href="blog/posts/how-i-built-bugcapture/" class="btn-lg btn-outline" style="display:inline-block;">Read article →</a>
       </div>
     </div>
     <div class="fw-visual">
@@ -548,6 +553,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
         <a href="tools/promptboard/index.html" class="btn-lg btn-teal" style="display:inline-block;">Try PromptBoard →</a>
         <a href="https://github.com/machina-tools/machina/tree/main/tools/promptboard" target="_blank" class="btn-lg btn-outline" style="display:inline-block;">Install &amp; run locally →</a>
+        <a href="blog/posts/how-i-built-promptboard/" class="btn-lg btn-outline" style="display:inline-block;">Read article →</a>
       </div>
     </div>
     <div class="fw-visual">
@@ -576,7 +582,7 @@
 <div class="section">
   <div class="feature-wide">
     <div>
-      <div class="fw-label" style="color:var(--purple)">E2E test bootstrap</div>
+      <div class="fw-label" style="color:var(--orange)">E2E test bootstrap</div>
       <div class="fw-title">TestForge — Bootstrap<br>E2E test suites from a prompt</div>
       <p class="fw-desc">
         Writing an end-to-end test harness for a web app from scratch takes a full day of exploring
@@ -587,21 +593,22 @@
       </p>
       <div class="fw-steps">
         <div class="fw-step">
-          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">1</div>
+          <div class="fw-num" style="background:var(--orange);color:#f0f4ff">1</div>
           <div class="fw-step-text"><strong>Describe your target</strong> — URL, stack, roles, workflow in plain language. Any tech: PHP, Java, Python, WordPress, SPA.</div>
         </div>
         <div class="fw-step">
-          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">2</div>
+          <div class="fw-num" style="background:var(--orange);color:#f0f4ff">2</div>
           <div class="fw-step-text"><strong>Generate the prompt</strong> — TestForge produces a ~15k-word instruction set with recon plan, architecture blueprint, and stack-specific selectors.</div>
         </div>
         <div class="fw-step">
-          <div class="fw-num" style="background:var(--purple);color:#f0f4ff">3</div>
+          <div class="fw-num" style="background:var(--orange);color:#f0f4ff">3</div>
           <div class="fw-step-text"><strong>Paste into Claude Code</strong> — the AI explores your app with Playwright, scaffolds the harness, and validates every phase before declaring done.</div>
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
         <a href="tools/testforge/index.html" class="btn-lg btn-teal" style="display:inline-block;">Try TestForge →</a>
         <a href="https://github.com/machina-tools/machina/tree/main/tools/testforge" target="_blank" class="btn-lg btn-outline" style="display:inline-block;">View source →</a>
+        <a href="blog/posts/how-i-built-testforge/" class="btn-lg btn-outline" style="display:inline-block;">Read article →</a>
       </div>
     </div>
     <div class="fw-visual">
@@ -620,7 +627,7 @@
         <div class="fwv-line"><span class="fwv-val">Do not write test code yet. First, log in as each role, walk the workflow, record selectors in docs/recon.md...</span></div>
         <div class="fwv-line" style="margin-top:6px"><span class="fwv-key">## STEP 2 — Scaffold</span></div>
         <div class="fwv-line"><span class="fwv-val">server.js (SSE) + public/index.html (runner UI) + e2e/phases/*.js...</span></div>
-        <div class="fwv-line" style="margin-top:10px;color:var(--purple)">→ Full harness in one Claude Code session</div>
+        <div class="fwv-line" style="margin-top:10px;color:var(--orange)">→ Full harness in one Claude Code session</div>
       </div>
     </div>
   </div>
