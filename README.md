@@ -14,6 +14,8 @@ Machina is an open-source suite of developer tools that closes the gap between "
 | [**ContextForge**](tools/contextforge) | Git diff + SSH logs + last BugCapture → one AI briefing prompt | `node server.js` on port 4328 |
 | [**LearnBoard**](tools/learnboard) | Web UI for your AI's persistent memory — view, edit, and manage lessons | `node server.js` on port 4331 |
 | [**PromptBoard**](tools/promptboard) | Drag-and-drop canvas for building structured AI prompts — no server needed | Open `index.html` directly |
+| [**TestForge**](tools/testforge) | Describe a web app → self-contained prompt that scaffolds a full Playwright E2E test harness | Open `index.html` directly |
+| [**Transcriber**](tools/transcriber) | Local Whisper HTTP service — voice backend for PromptBoard and web tools | `node server.js` on port 4324 |
 
 ---
 
@@ -33,9 +35,10 @@ Then start each tool in a separate terminal:
 cd tools/bugcapture   && node server.mjs   # → http://localhost:4327
 cd tools/contextforge && node server.js    # → http://localhost:4328
 cd tools/learnboard   && node server.js    # → http://localhost:4331
+cd tools/transcriber  && node server.js    # → http://localhost:4324
 ```
 
-Open the tool's URL in your browser. PromptBoard needs no server — just open `tools/promptboard/index.html`.
+Open the tool's URL in your browser. PromptBoard and TestForge need no server — just open `tools/promptboard/index.html` or `tools/testforge/index.html` directly.
 
 ---
 
@@ -46,6 +49,8 @@ PromptBoard        →   build your prompt visually
 BugCapture         →   record the bug with voice + screenshots
 ContextForge       →   collect git diff + server logs
 LearnBoard         →   AI reads what it learned last session
+TestForge          →   scaffold an E2E harness from a prompt
+Transcriber        →   local Whisper voice input for any browser tool
                             ↓
                    Drop everything into Claude or Copilot
                    The AI has full context. It fixes the bug.
@@ -111,6 +116,31 @@ A drag-and-drop canvas for building structured AI prompts. Add text blocks, drop
 
 ```bash
 open tools/promptboard/index.html   # or double-click it
+```
+
+---
+
+## TestForge
+
+Describe a web app in a form — target URL, tech stack, roles, workflow, reference docs. TestForge produces a ~15k-word self-contained prompt that instructs Claude Code (or Codex, Cursor, Aider) to explore your app with Playwright and scaffold a full local test harness — Node server, runner UI with SSE-streamed logs, phase-by-phase execution, optional Word/HTML report.
+
+**Demo:** [youtube.com/watch?v=LsaWGmWG-_g](https://www.youtube.com/watch?v=LsaWGmWG-_g)
+
+```bash
+open tools/testforge/index.html   # or try live at machina.chat/tools/testforge/
+```
+
+---
+
+## Transcriber
+
+A minimal local HTTP service around Whisper — receive an audio blob, return the transcript. Written as a backend for PromptBoard and other browser tools when the Web Speech API is unavailable (Firefox, Brave). Runs offline, no API key.
+
+```bash
+cd tools/transcriber
+cp .env.example .env
+npm install
+node server.js         # open http://localhost:4324
 ```
 
 ---
