@@ -48,6 +48,26 @@ jobs:
           mkdir -p _site/tools/testforge
           cp tools/testforge/index.html _site/tools/testforge/
 
+      - name: Apply optional demo dedication
+        env:
+          DEDICATION: ${{ vars.WEBHOOK_LAB_DEDICATION }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import html, os
+          name = os.environ.get('DEDICATION', '').strip()
+          if name:
+              if len(name) > 40 or not all(c.isalnum() or c in " .&'-" for c in name):
+                  raise ValueError('Invalid portfolio label')
+              page = Path('_site/demos/webhook-lab/index.html')
+              source = page.read_text(encoding='utf-8')
+              original = 'By <strong>Alessandro Panigada</strong>'
+              if source.count(original) != 1:
+                  raise ValueError('Check the portfolio template')
+              label = 'Prepared for <strong>' + html.escape(name) + '</strong>'
+              page.write_text(source.replace(original, label), encoding='utf-8')
+          PY
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
