@@ -37,6 +37,8 @@ jobs:
           cp CNAME _site/
           mkdir -p _site/demos/webhook-lab
           cp demos/webhook-lab/index.html _site/demos/webhook-lab/
+          mkdir -p _site/demos/coloring-book-lab
+          cp demos/coloring-book-lab/index.html _site/demos/coloring-book-lab/
           cp -r assets/ _site/assets/
           cp -r blog/dist/. _site/blog/
           mkdir -p _site/tools/promptboard
@@ -65,6 +67,26 @@ jobs:
               if source.count(original) != 1:
                   raise ValueError('Check the portfolio template')
               label = 'Prepared for <strong>' + html.escape(name) + '</strong>'
+              page.write_text(source.replace(original, label), encoding='utf-8')
+          PY
+
+      - name: Apply optional coloring book dedication
+        env:
+          DEDICATION: ${{ vars.COLORING_BOOK_LAB_DEDICATION }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import html, os
+          name = os.environ.get('DEDICATION', '').strip()
+          if name:
+              if len(name) > 40 or not all(c.isalnum() or c in " .&'-" for c in name):
+                  raise ValueError('Invalid portfolio label')
+              page = Path('_site/demos/coloring-book-lab/index.html')
+              source = page.read_text(encoding='utf-8')
+              original = 'By <b>Alessandro Panigada</b>'
+              if source.count(original) != 1:
+                  raise ValueError('Check the portfolio template')
+              label = 'Prepared for <b>' + html.escape(name) + '</b>'
               page.write_text(source.replace(original, label), encoding='utf-8')
           PY
 
