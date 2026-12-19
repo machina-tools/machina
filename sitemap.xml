@@ -1,0 +1,23 @@
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://machina.chat/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/tools/order-desk/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/tools/promptboard/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/tools/learnboard/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/tools/bugcapture/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/tools/testforge/</loc>
+  </url>
+  <url>
+    <loc>https://machina.chat/blog/</loc>
+  </url>
+</urlset>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://machina.chat/sitemap.xml
+Sitemap: https://machina.chat/blog/sitemap.xml

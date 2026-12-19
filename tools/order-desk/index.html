@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://machina.chat/tools/order-desk/">
+<title>Compare Shopify orders with GA4 purchases by ID | Machina Order Desk</title>
+<meta name="description" content="Compare two CSV exports in your browser. Find missing Shopify orders, repeated GA4 transaction IDs and amount differences. Free, with no signup or file upload.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://machina.chat/tools/order-desk/">
+<meta property="og:title" content="Which Shopify orders are missing in GA4?">
+<meta property="og:description" content="Match transaction IDs from two CSV files. Try five sample orders or check your own anonymized exports in your browser.">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142545;background:#f3f6fc;font:15px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1080px;padding:0 24px;margin:auto}header{background:white;border-bottom:1px solid #dfe6f3}
+header>div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:76px;padding-block:12px}.brand{font-size:23px;font-weight:800;letter-spacing:-.9px}.brand b,em{color:#264cde;font-style:normal}.brand span{border-left:1px solid #d7dfef;margin-left:16px;padding-left:16px;font-size:15px;color:#526486;letter-spacing:0}
+small{display:block;color:#54688b;font-size:13px;font-weight:500;line-height:1.55}.safe{background:#e2faf5;color:#056754;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:650}
+h1{font-size:clamp(31px,5vw,47px);letter-spacing:-.045em;line-height:1.1;margin:38px 0 12px}h2{font-size:19px;margin:0;letter-spacing:-.025em}p{color:#53678b;max-width:78ch;margin:9px 0 19px}
+.grid,.stats,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}
+section{background:white;border:1px solid #dce5f6;padding:22px;border-radius:17px;margin:8px 0 16px;min-width:0}section b{color:#2852eb}
+button,select,input{font:inherit;border:1px solid #cdd9ee;border-radius:9px;padding:10px 12px;background:white;color:#1b3157;max-width:100%}select,input{width:100%;margin-top:5px;font-size:14px}
+input[type=file]{padding:14px 10px;background:#f7faff;border:1px dashed #9bb2e4}input::file-selector-button{border:0;background:#e2eaff;padding:7px;border-radius:6px;color:#193ebc;font-weight:bold;margin-right:8px}
+label{font-weight:600;display:block;margin:13px 0 2px;font-size:14px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#e7edff}button.primary{background:#254cee;color:white;border-color:#2649cf}button:disabled{opacity:.52;cursor:default}
+.stats div{border-radius:11px;background:#f2f6fe;padding:13px;color:#496080;font-size:14px}.stats b{display:block;font-size:29px;font-weight:700;letter-spacing:-.045em}.stats .warning{background:#fff5e8}.warning b{color:#99521a}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:10px;border-bottom:1px solid #e6ecf7;text-align:left;overflow-wrap:anywhere;font-size:14px}th{color:#455c84;font-size:13px}th:nth-child(1){width:27%}th:nth-child(2){width:31%}
+#notice{border-left:3px solid #3257e6;background:#eff4ff;padding:13px 16px;margin:16px 0 0;overflow-wrap:anywhere}#notice.error{border-color:#b52f10;color:#883614;background:#fff3ec}
+#source,#target{margin-top:9px;overflow-wrap:anywhere}footer{padding:0 0 34px}summary{cursor:pointer;color:#2852d9;font-weight:600}details{margin-top:15px}
+@media(max-width:680px){main,header>div{padding-inline:13px}.grid{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr;gap:8px}section{padding:15px;margin-bottom:8px}td,th{font-size:12px;padding:6px}header .brand{font-size:19px}}
+.hero-example{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:20px;border:1px solid #d5e0fc;background:linear-gradient(110deg,#f9fbff,#e6eeff);border-radius:16px;margin:18px 0}
+.hero-example strong{font-size:17px}.hero-example small{margin-top:5px}
+.hero-example button{padding:12px 18px}.hero-example .dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dots span{background:white;border:1px solid #d3ddf2;border-radius:7px;padding:3px 8px;font:600 13px/1.5 ui-monospace,monospace}
+.dots .gap{color:#96430b;border-color:#f5c99d;background:#fff2df}.dots .twice{color:#6740a2;background:#f2ecff;border-color:#d6c6fd}
+.option{display:flex;align-items:center;gap:9px;margin:17px 0 0}.option input{width:auto;margin:0;accent-color:#254cee}
+.review{background:#122747;color:white;padding:22px;border-radius:16px;margin-bottom:16px}
+.review p,.review small{color:#dfebff}.review a{background:#fff;color:#143aaf;display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;font-weight:650}
+.review small{margin-top:10px}.review a:hover{text-decoration:underline}
+.review label{margin-top:14px}.review textarea{width:100%;margin-top:7px;padding:10px;border:0;border-radius:8px;resize:vertical;font:14px/1.5 system-ui;color:#142545}
+a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
+@media(max-width:680px){.hero-example{grid-template-columns:1fr;padding:15px}.hero-example button{width:100%}.review{padding:16px}}
+</style></head>
+<body><header><div><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><b>///</b> machina</a><span>Order Desk</span></div><div class="safe">● Offline · no uploads</div></div></header>
+<main><h1>Which Shopify orders<br>are <em>missing in GA4?</em></h1>
+<p>Match two CSVs by order ID. Spot missing purchases, repeated IDs and unexpected transactions before you investigate the tracking setup. Free, in your browser.</p>
+<div class="hero-example">
+<div><strong>Five orders. Five rows in analytics. Do they match?</strong>
+<div class="dots" aria-label="Synthetic transaction IDs"><span>1001</span><span class="gap">1002 ?</span><span class="twice">1003 × 2</span><span>1004</span><span>1005</span></div>
+<small>Try the sample with one missing order and one repeated transaction ID.</small></div>
+<button id="gaSample" class="primary">Run Shopify &amp; GA4 sample →</button></div>
+<section><h2>Prepare your two files</h2>
+<p>Use anonymous references only. Remove customer details. Select the same time zone, date range and eligible online orders on both sides.</p>
+<details><summary>Which columns do I need?</summary>
+<ol><li><b>Shopify</b> — Use one row per paid online order. An order with multiple line items can occupy several rows. Select the order Name or Id that your tracking sends as the transaction ID.</li>
+<li><b>GA4</b> — Use a CSV with a transaction ID column for purchases. Remove introductory rows, totals and missing IDs such as “(not set)” and investigate those separately. A report grouped by ID can hide repeated events.</li>
+<li><b>Check one known pair first.</b> Use the optional prefix setting only if the two systems differ by a leading #. A long internal ID and an order number are different keys. Skip amounts unless taxes, refunds, currency and shipping are treated the same way.</li></ol>
+<p>Allow for reporting delays. Consent settings and sales channels can explain differences. A missing row alone does not establish a lost sale or a tracking fault.</p>
+<small>References · <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders" target="_blank" rel="noopener noreferrer">Shopify order CSV</a> · <a href="https://support.google.com/analytics/answer/12313109?hl=en" target="_blank" rel="noopener noreferrer">GA4 transaction IDs</a> · <a href="https://support.google.com/analytics/answer/11198161?hl=en" target="_blank" rel="noopener noreferrer">Reporting delays</a></small>
+</details></section>
+<div class="bar"><button id="sample">Try synthetic exports</button><button id="clear">Clear both files</button></div>
+<div class="grid">
+<section><h2><b>01</b> &nbsp; Expected orders</h2><label>Paid orders CSV<input id="a" type="file" accept=".csv,text/csv"></label><small id="source">Exclude cancelled and pending orders before import.</small>
+<div class="fields"><label>Order ID<select id="aId" disabled></select></label><label>Amount (optional)<select id="aSum" disabled></select></label></div></section>
+<section><h2><b>02</b> &nbsp; Destination records</h2><label>GA4 purchases or confirmations CSV<input id="b" type="file" accept=".csv,text/csv"></label><small id="target">Include a row per confirmation, even for retries.</small>
+<div class="fields"><label>Order ID<select id="bId" disabled></select></label><label>Amount (optional)<select id="bSum" disabled></select></label></div></section>
+</div>
+<section><div class="bar"><h2><b>03</b> &nbsp; Reconcile by ID</h2><button class="primary" id="run" disabled>Compare records →</button></div>
+<label class="option"><input type="checkbox" id="hash">Treat #1001 and 1001 as the same ID</label>
+<small>Only for numeric references. Leading zeros still matter.</small>
+<div id="notice" role="status">Choose two files or try the synthetic exports.</div>
+<div id="output" hidden><div class="stats" id="stats"></div><div class="bar"><h2>Exceptions</h2><a href="#review">Optional written review</a><button id="export" disabled>Download CSV ↓</button></div>
+<table><thead><tr><th>Order ID</th><th>Finding</th><th>What to check</th></tr></thead><tbody id="results"></tbody></table>
+<p id="foot"></p></div>
+<details><summary>File format and matching rules</summary>
+<p>One header row. UTF-8, comma or semicolon, up to 1,000 data rows, 50 columns and 1 MB per file. Use anonymous order references only. Leading zeros and letter case matter. Use letters and digits, with an optional leading # and internal dashes, dots, underscores or slashes.</p>
+<p>Select amounts on both sides or neither. Use one currency and the same accounting basis. Use a decimal point or comma and up to two decimals, without currency symbols or thousands separators. Duplicate rows are flagged before comparing amounts. Data is held only in this page until reset or closed. The downloaded exceptions file stays on your device.</p></details></section>
+<aside class="review" id="review">
+<h2>Want a second pair of eyes?</h2>
+<p>I can review two anonymized CSV exports for missing and repeated orders and send you a written report through Fiverr messages. Up to 1,000 rows per file, three days, one revision. Tracking changes and access to your store are outside this review.</p>
+<a href="https://www.fiverr.com/alex_dev_84/find-missing-and-duplicate-orders-between-two-csv-exports" rel="noopener noreferrer" target="_blank">View my $45 review on Fiverr ↗</a>
+<small>Optional paid service. Check the current total on Fiverr. Opening the link does not send your data.</small>
+<label for="request">Optional note to copy into Fiverr</label><textarea rows="3" readonly id="request">I tried Order Desk (OD-GA4). Can you review my two anonymized exports? I can describe the date range and ID format here.</textarea>
+</aside>
+<footer><small>Machina · Order Desk 1.1 · Independent tool. Shopify and Google are not affiliated with this project.</small></footer></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const sets={a:null,b:null}, epoch={a:0,b:0};
+let report=[];
+function notice(t,bad=false){el('notice').textContent=t;el('notice').className=bad?'error':'';}
+function invalidate(){
+ el('request').value=el('request').defaultValue;
+ report=[];el('results').replaceChildren();el('stats').replaceChildren();el('foot').textContent='';
+ el('output').hidden=true;el('export').disabled=true;el('run').disabled=!sets.a||!sets.b;
+ notice('Choose your columns and compare both exports.');
+}
+function parse(text){
+ const raw=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ let q=false,sep=',';
+ for(const c of raw){if(c==='"')q=!q;else if(!q&&[',',';','\n'].includes(c)){if(c!== '\n')sep=c;break;}}
+ const out=[];let row=[],v='',quoted=false,closed=false;
+ for(let i=0;i<=raw.length;i++){
+  const c=i===raw.length?'\n':raw[i];
+  if(quoted){
+   if(c==='"'){if(raw[i+1]==='"'){v+='"';i++;}else{closed=true;quoted=false;}}
+   else v+=c;
+  }else if(c===sep||c==='\n'){
+   row.push(v.trim());v='';closed=false;
+   if(row.length>50)throw Error('Use up to 50 columns.');
+   if(c==='\n'){
+    if(row.length!==1||row[0])out.push(row);
+    if(out.length>1001)throw Error('Use at most 1,000 data rows per file.');
+    row=[];
+   }
+  }else if(c==='"'&&!closed&&v==='')quoted=true;
+  else if(closed||c==='"')throw Error('Check quoting in the CSV.');
+  else v+=c;
+ }
+ if(quoted||out.length<2)throw Error('Expected a header and at least one complete row.');
+ const headers=out.shift();
+ if(headers.some(x=>!x||x.length>90)||new Set(headers).size!==headers.length)throw Error('Use distinct, non-empty column names.');
+ if(out.some(r=>r.length!==headers.length))throw Error('A row does not match the header. Check delimiters and quotes.');
+ return {headers,rows:out};
+}
+function load(key,data,label){
+ sets[key]=data;
+ const headers=data?.headers||[];
+ for(const suffix of ['Id','Sum']){
+  const s=el(key+suffix);
+  s.replaceChildren(new Option(suffix==='Id'?'Choose ID':'Skip amounts',''));
+  headers.forEach((v,i)=>s.add(new Option(v,String(i))));
+  const match=headers.findIndex(x=>(suffix==='Id'?/^(order[ _-]?id|id[ _-]?ordine|order[ _-]?number|transaction[ _-]?id)$/i:/^(amount|total|importo|totale)$/i).test(x));
+  if(match>=0)s.value=String(match);
+  s.disabled=!data;
+ }
+ el(key==='a'?'source':'target').textContent=data?label+' · '+data.rows.length+' rows':label;
+ invalidate();
+}
+function reset(){
+ el('hash').checked=false;
+ for(const key of ['a','b']){epoch[key]++;el(key).value='';load(key,null,'No file selected');}
+ notice('Choose two files or try the synthetic exports.');
+}
+for(const key of ['a','b']){
+ el(key).onchange=async()=>{
+  if(sets.a?.sample||sets.b?.sample)resetSamples(key);
+  el('hash').checked=false;
+  const ticket=++epoch[key],file=el(key).files[0];
+  load(key,null,'Reading…');
+  if(!file){load(key,null,'No file selected');return;}
+  try{
+   if(file.size>1000000)throw Error('Use a CSV file of up to 1 MB.');
+   const bytes=await file.arrayBuffer();
+   if(ticket===epoch[key])load(key,parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),'Local file');
+  }catch(e){if(ticket===epoch[key]){load(key,null,'Import failed');notice(e.message,true);}}
+ };
+}
+function resetSamples(key){
+ const other=key==='a'?'b':'a';
+ if(sets[other]?.sample){epoch[other]++;load(other,null,'Choose the matching file');}
+}
+function index(key){
+ const {rows}=sets[key],id=el(key+'Id').value,sum=el(key+'Sum').value;
+ if(!id)throw Error('Choose an ID column for both files.');
+ if(sum===id)throw Error('Choose different columns for ID and amount.');
+ const map=new Map(),original=new Map();
+ rows.forEach((r,i)=>{
+  const raw=r[id],where=(key==='a'?'Orders':'Confirmations')+', record '+(i+1);
+  if(!/^#?[a-zA-Z0-9][a-zA-Z0-9_./-]{0,63}$/.test(raw))throw Error(where+' needs a plain ID. See matching rules.');
+  const ref=el('hash').checked && /^#\d+$/.test(raw)?raw.slice(1):raw;
+  if(original.has(ref)&&original.get(ref)!==raw)throw Error(where+' would merge two different IDs in the same file. Turn off prefix matching.');
+  original.set(ref,raw);
+  let cents=null;
+  if(sum){
+   if(!/^-?\d{1,12}([.,]\d{1,2})?$/.test(r[sum]))throw Error(where+' needs an amount without thousands separators.');
+   const [whole,fraction='']=r[sum].replace('-','').split(/[.,]/);
+   cents=(Number(whole)*100+Number(fraction.padEnd(2,'0')))*(r[sum].startsWith('-')?-1:1);
+  }
+  if(!map.has(ref))map.set(ref,[]);
+  map.get(ref).push(cents);
+ });
+ return map;
+}
+function compare(){
+ invalidate();
+ try{
+  if(Boolean(el('aSum').value)!==Boolean(el('bSum').value))throw Error('Select amounts on both sides or neither.');
+  const a=index('a'),b=index('b'),ids=new Set([...a.keys(),...b.keys()]);
+  let exact=0,missing=0,duplicates=0,other=0;
+  for(const id of ids){
+   const l=a.get(id)||[],r=b.get(id)||[],flags=[],checks=[];
+   if(l.length>1||r.length>1){duplicates++;flags.push('Repeated rows ('+l.length+' / '+r.length+')');checks.push('Check split shipments and repeated exports');}
+   if(!l.length){flags.push('Unexpected');checks.push('Check date range and order ID');other++;}
+   else if(!r.length){flags.push('Missing');checks.push('Check ID format, time window, consent and source channel');missing++;}
+   else if(l.length===1&&r.length===1&&l[0]!==r[0]){other++;flags.push('Amount mismatch');checks.push('Check taxes and discounts in the same currency');}
+   if(!flags.length){exact++;continue;}
+   report.push([id,flags.join(' + '),checks.join('. ')]);
+  }
+  for(const [label,n] of [['Matched once',exact],['Missing',missing],['Repeated IDs',duplicates],['Other issues',other]]){
+   const box=document.createElement('div'),num=document.createElement('b');
+   box.textContent=label;num.textContent=n;if(n&&label!=='Matched once')box.className='warning';box.append(num);el('stats').append(box);
+  }
+  for(const row of report.slice(0,100)){
+   const tr=el('results').insertRow();
+   for(const v of row)tr.insertCell().textContent=v;
+  }
+  const sample=!!sets.a.sample;
+  const noPairs=ids.size===a.size+b.size;
+  notice((sample?'Synthetic sample · ':'')+ids.size+' distinct IDs · '+report.length+' to review · '+(el('aSum').value?'ID and amount check':'ID check only')+(noPairs?' · No IDs in common. Check the columns and # prefix first.':''),noPairs);
+  if(!sample&&!noPairs&&report.length)el('request').value='I tried Order Desk (OD-GA4). Across '+ids.size+' distinct IDs, '+report.length+' need review. Could you check the two anonymized exports and help interpret the differences?';
+  el('foot').textContent=(report.length>100?'Showing the first 100 rows. The CSV includes all exceptions. ':'')+'One ID can have several findings. Counts may overlap.';
+  el('output').hidden=false;el('export').disabled=!report.length;
+ }catch(e){notice(e.message,true);}
+}
+el('gaSample').onclick=()=>{
+ reset();
+ load('a',{...parse('Name\n#1001\n#1002\n#1003\n#1004\n#1005'),sample:true},'Synthetic Shopify orders');
+ load('b',{...parse('Transaction ID\n1001\n1003\n1003\n1004\n1005'),sample:true},'Synthetic purchase rows');
+ el('aId').value='0';el('hash').checked=true;
+ compare();
+ el('notice').scrollIntoView({block:'center'});
+};
+el('sample').onclick=()=>{
+ reset();
+ load('a',parse('order_id,amount\nA101,19.90\nA102,24.10\nA103,41\nA104,10'),'Synthetic orders');
+ load('b',parse('order_id;amount\nA101;19,90\nA103;41\nA103;41\nA104;11\nA105;5'),'Synthetic confirmations');
+ sets.a.sample=sets.b.sample=true;
+ compare();
+};
+el('export').onclick=()=>{
+ if(!report.length)return;
+ const csv=[['order_id','finding','next_check'],...report].map(row=>row.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='order-desk-exceptions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+el('clear').onclick=reset;el('run').onclick=compare;
+el('hash').onchange=invalidate;
+document.querySelectorAll('select').forEach(x=>x.onchange=invalidate);
+</script></body></html>
