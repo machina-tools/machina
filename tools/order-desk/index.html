@@ -45,42 +45,63 @@ a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
  #fRows td{border:0;font-size:14px;padding:4px}#fRows td:nth-child(n+3){grid-column:span 2}
 }
 [hidden]{display:none!important}
-body{background:#f6f8fc;--blue:#254ce7;--ink:#122344;--muted:#51658a}
-header>div{min-height:64px}.safe{background:transparent;padding:0;color:#3d6370}
-.modes{display:flex;justify-content:center;gap:3px;max-width:max-content;border:1px solid #dfe5f1;background:#eaf0f9;padding:4px;border-radius:12px;margin:27px auto 0}
-.modes a{text-decoration:none;border:1px solid transparent;color:#4b6082;border-radius:9px;font-size:14px;padding:8px 18px;font-weight:600;line-height:1.3;text-align:center;align-content:center}
-.modes a:hover{color:#2047cf;background:#f8faff}.modes a[aria-current]{background:white;box-shadow:0 2px 6px #15295713;color:#2047cf;border-color:#dde5f3;border-radius:9px}
-.scene{max-width:716px;margin:32px auto 0;text-align:center}
-.scene h1{font-size:clamp(34px,4vw,47px);letter-spacing:-.05em;line-height:1.1;margin:0 auto 12px;color:var(--ink);text-wrap:balance}
-.scene p{font-size:17px;margin:0 auto;color:var(--muted);text-wrap:balance}
-.preview{margin:26px 0 24px;border-radius:19px;border:1px solid #dce4f2;background:#fff;box-shadow:0 6px 24px #172f6408;overflow:hidden;text-align:left}
-.preview .bar{padding:15px 24px;border-bottom:1px solid #e8edf5;gap:5px}
-.preview .bar b{font-size:15px;letter-spacing:-.02em;color:#233756}
-.pager{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:550;color:#53698a}
-.pager button{border-radius:50%;width:32px;height:32px;padding:0;display:grid;place-items:center}
-.pager svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}
-.pair{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;padding:24px 12px;text-align:center;gap:6px}
-.pair svg{width:32px;height:32px;color:#95a5c1}
-.side>span{display:block;color:#54678a;font-size:15px;font-weight:550}
-.side strong{display:block;margin:4px 0;font-size:clamp(24px,3vw,34px);line-height:1.22;letter-spacing:-.035em;color:#16294e}
-.bars{display:flex;justify-content:center;gap:5px;margin:12px auto 0;width:85%;max-width:172px}
-.bars i{height:11px;flex:1;background:#4165ed;border-radius:3px}
-.bars i.ghost{background:#fffbf6;border:1.5px dashed #ca701f}
-.bars i.extra{background:#d97518}
-.conclusion{padding:17px 22px;display:flex;align-items:flex-start;gap:12px;background:#fff5e8;color:#8f4307;border-top:1px solid #fae3c3}
-.conclusion.ok{background:#e8f9f2;color:#006252;border-color:#ceede3}
-.conclusion span{display:grid;place-items:center;background:#bd550b;border-radius:50%;font-weight:750;color:#fff;line-height:1;width:22px;height:22px;flex:none;margin-top:2px}
-.conclusion.ok span{background:#00836c}
-.conclusion b{font-size:17px;display:block;letter-spacing:-.015em}
-.conclusion small{color:inherit;margin-top:2px;font-size:14px}
-.actions{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
-.actions button{font-size:16px;padding:13px 22px;border-radius:11px}
-.actions button.primary{box-shadow:0 3px 8px #2b51e72c}
+body{background:#f8faff;--blue:#284ff1;--ink:#112144;--muted:#51658a}
+header>div{max-width:1180px;min-height:74px;padding:0 36px;gap:14px}.brand{display:flex;align-items:center;font-size:23px}
+.brand b{color:var(--blue)}.brand span{color:#2e4266;font-weight:650;letter-spacing:-.3px;font-size:17px}
+.modes{display:flex;align-items:stretch;gap:26px}.modes a{position:relative;text-decoration:none;color:#536380;font-weight:550;line-height:1.4;font-size:14px;padding-block:26px}
+.modes a[aria-current],.modes a:hover{color:#2246de}.modes a[aria-current]:after{content:'';position:absolute;bottom:0;height:3px;left:0;right:0;background:var(--blue);border-radius:3px 3px 0 0}
+.scene{display:grid;max-width:1180px;padding:0 36px;grid-template-columns:1fr 1.07fr;align-items:center;gap:6%;margin:clamp(54px,14vh,165px) auto 48px}
+.scene h1{font-size:clamp(42px,5vw,68px);letter-spacing:-.061em;line-height:1.07;color:var(--ink);margin:0;text-wrap:balance;font-weight:770}
+.scene h1 em{display:block;color:var(--blue)}
+.scene p{font-size:clamp(16px,1.55vw,19px);line-height:1.55;letter-spacing:-.015em;margin:19px 0 28px;color:#4b6082;max-width:38ch;text-wrap:pretty}
+.scene .primary{padding:14px 22px;display:inline-flex;gap:24px;align-items:center;font-size:16px;border:0;border-radius:12px;background:var(--blue);box-shadow:0 4px 10px #254bf120}
+.scene .primary:after,.sampleAction button:after{content:'→';font-size:1.2em;line-height:1}
 button.primary:hover{background:#133acc}
-.scene .privacy{font-weight:450;margin-bottom:24px}
-.scene .help{margin:0 auto 36px;color:#435b80;font-size:14px}
-.help button,.back{display:inline;padding:0;color:#2148c3;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.back{margin:0 0 14px}.flow{margin-top:24px}
+.privacy{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:480;color:#54678b;margin-top:14px}.privacy svg{width:15px;height:15px;flex-shrink:0}
+.example{background:#fff;border:1px solid #dfe6f5;box-shadow:0 22px 54px -21px #1b429635,0 3px 6px #18337204;border-radius:24px;overflow:hidden}
+.caption,.sampleAction{padding:19px 27px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.caption b{font-size:16px;letter-spacing:-.025em}.caption span{font-size:12px;font-weight:630;letter-spacing:.045em;text-transform:uppercase;color:#627495}
+.figure{display:flex;gap:10px;justify-content:center;align-items:center;padding:clamp(22px,3vw,42px) 25px;background:radial-gradient(ellipse at 42% 60%,#eef3ff,transparent 85%),#f7faff;border-block:1px solid #e8edfa}
+.figure svg{display:block;min-width:0;width:100%;max-width:168px;height:auto;overflow:visible}
+.figure .available{color:#2953ec;filter:drop-shadow(0 6px 5px #2549d420)}
+.gap{fill:#fff4ed;stroke:#e46831;stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round}
+.gap-mark{fill:none;stroke:#c44b18;stroke-width:3;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){.figure svg{animation:appear .32s ease-out backwards;animation-delay:calc(var(--n) * 70ms)}@keyframes appear{from{transform:translateY(5px);opacity:.65}}}
+.finding{padding:20px 27px 8px;display:flex;align-items:flex-start;gap:11px}
+.finding b{font-size:19px;line-height:1.24;letter-spacing:-.028em;display:block}.finding small{margin-top:5px;font-weight:450;font-size:14px}
+.finding>span{border-radius:50%;background:#ffeade;color:#af3800;display:grid;place-items:center;min-width:23px;height:23px;font-weight:750}
+.sampleAction{padding-top:2px;padding-bottom:14px;padding-left:61px}
+.sampleAction button,.back{display:inline-flex;gap:8px;font-size:14px;align-items:center;color:#2449dd;background:none;border:0;padding:9px 0}
+.sampleAction button:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}
+.back{margin:0 0 14px}
+.flow{margin-top:24px}
+.flow .inputPanel>section:first-child{padding:0 0 12px;background:none;border:none}
+.flow .inputPanel>section:first-child h2{display:none}
+.flow .inputPanel>section:first-child .bar,.flow .inputPanel>.bar{justify-content:flex-end}
+.flow .inputPanel>section:first-child p,.flow .inputPanel>p{margin-top:0;font-size:15px}
+.flow .inputPanel button:is(#fClear,#clear,#sClear){padding:4px 0;background:none;color:#385591;border:none;font-size:13px}
+.flow .inputPanel>section:first-child:has(#fClear) .bar:first-child{float:right}
+.flow .inputPanel details[open]{margin-bottom:18px}
+#stockView #sRows td:last-child{font-weight:600;color:#99400e}
+@media(max-width:850px){
+ header>div{padding-inline:20px}.modes{gap:16px}
+ .scene{gap:4%;padding:0 22px}.scene h1{font-size:clamp(35px,5vw,42px)}
+ .figure{padding:22px 12px;gap:4px}.caption,.finding{padding-inline:17px}.sampleAction{padding-left:51px}
+}
+@media(max-width:720px){
+ header>div{justify-content:center;gap:0;flex-direction:column;padding:14px 10px 0}.brand{font-size:19px}.brand span{font-size:15px}
+ .modes{justify-content:center;gap:22px;width:100%;margin-top:6px}.modes a{font-size:13px;padding-block:11px}
+ .scene{display:flex;flex-direction:column;max-width:490px;padding:0 18px;text-align:center;gap:0;margin:clamp(24px,4vh,44px) auto 30px}
+ .scene h1{font-size:clamp(34px,9vw,44px)}.scene p{font-size:15px;line-height:1.45;margin:12px auto 20px;text-wrap:balance}
+ .scene .copy{display:contents}.example{width:100%;text-align:left;border-radius:18px}.scene .actions{order:3;margin-top:22px;width:100%}
+ .scene .primary{width:100%;justify-content:center;padding:13px;gap:12px}.privacy{justify-content:center;margin-top:10px;font-size:12px}
+ .caption{padding:13px 17px}.caption b{font-size:14px}.caption span{font-size:11px}
+ .figure{padding:18px 16px}.figure svg{max-width:108px;max-height:88px}
+ .finding{padding:15px 16px 3px;gap:9px}.finding small{font-size:13px;margin-top:3px}.finding b{font-size:17px}
+ .finding>span{min-width:20px;height:20px;font-size:13px}.sampleAction{padding:0 16px 8px 45px}
+ .sampleAction button{padding:10px 0}.flow{margin-top:12px}
+}
+@media(max-width:370px){.modes{gap:13px}.modes a{font-size:12px}.scene{padding:0 12px}.privacy{font-size:11.5px}}
 .flow>.bar{margin:0 0 14px}
 .flow .fields:has(select:disabled){display:none}
 .flow .files p{font-size:14px}
@@ -94,44 +115,56 @@ button.primary:hover{background:#133acc}
 .flow .review summary{font-size:14px}
 .flow .review h2{font-size:18px}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #759aff;outline-offset:3px}
-@media(max-width:680px){
- header>div{min-height:52px;padding-block:10px}.brand span{margin-left:10px;padding-left:10px;font-size:13px}
- .safe{font-size:11px}.modes{margin:16px 12px 0;max-width:none;gap:0;justify-content:stretch}.modes a{padding:9px 5px;flex:1;font-size:13px}
- .scene{margin:24px auto 0}.scene p{font-size:15px}.scene h1{font-size:32px;margin-bottom:10px}
- .preview{margin:19px auto 17px}.preview .bar{padding:10px 12px}.preview .bar b{font-size:13px}.pager{gap:6px;font-size:12px}
- .pair{grid-template-columns:1fr 18px 1fr;gap:2px;padding:19px 5px}.pair svg{width:18px}.side>span{font-size:13px}.side strong{font-size:22px}
- .bars{gap:3px;width:86%}.bars i{height:9px}.conclusion{padding:12px;gap:9px}.conclusion b{font-size:15px}.conclusion small{font-size:13px}
- .actions{flex-direction:column;gap:9px}.actions button{width:100%;padding:12px;font-size:15px}
- .scene .privacy{font-size:12px;margin-bottom:14px}
-}
-@media(max-width:380px){.safe{display:none}.pager button{width:29px;height:29px}.preview .bar{padding:10px}.side strong{font-size:20px}.modes a{font-size:12px}}
-
 @media(max-width:500px){#stockView table{table-layout:auto}#stockView th{width:auto!important}#stockView td,#stockView th{padding:7px 3px}#stockView td:first-child{max-width:5rem}#stockView th:nth-child(2){white-space:nowrap} .flow h1{font-size:23px}.flow .toFiles{font-size:13px;padding:8px 11px}}
 .flow[data-step="sample"] .reportPane .showFiles, .flow[data-step="review"] .toFiles{display:none}.reportPane{scroll-margin:20px}.flow .toFiles{margin-left:auto}.flow .bar h1{margin-top:0!important}.flow .review h2{color:#17284b}.flow .back{font-weight:550;font-size:14px}.flow .review p{margin-bottom:12px}.flow[data-step="files"] .reportPane:has(.reportBody[hidden])~.review{display:none}#stockView th{width:25%}#stockView .grid{margin-top:12px}
 </style></head>
-<body><header><div><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><b>///</b> machina</a><span>Order Desk</span></div><div class="safe">Files stay on your device</div></div></header>
-<nav class="modes" aria-label="What to check"><a href="#logistics">Shipments</a><a href="#stock">Stock levels</a><a href="#analytics">Shopify &amp; GA4</a></nav>
+<body><header><div><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><b>///</b> machina</a><span>Order Desk</span></div><nav class="modes" aria-label="What to check"><a href="#logistics">Shipments</a><a href="#stock">Stock</a><a href="#analytics">Shopify &amp; GA4</a></nav></div></header>
 <main id="intro" class="scene">
-<h1 id="question"></h1><p id="promise"></p>
-<div class="preview">
- <div class="bar"><b id="caseName"></b>
- <div class="pager"><button id="prev" aria-label="Previous example"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
- <span id="counter"></span><button id="next" aria-label="Next example"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
- <div aria-live="polite" aria-atomic="true">
- <div class="pair">
- <div class="side"><span id="beforeLabel"></span><strong id="before"></strong><div id="beforeBars" class="bars" aria-hidden="true"></div></div>
- <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M4 16h24m-9-9 9 9-9 9"/></svg>
- <div class="side"><span id="afterLabel"></span><strong id="after"></strong><div id="afterBars" class="bars" aria-hidden="true"></div></div>
+ <div class="copy">
+  <h1 id="question"><span id="expected"></span> <em id="observed"></em></h1>
+  <p id="promise"></p>
+  <div class="actions">
+   <button class="primary" id="start"></button>
+   <small class="privacy"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V5a3.5 3.5 0 0 1 7 0v3M10 12v2"/></svg>Free · Two CSV files · Nothing uploaded</small>
+  </div>
  </div>
- <div class="conclusion" id="finding"><span aria-hidden="true"></span><div><b id="resultText"></b><small id="solution"></small></div></div></div>
-</div>
-<div class="actions">
- <button class="primary" id="start">Check my files →</button>
- <button id="fSample">Run sample check</button><button id="stockSample" hidden>Run sample check</button><button id="gaSample" hidden>Run sample check</button>
-</div>
-<small class="privacy">Free · Two CSV files · No uploads or changes to your store</small>
-<div class="help"><button id="expert">Get a written order ID review for $45</button></div>
+ <div class="example">
+  <div class="caption"><b id="caseName"></b><span>Example</span></div>
+  <div class="figure" id="items" aria-hidden="true"></div>
+  <div class="finding"><span aria-hidden="true">!</span><div><b id="resultText"></b><small id="solution"></small></div></div>
+  <div class="sampleAction">
+   <button id="fSample">See sample report</button><button id="stockSample" hidden>See sample report</button><button id="gaSample" hidden>See sample report</button>
+  </div>
+ </div>
 </main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="glaze" x1="0" x2="1" y1="0" y2=".2"><stop stop-color="#335cf2"/><stop offset=".26" stop-color="#769bff"/><stop offset=".74" stop-color="#416afa"/><stop offset="1" stop-color="#2041c8"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#162c9f"/><stop offset="1" stop-color="#6387f9"/></linearGradient>
+  <g id="mug">
+   <path d="M68 29Q93 24 88 47Q86 61 67 62" fill="none" stroke="#304eca" stroke-width="8"/>
+   <path d="M69 27Q94 22 89 47" fill="none" stroke="#6b8ffc" stroke-width="2.5"/>
+   <path d="M9 21C9 9 73 9 73 21L71 66Q70 79 41 79Q12 79 11 66Z" fill="url(#glaze)"/>
+   <ellipse cx="41" cy="21" rx="32" ry="9" fill="#acc6ff"/><ellipse cx="41" cy="21" rx="28" ry="6.5" fill="url(#rim)"/>
+   <path d="M18 34l1 28" stroke="#fff" stroke-width="4" opacity=".29" stroke-linecap="round"/>
+   <path d="M30 50l7 7 14-14" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <g id="mugGap"><path class="gap" d="M9 21C9 9 73 9 73 21V26C101 19 98 62 71 65Q70 79 41 79Q12 79 11 66ZM73 34Q90 31 72 56Z" fill-rule="evenodd"/>
+   <path d="M10 22C12 33 71 33 73 22" style="fill:none" class="gap"/><path class="gap-mark" d="M34 52h14"/>
+  </g>
+  <g id="pen" transform="rotate(32 48 46)">
+   <path d="M39 62h18l-9 23Z" fill="#e5b68f"/><path d="M45 77h6l-3 8Z" fill="#18316c"/>
+   <rect x="39" y="9" width="18" height="56" rx="3" fill="url(#glaze)"/>
+   <path d="M39 17V9q0-5 5-5h8q5 0 5 5v8Z" fill="#8eaaff"/><path d="M39 15h18v6H39Z" fill="#dbe4ff"/>
+   <path d="M43 23v39" stroke="#fff" stroke-width="2" opacity=".48"/>
+  </g>
+  <g id="penGap" transform="rotate(32 48 46)"><path class="gap" d="M39 9q0-5 5-5h8q5 0 5 5v54l-9 22-9-22Z"/></g>
+  <g id="sale"><path fill="url(#glaze)" d="M20 6h56v74l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5Z"/>
+   <path d="M32 22h32M32 31h22M37 49l7 7 13-14" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+  <g id="saleGap"><path class="gap" d="M20 6h56v74l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5Z"/>
+   <path d="M32 22h32M32 31h22M42 50h12" class="gap-mark"/></g>
+ </defs>
+</svg>
 <main class="flow" id="analyticsView" hidden>
 <button class="back">← Back to example</button>
 <div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
@@ -169,7 +202,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #75
 <small>Optional paid service. Check the current total on Fiverr. Opening the link does not send your data.</small>
 <details><summary>Message to copy into Fiverr</summary><label for="request">Optional note</label><textarea rows="3" readonly id="request">I tried Order Desk (OD-GA4). Can you review my two anonymized exports? I can describe the date range and ID format here.</textarea></details>
 </aside>
-<footer><small>Machina · Order Desk 1.3 · Independent tool. Shopify and Google are not affiliated with this project.</small></footer></main>
+<footer><small>Machina · Order Desk 1.4 · Independent tool. Shopify and Google are not affiliated with this project.</small></footer></main>
 <main class="flow" id="freightView" hidden>
 <button class="back">← Back to example</button>
 <div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
@@ -201,12 +234,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #75
 <a target="_blank" rel="noopener noreferrer" href="https://www.fiverr.com/alex_dev_84/find-missing-and-duplicate-orders-between-two-csv-exports">View the $45 review on Fiverr ↗</a>
 <small>Optional paid service. Confirm the total on Fiverr. The link sends no files.</small>
 <details><summary>Message to copy into Fiverr</summary><label for="fNote">Optional note</label><textarea rows="3" readonly id="fNote">I tried Order Desk (OD-WMS). Can you review missing or repeated order IDs in two anonymized exports? I can explain how the warehouse records split shipments.</textarea></details></aside>
-<footer><small>Machina · Order Desk 1.3 · Results describe the two exports. Check dispatch records before changing or resending an order.</small></footer></main>
+<footer><small>Machina · Order Desk 1.4 · Results describe the two exports. Check dispatch records before changing or resending an order.</small></footer></main>
 <main class="flow" id="stockView" hidden>
 <button class="back">← Back to example</button>
 <div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
-<div class="inputPanel"><p>Use available units for the same items, locations and time. Exclude reserved stock on both sides. Remove customer details.</p>
-<details><summary>CSV rules and examples</summary><p>One row per SKU in each file. Use whole numbers including zero. A missing row is different from zero. Use matching letter case and keep leading zeros. Up to 1,000 data rows, 50 columns and 1 MB per UTF-8 CSV. Use commas or semicolons.</p>
+<div class="inputPanel"><p>Match each SKU at the same time and location. Exclude reservations and customer details.</p>
+<details><summary>CSV rules and examples</summary><p>One row per SKU in each file. Use whole numbers. Negative stock is flagged even if both files agree. A missing row is different from zero. Use matching letter case and keep leading zeros. Up to 1,000 data rows, 50 columns and 1 MB per UTF-8 CSV. Use commas or semicolons.</p>
 <button id="sTemplate0">Warehouse CSV ↓</button> <button id="sTemplate1">Store CSV ↓</button></details>
 <div class="bar"><button id="sClear">Clear files</button></div><div class="grid files"></div>
 </div>
@@ -214,7 +247,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #75
 <p id="sNotice" role="status">Choose both stock files.</p>
 <div class="reportBody" id="sOutput" hidden><div class="bar"><strong id="sTotal"></strong><button id="sExport" disabled>Download differences ↓</button></div>
 <table><thead><tr><th>SKU</th><th>Warehouse</th><th>Store</th><th>Finding</th></tr></thead><tbody id="sRows"></tbody></table>
-<small>Check location filters, reservations and recent sales before changing stock. The first 100 differences are shown. The CSV includes all differences.</small>
+<small>Check location filters, reservations and recent sales before changing stock. The CSV includes all differences.</small>
 </div></section>
 </main>
 <script>
@@ -526,7 +559,7 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
  }
  function set(i,d){
   data[i]=d;
-  for(const [select,rx] of [[keys[i],/^(sku|product_sku|item_code|articolo)$/i],[qty[i],/^(available|available_qty|quantity|stock|quantity_available|qty|giacenza|disponibile)$/i]]){
+  for(const [select,rx] of [[keys[i],/^(sku|product_sku|item_code|articolo)$/i],[qty[i],/^(available|available_qty|quantity|stock|quantity_available|qty|giacenza|disponibile|disponible|cantidad_disponible|stock_disponible)$/i]]){
    select.replaceChildren(new Option('Choose column',''));select.disabled=!d;
    if(!d)continue;
    d.headers.forEach((v,n)=>select.add(new Option(v,String(n))));
@@ -547,8 +580,8 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
     if(!sk||!q||sk===q)throw Error('Choose a SKU column and a different quantity column in both files.');
     for(const [n,r] of data[i].rows.entries()){
      const k=r[sk],v=r[q];
-     if(!/^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,63}$/.test(k)||!/^\d{1,9}$/.test(v))
-      throw Error((i?'Store':'Warehouse')+' · row '+(n+1)+' needs a plain SKU and whole units from 0 to 999999999.');
+     if(!/^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,63}$/.test(k)||!/^-?\d{1,9}$/.test(v))
+      throw Error((i?'Store':'Warehouse')+' · row '+(n+1)+' needs a plain SKU and whole units between −999999999 and 999999999.');
      const pair=records.get(k)||[null,null];
      pair[i]=pair[i]===null?Number(v):'Repeated';records.set(k,pair);
     }
@@ -556,20 +589,21 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
    for(const [k,[a,b]] of records){
     const reason=[a,b].includes('Repeated')?'Repeated SKU':a===null?'No warehouse row':b===null?'No store row':
       b>a?'Store shows '+(b-a)+' more':b<a?'Store shows '+(a-b)+' fewer':'';
-    if(reason)report.push([k,a,b,reason]);
+    const negative=[a,b].some(v=>typeof v==='number'&&v<0);
+    if(negative||reason)report.push([k,a,b,negative?'Negative stock'+(reason?' · '+reason:''):reason]);
    }
    for(const r of report.slice(0,100)){
     const row=el('sRows').insertRow();
     for(const v of r)row.insertCell().textContent=v??'—';
    }
    el('sNotice').textContent=(data[0].sample?'Sample · ':'')+records.size+' SKUs compared';
-   el('sTotal').textContent=report.length+' to review';
+   el('sTotal').textContent=report.length+' to review'+(report.length>100?' · First 100 shown':'');
    el('sOutput').hidden=false;el('sExport').disabled=!report.length;
   }catch(e){el('sNotice').textContent=e.message;}
  }
  for(const i of [0,1]){
   const area=document.createElement('section');
-  area.innerHTML='<h2>'+(i?'Store':'Warehouse')+'</h2><label>Stock CSV<input accept=".csv,text/csv" type="file" id="s'+i+'"></label><div class="fields"><label>SKU<select></select></label><label>Available units<select></select></label></div>';
+  area.innerHTML='<h2>'+(i?'Online store':'Warehouse')+'</h2><label>Stock CSV<input accept=".csv,text/csv" type="file" id="s'+i+'"></label><div class="fields"><label>SKU<select></select></label><label>Available units<select></select></label></div>';
   el('stockView').querySelector('.files').append(area);
   [keys[i],qty[i]]=area.querySelectorAll('select');
   keys[i].onchange=qty[i].onchange=invalidate;
@@ -597,38 +631,33 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
 // Direct links retain their mode. Sample reports and client files never mix.
 const scenes={
  logistics:{view:'freightView',sample:'fSample',clear:'fClear',run:'fRun',
-  title:'Did every item ship?',sub:'Compare order quantities with the warehouse shipping report.',
-  labels:['Ordered','Shipped'],cases:[
-   ['Order #1002 · Pens',4,3,'4 pens','3 pens','1 pen is missing from the shipping report','Check for a second parcel before sending a replacement.'],
-   ['Order #1003 · T-shirts',2,0,'2 shirts','No record','No shipment found','Check whether this order reached the warehouse before the cut-off.'],
-   ['Order #1001 · Mugs',5,5,'5 mugs','2 + 3 mugs','All 5 mugs are accounted for','Two parcels complete the order. No action needed.']]},
+  expected:'4 ordered.',observed:'3 shipped.',action:'Check my shipments',
+  promise:'Compare orders with warehouse dispatches. Find missing items before a customer does.',
+  caseName:'Order #1002 · Pencils',icon:'pen',count:4,matched:3,
+  resultText:'1 pencil missing from the report',solution:'Check for a second parcel before reshipping.'},
  stock:{view:'stockView',sample:'stockSample',clear:'sClear',run:'sRun',
-  title:'Are you selling more than you have?',sub:'Compare available stock in your warehouse and online store.',
-  labels:['Warehouse','Online store'],cases:[
-   ['SKU MUG · Mugs',3,5,'3 available','5 for sale','2 more mugs listed than available','Check recent sales and reservations before changing the listing.'],
-   ['SKU PEN · Pens',0,1,'Out of stock','1 for sale','This item may oversell','Check when the last sale reached the store.'],
-   ['SKU CAP · Caps',4,4,'4 available','4 for sale','The quantities match','Both exports show the same number of caps.']]},
+  expected:'5 for sale.',observed:'Only 3 in stock.',action:'Check my stock',
+  promise:'Compare your store with your warehouse. Find stock gaps before you oversell.',
+  caseName:'Ceramic mugs · SKU MUG',icon:'mug',count:5,matched:3,
+  resultText:'2 more mugs listed than available',solution:'Check recent orders and reservations first.'},
  analytics:{view:'analyticsView',sample:'gaSample',clear:'clear',run:'run',
-  title:'Which sales did Google Analytics miss?',sub:'Compare paid Shopify orders with purchases in Google Analytics (GA4).',
-  labels:['Shopify','Google Analytics'],cases:[
-   ['Order #1002',1,0,'Paid','No record','Order #1002 is missing from Analytics','Check the transaction ID and reporting window. The order is still paid.'],
-   ['Order #1003',1,2,'1 order','2 entries','One sale appears twice','Check for a repeated purchase event before counting the revenue twice.'],
-   ['Order #1004',1,1,'1 order','1 entry','The order appears once','Both files contain one record with the same ID.']]}
+  expected:'Paid in Shopify.',observed:'Missing in GA4.',action:'Check my sales',
+  promise:'Compare paid orders with Google Analytics. Find missing and duplicate purchases.',
+  caseName:'Order #1002',icon:'sale',count:2,matched:1,
+  resultText:'No matching transaction in GA4',solution:'Check the order ID and allow for reporting delays.'}
 };
-let current,slide;
+let current;
 function preview(){
- const [name,a,b,left,right,outcome,check]=current.cases[slide];
- const copy={caseName:name,counter:'Example '+(slide+1)+' / '+current.cases.length,beforeLabel:current.labels[0],afterLabel:current.labels[1],before:left,after:right,resultText:outcome,solution:check};
- for(const [id,value] of Object.entries(copy))el(id).textContent=value;
- el('finding').classList.toggle('ok',a===b);
- el('finding').firstElementChild.textContent=a===b?'✓':'!';
- for(const [id,n] of [['beforeBars',a],['afterBars',b]]){
-  const bars=el(id);bars.replaceChildren();
-  for(let i=0;i<Math.max(a,b);i++){
-   const bar=document.createElement('i');
-   bar.className=i>=n?'ghost':i>=a?'extra':'';
-   bars.append(bar);
-  }
+ for(const id of ['caseName','expected','observed','promise','resultText','solution'])el(id).textContent=current[id];
+ const items=el('items');
+ items.replaceChildren();
+ for(let i=0;i<current.count;i++){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+  svg.setAttribute('viewBox','0 0 96 90');
+  svg.style.setProperty('--n',i);
+  if(i<current.matched)svg.classList.add('available');
+  use.setAttribute('href','#'+current.icon+(i>=current.matched?'Gap':''));
+  svg.append(use);items.append(svg);
  }
 }
 function home(){
@@ -637,16 +666,15 @@ function home(){
  }
  // A sample must never replace a user's files, even during a read.
  const hasFiles=Array.from(el(current.view).querySelectorAll('input[type=file]')).some(x=>x.files.length);
- el('start').textContent=hasFiles?'Back to my files →':'Check my files →';
+ el('start').textContent=hasFiles?'Back to my files':current.action;
  el(current.sample).hidden=hasFiles;
- el('question').textContent=current.title;el('promise').textContent=current.sub;
- el('expert').parentNode.hidden=current===scenes.stock;
+ el('intro').querySelector('.sampleAction').hidden=hasFiles;
  el('intro').hidden=false;preview();window.scrollTo(0,0);
 }
 function route(){
  const mode=location.hash.slice(1);
  current=mode==='stock'?scenes.stock:mode==='analytics'||mode==='review'?scenes.analytics:scenes.logistics;
- slide=0;
+
  for(const link of document.querySelectorAll('.modes a')){
   if(scenes[link.hash.slice(1)]===current)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
@@ -668,11 +696,17 @@ function showFlow(step){
  const offer=view.querySelector('.review');
  if(offer)offer.hidden=step==='files'&&view.querySelector('.reportBody').hidden;
  view.querySelector('.toFiles').hidden=!sample;
- view.querySelector('.flowTitle').textContent=sample?'Sample report':review?'Order ID review':'Check your files';
+ view.querySelector('.flowTitle').textContent=sample?'Sample report':review?'Order ID review':current.action;
+ view.querySelector('.toFiles').textContent=current.action+' →';
  window.scrollTo(0,0);view.querySelector('.back').focus({preventScroll:true});
 }
 for(const cfg of Object.values(scenes)){
  const view=el(cfg.view);
+ const reset=el(cfg.clear);
+ const updateReset=()=>{reset.hidden=![...view.querySelectorAll('input[type=file]')].some(input=>input.files.length);};
+ view.addEventListener('change',updateReset);
+ reset.addEventListener('click',updateReset);
+ updateReset();
  view.querySelector('.back').onclick=()=>{home();el('start').focus({preventScroll:true});};
  view.querySelector('.toFiles').onclick=()=>showFlow('files');
  el(cfg.sample).addEventListener('click',()=>showFlow('sample'));
@@ -684,9 +718,6 @@ for(const cfg of Object.values(scenes)){
 }
 el('sample').addEventListener('click',()=>window.scrollTo(0,0));
 el('start').onclick=()=>showFlow('files');
-el('expert').onclick=()=>showFlow('review');
-el('prev').onclick=()=>{slide=(slide+current.cases.length-1)%current.cases.length;preview();};
-el('next').onclick=()=>{slide=(slide+1)%current.cases.length;preview();};
 document.querySelectorAll('.modes a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route();}));
 window.addEventListener('hashchange',route);route();
 
