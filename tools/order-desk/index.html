@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://machina.chat/tools/order-desk/">
-<title>Compare orders with GA4 purchases or warehouse shipments | Machina Order Desk</title>
-<meta name="description" content="Compare two CSV exports in your browser. Check Shopify purchases against GA4 or compare ordered units and split shipments by SKU. Free, with no signup or file upload.">
+<title>Check shipments, stock and Shopify orders | Machina Order Desk</title>
+<meta name="description" content="Compare store orders with shipments, check available stock by SKU or find missing Shopify purchases in GA4. Free, private CSV checks in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://machina.chat/tools/order-desk/">
-<meta property="og:title" content="Check orders against GA4 or warehouse shipments">
-<meta property="og:description" content="Find missing purchases or split shipments. Try the samples or compare your own anonymized CSVs in your browser.">
+<meta property="og:title" content="Check shipments, stock and Shopify orders">
+<meta property="og:description" content="See missing items, stock differences and untracked sales. Try the examples or compare two CSV files privately.">
 <meta name="referrer" content="no-referrer">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142545;background:#f3f6fc;font:15px/1.5 system-ui,sans-serif}
@@ -26,25 +26,12 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:10px;
 #notice{border-left:3px solid #3257e6;background:#eff4ff;padding:13px 16px;margin:16px 0 0;overflow-wrap:anywhere}#notice.error{border-color:#b52f10;color:#883614;background:#fff3ec}
 #source,#target{margin-top:9px;overflow-wrap:anywhere}footer{padding:0 0 34px}summary{cursor:pointer;color:#2852d9;font-weight:600}details{margin-top:15px}
 @media(max-width:680px){main,header>div{padding-inline:13px}.grid{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr;gap:8px}section{padding:15px;margin-bottom:8px}td,th{font-size:12px;padding:6px}header .brand{font-size:19px}}
-.hero-example{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:20px;border:1px solid #d5e0fc;background:linear-gradient(110deg,#f9fbff,#e6eeff);border-radius:16px;margin:18px 0}
-.hero-example strong{font-size:17px}.hero-example small{margin-top:5px}
-.hero-example button{padding:12px 18px}.hero-example .dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.dots span{background:white;border:1px solid #d3ddf2;border-radius:7px;padding:3px 8px;font:600 13px/1.5 ui-monospace,monospace}
-.dots .gap{color:#96430b;border-color:#f5c99d;background:#fff2df}.dots .twice{color:#6740a2;background:#f2ecff;border-color:#d6c6fd}
 .option{display:flex;align-items:center;gap:9px;margin:17px 0 0}.option input{width:auto;margin:0;accent-color:#254cee}
 .review{background:#122747;color:white;padding:22px;border-radius:16px;margin-bottom:16px}
 .review p,.review small{color:#dfebff}.review a{background:#fff;color:#143aaf;display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;font-weight:650}
 .review small{margin-top:10px}.review a:hover{text-decoration:underline}
 .review label{margin-top:14px}.review textarea{width:100%;margin-top:7px;padding:10px;border:0;border-radius:8px;resize:vertical;font:14px/1.5 system-ui;color:#142545}
 a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
-@media(max-width:680px){.hero-example{grid-template-columns:1fr;padding:15px}.hero-example button{width:100%}.review{padding:16px}}
-.modes{display:flex;gap:6px;max-width:1080px;padding:20px 24px 0;margin:auto}
-.modes a{color:#42587b;padding:9px 14px;text-decoration:none;font-weight:650;font-size:14px;border:1px solid transparent;border-radius:10px}
-.modes a:hover{background:#fff}.modes a[aria-current]{background:#e2eafe;border-color:#cddafb;color:#183cac}
-#freightView h1{margin-top:24px}.route{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:15px 0 23px;padding:23px;background:#102849;color:#fff;border-radius:16px}
-.route .stack{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:center}
-.route .stack span{padding:9px 12px;border:1px solid #536c93;background:#1f3a60;border-radius:9px;font-weight:650}
-.route small{color:#ccdafa}.route .arrive{color:#8df2d1}.route button{margin-left:auto;background:#fff;color:#133cac}
 #freightView .files{margin-top:12px}#freightView h2 b{padding-right:7px}
 #freightView .hint{border-radius:8px;padding:11px 14px;margin:12px 0 0;background:#eff4ff;color:#395178}
 #freightView .error{background:#fff1e9;color:#953809}
@@ -54,21 +41,101 @@ a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
 #freightView th:nth-child(2){width:21%}#freightView th:nth-child(3){width:22%}
 #freightView .tableFoot{margin:8px 0 0}#freightView table{margin-top:14px}
 @media(max-width:680px){
- .modes{padding:13px 10px 0;gap:3px}.modes a{font-size:13px;padding:8px}
- .route{gap:12px;padding:16px}.route .stack{order:2;width:100%}.route .arrive{margin-left:auto}.route button{order:3;width:100%}
  #freightView thead{display:none}#fRows tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-top:1px solid #dde6f7}
  #fRows td{border:0;font-size:14px;padding:4px}#fRows td:nth-child(n+3){grid-column:span 2}
 }
+[hidden]{display:none!important}
+body{background:#f6f8fc;--blue:#254ce7;--ink:#122344;--muted:#51658a}
+header>div{min-height:64px}.safe{background:transparent;padding:0;color:#3d6370}
+.modes{display:flex;justify-content:center;gap:3px;max-width:max-content;border:1px solid #dfe5f1;background:#eaf0f9;padding:4px;border-radius:12px;margin:27px auto 0}
+.modes a{text-decoration:none;border:1px solid transparent;color:#4b6082;border-radius:9px;font-size:14px;padding:8px 18px;font-weight:600;line-height:1.3;text-align:center;align-content:center}
+.modes a:hover{color:#2047cf;background:#f8faff}.modes a[aria-current]{background:white;box-shadow:0 2px 6px #15295713;color:#2047cf;border-color:#dde5f3;border-radius:9px}
+.scene{max-width:716px;margin:32px auto 0;text-align:center}
+.scene h1{font-size:clamp(34px,4vw,47px);letter-spacing:-.05em;line-height:1.1;margin:0 auto 12px;color:var(--ink);text-wrap:balance}
+.scene p{font-size:17px;margin:0 auto;color:var(--muted);text-wrap:balance}
+.preview{margin:26px 0 24px;border-radius:19px;border:1px solid #dce4f2;background:#fff;box-shadow:0 6px 24px #172f6408;overflow:hidden;text-align:left}
+.preview .bar{padding:15px 24px;border-bottom:1px solid #e8edf5;gap:5px}
+.preview .bar b{font-size:15px;letter-spacing:-.02em;color:#233756}
+.pager{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:550;color:#53698a}
+.pager button{border-radius:50%;width:32px;height:32px;padding:0;display:grid;place-items:center}
+.pager svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}
+.pair{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;padding:24px 12px;text-align:center;gap:6px}
+.pair svg{width:32px;height:32px;color:#95a5c1}
+.side>span{display:block;color:#54678a;font-size:15px;font-weight:550}
+.side strong{display:block;margin:4px 0;font-size:clamp(24px,3vw,34px);line-height:1.22;letter-spacing:-.035em;color:#16294e}
+.bars{display:flex;justify-content:center;gap:5px;margin:12px auto 0;width:85%;max-width:172px}
+.bars i{height:11px;flex:1;background:#4165ed;border-radius:3px}
+.bars i.ghost{background:#fffbf6;border:1.5px dashed #ca701f}
+.bars i.extra{background:#d97518}
+.conclusion{padding:17px 22px;display:flex;align-items:flex-start;gap:12px;background:#fff5e8;color:#8f4307;border-top:1px solid #fae3c3}
+.conclusion.ok{background:#e8f9f2;color:#006252;border-color:#ceede3}
+.conclusion span{display:grid;place-items:center;background:#bd550b;border-radius:50%;font-weight:750;color:#fff;line-height:1;width:22px;height:22px;flex:none;margin-top:2px}
+.conclusion.ok span{background:#00836c}
+.conclusion b{font-size:17px;display:block;letter-spacing:-.015em}
+.conclusion small{color:inherit;margin-top:2px;font-size:14px}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.actions button{font-size:16px;padding:13px 22px;border-radius:11px}
+.actions button.primary{box-shadow:0 3px 8px #2b51e72c}
+button.primary:hover{background:#133acc}
+.scene .privacy{font-weight:450;margin-bottom:24px}
+.scene .help{margin:0 auto 36px;color:#435b80;font-size:14px}
+.help button,.back{display:inline;padding:0;color:#2148c3;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+.back{margin:0 0 14px}.flow{margin-top:24px}
+.flow>.bar{margin:0 0 14px}
+.flow .fields:has(select:disabled){display:none}
+.flow .files p{font-size:14px}
+.flow h1{font-size:28px;margin:0}
+.flow details{margin-top:8px}
+.flow .review{background:#fff;color:#152446;border:1px solid #dce4f2}
+.flow .review p,.flow .review small{color:var(--muted)}
+.flow .review a{background:#e8efff}
+.flow .review textarea{background:#f5f8fe}
+.flow .review label{font-weight:450}
+.flow .review summary{font-size:14px}
+.flow .review h2{font-size:18px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #759aff;outline-offset:3px}
+@media(max-width:680px){
+ header>div{min-height:52px;padding-block:10px}.brand span{margin-left:10px;padding-left:10px;font-size:13px}
+ .safe{font-size:11px}.modes{margin:16px 12px 0;max-width:none;gap:0;justify-content:stretch}.modes a{padding:9px 5px;flex:1;font-size:13px}
+ .scene{margin:24px auto 0}.scene p{font-size:15px}.scene h1{font-size:32px;margin-bottom:10px}
+ .preview{margin:19px auto 17px}.preview .bar{padding:10px 12px}.preview .bar b{font-size:13px}.pager{gap:6px;font-size:12px}
+ .pair{grid-template-columns:1fr 18px 1fr;gap:2px;padding:19px 5px}.pair svg{width:18px}.side>span{font-size:13px}.side strong{font-size:22px}
+ .bars{gap:3px;width:86%}.bars i{height:9px}.conclusion{padding:12px;gap:9px}.conclusion b{font-size:15px}.conclusion small{font-size:13px}
+ .actions{flex-direction:column;gap:9px}.actions button{width:100%;padding:12px;font-size:15px}
+ .scene .privacy{font-size:12px;margin-bottom:14px}
+}
+@media(max-width:380px){.safe{display:none}.pager button{width:29px;height:29px}.preview .bar{padding:10px}.side strong{font-size:20px}.modes a{font-size:12px}}
+
+@media(max-width:500px){#stockView table{table-layout:auto}#stockView th{width:auto!important}#stockView td,#stockView th{padding:7px 3px}#stockView td:first-child{max-width:5rem}#stockView th:nth-child(2){white-space:nowrap} .flow h1{font-size:23px}.flow .toFiles{font-size:13px;padding:8px 11px}}
+.flow[data-step="sample"] .reportPane .showFiles, .flow[data-step="review"] .toFiles{display:none}.reportPane{scroll-margin:20px}.flow .toFiles{margin-left:auto}.flow .bar h1{margin-top:0!important}.flow .review h2{color:#17284b}.flow .back{font-weight:550;font-size:14px}.flow .review p{margin-bottom:12px}.flow[data-step="files"] .reportPane:has(.reportBody[hidden])~.review{display:none}#stockView th{width:25%}#stockView .grid{margin-top:12px}
 </style></head>
-<body><header><div><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><b>///</b> machina</a><span>Order Desk</span></div><div class="safe">● Offline · no uploads</div></div></header>
-<nav class="modes" aria-label="Reconciliation mode"><a href="#analytics">Shopify &amp; GA4</a><a href="#logistics">Orders &amp; shipments</a></nav>
-<main id="analyticsView"><h1>Which Shopify orders<br>are <em>missing in GA4?</em></h1>
-<p>Match two CSVs by order ID. Spot missing purchases, repeated IDs and unexpected transactions before you investigate the tracking setup. Free, in your browser.</p>
-<div class="hero-example">
-<div><strong>Five orders. Five rows in analytics. Do they match?</strong>
-<div class="dots" aria-label="Synthetic transaction IDs"><span>1001</span><span class="gap">1002 ?</span><span class="twice">1003 × 2</span><span>1004</span><span>1005</span></div>
-<small>Try the sample with one missing order and one repeated transaction ID.</small></div>
-<button id="gaSample" class="primary">Run Shopify &amp; GA4 sample →</button></div>
+<body><header><div><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><b>///</b> machina</a><span>Order Desk</span></div><div class="safe">Files stay on your device</div></div></header>
+<nav class="modes" aria-label="What to check"><a href="#logistics">Shipments</a><a href="#stock">Stock levels</a><a href="#analytics">Shopify &amp; GA4</a></nav>
+<main id="intro" class="scene">
+<h1 id="question"></h1><p id="promise"></p>
+<div class="preview">
+ <div class="bar"><b id="caseName"></b>
+ <div class="pager"><button id="prev" aria-label="Previous example"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+ <span id="counter"></span><button id="next" aria-label="Next example"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+ <div aria-live="polite" aria-atomic="true">
+ <div class="pair">
+ <div class="side"><span id="beforeLabel"></span><strong id="before"></strong><div id="beforeBars" class="bars" aria-hidden="true"></div></div>
+ <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M4 16h24m-9-9 9 9-9 9"/></svg>
+ <div class="side"><span id="afterLabel"></span><strong id="after"></strong><div id="afterBars" class="bars" aria-hidden="true"></div></div>
+ </div>
+ <div class="conclusion" id="finding"><span aria-hidden="true"></span><div><b id="resultText"></b><small id="solution"></small></div></div></div>
+</div>
+<div class="actions">
+ <button class="primary" id="start">Check my files →</button>
+ <button id="fSample">Run sample check</button><button id="stockSample" hidden>Run sample check</button><button id="gaSample" hidden>Run sample check</button>
+</div>
+<small class="privacy">Free · Two CSV files · No uploads or changes to your store</small>
+<div class="help"><button id="expert">Get a written order ID review for $45</button></div>
+</main>
+<main class="flow" id="analyticsView" hidden>
+<button class="back">← Back to example</button>
+<div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
+<div class="inputPanel">
 <section><h2>Prepare your two files</h2>
 <p>Use anonymous references only. Remove customer details. Select the same time zone, date range and eligible online orders on both sides.</p>
 <details><summary>Which columns do I need?</summary>
@@ -78,39 +145,35 @@ a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
 <p>Allow for reporting delays. Consent settings and sales channels can explain differences. A missing row alone does not establish a lost sale or a tracking fault.</p>
 <small>References · <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders" target="_blank" rel="noopener noreferrer">Shopify order CSV</a> · <a href="https://support.google.com/analytics/answer/12313109?hl=en" target="_blank" rel="noopener noreferrer">GA4 transaction IDs</a> · <a href="https://support.google.com/analytics/answer/11198161?hl=en" target="_blank" rel="noopener noreferrer">Reporting delays</a></small>
 </details></section>
-<div class="bar"><button id="sample">Try synthetic exports</button><button id="clear">Clear both files</button></div>
+<div class="bar"><button id="clear">Clear both files</button></div>
 <div class="grid">
 <section><h2><b>01</b> &nbsp; Expected orders</h2><label>Paid orders CSV<input id="a" type="file" accept=".csv,text/csv"></label><small id="source">Exclude cancelled and pending orders before import.</small>
 <div class="fields"><label>Order ID<select id="aId" disabled></select></label><label>Amount (optional)<select id="aSum" disabled></select></label></div></section>
 <section><h2><b>02</b> &nbsp; Destination records</h2><label>GA4 purchases or confirmations CSV<input id="b" type="file" accept=".csv,text/csv"></label><small id="target">Include a row per confirmation, even for retries.</small>
 <div class="fields"><label>Order ID<select id="bId" disabled></select></label><label>Amount (optional)<select id="bSum" disabled></select></label></div></section>
 </div>
-<section><div class="bar"><h2><b>03</b> &nbsp; Reconcile by ID</h2><button class="primary" id="run" disabled>Compare records →</button></div>
-<label class="option"><input type="checkbox" id="hash">Treat #1001 and 1001 as the same ID</label>
-<small>Only for numeric references. Leading zeros still matter.</small>
-<div id="notice" role="status">Choose two files or try the synthetic exports.</div>
-<div id="output" hidden><div class="stats" id="stats"></div><div class="bar"><h2>Exceptions</h2><a href="#review">Optional written review</a><button id="export" disabled>Download CSV ↓</button></div>
+</div><section class="reportPane"><div class="bar showFiles"><h2>Compare by order ID</h2><button class="primary" id="run" disabled>Compare records →</button></div>
+<div class="showFiles"><label class="option"><input type="checkbox" id="hash">Treat #1001 and 1001 as the same ID</label>
+<small>Only for numeric references. Leading zeros still matter.</small></div>
+<div id="notice" role="status">Choose both files to start.</div>
+<div class="reportBody" id="output" hidden><div class="stats" id="stats"></div><div class="bar"><h2>Exceptions</h2><a href="#review">Optional written review</a><button id="export" disabled>Download CSV ↓</button></div>
 <table><thead><tr><th>Order ID</th><th>Finding</th><th>What to check</th></tr></thead><tbody id="results"></tbody></table>
-<p id="foot"></p></div>
+<p id="foot"></p></div><button id="sample" hidden>Try a sample with amounts</button>
 <details><summary>File format and matching rules</summary>
 <p>One header row. UTF-8, comma or semicolon, up to 1,000 data rows, 50 columns and 1 MB per file. Use anonymous order references only. Leading zeros and letter case matter. Use letters and digits, with an optional leading # and internal dashes, dots, underscores or slashes.</p>
 <p>Select amounts on both sides or neither. Use one currency and the same accounting basis. Use a decimal point or comma and up to two decimals, without currency symbols or thousands separators. Duplicate rows are flagged before comparing amounts. Data is held only in this page until reset or closed. The downloaded exceptions file stays on your device.</p></details></section>
 <aside class="review" id="review">
-<h2>Want a second pair of eyes?</h2>
+<h2>Need a written order ID review?</h2>
 <p>I can review two anonymized CSV exports for missing and repeated orders and send you a written report through Fiverr messages. Up to 1,000 rows per file, three days, one revision. Tracking changes and access to your store are outside this review.</p>
 <a href="https://www.fiverr.com/alex_dev_84/find-missing-and-duplicate-orders-between-two-csv-exports" rel="noopener noreferrer" target="_blank">View my $45 review on Fiverr ↗</a>
 <small>Optional paid service. Check the current total on Fiverr. Opening the link does not send your data.</small>
-<label for="request">Optional note to copy into Fiverr</label><textarea rows="3" readonly id="request">I tried Order Desk (OD-GA4). Can you review my two anonymized exports? I can describe the date range and ID format here.</textarea>
+<details><summary>Message to copy into Fiverr</summary><label for="request">Optional note</label><textarea rows="3" readonly id="request">I tried Order Desk (OD-GA4). Can you review my two anonymized exports? I can describe the date range and ID format here.</textarea></details>
 </aside>
-<footer><small>Machina · Order Desk 1.2 · Independent tool. Shopify and Google are not affiliated with this project.</small></footer></main>
-<main id="freightView" hidden>
-<h1>Did every item <em>ship in full?</em></h1>
-<p>Compare order lines from your ERP or store with your warehouse dispatch file. Match each SKU across shipments and isolate short, excess or repeated lines. Free, with no signup.</p>
-<div class="route">
-<div><small>ORDER 1001 · MUG</small><strong>5 units ordered</strong></div>
-<div class="stack"><span><small>SHIPMENT A</small>2 units</span><span><small>SHIPMENT B</small>3 units</span></div>
-<div class="arrive"><strong>✓ 5 of 5 shipped</strong><small>Valid split</small></div>
-<button id="fSample">Run sample check →</button></div>
+<footer><small>Machina · Order Desk 1.3 · Independent tool. Shopify and Google are not affiliated with this project.</small></footer></main>
+<main class="flow" id="freightView" hidden>
+<button class="back">← Back to example</button>
+<div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
+<div class="inputPanel">
 <section><div class="bar"><h2>Before you compare</h2><button id="fClear">Clear logistics files</button></div>
 <p>Use anonymous references for one store, the same order group, cutoff and unit of measure. Include only items due to ship and confirmed dispatches for those orders. Exclude cancellations, returns and test rows.</p>
 <details><summary>CSV templates and matching rules</summary>
@@ -125,20 +188,35 @@ a{color:#2149cc}details li{margin:8px 0}details ol{padding-left:22px}
 <section><h2><b>02</b> Warehouse dispatches</h2><label>Shipment lines CSV<input type="file" id="f1" accept=".csv,text/csv"></label>
 <small id="fInfo1"></small><div class="fields"><label>Order ID<select id="f1col0" disabled></select></label><label>SKU<select id="f1col1" disabled></select></label><label>Shipped units<select id="f1col2" disabled></select></label><label>Shipment ID<select id="f1col3" disabled></select></label></div></section>
 </div>
-<section><div class="bar"><h2><b>03</b> Check order lines</h2><button class="primary" id="fRun" disabled>Compare shipments →</button></div>
-<div class="hint" id="fNotice" role="status">Choose both files or try the sample.</div>
-<div id="fOutput" hidden><div class="stats" id="fStats"></div>
+</div><section class="reportPane"><div class="bar showFiles"><h2>Check order lines</h2><button class="primary" id="fRun" disabled>Compare shipments →</button></div>
+<div class="hint" id="fNotice" role="status">Choose both files to start.</div>
+<div class="reportBody" id="fOutput" hidden><div class="stats" id="fStats"></div>
 <div class="bar"><select id="fScope" aria-label="Filter results"><option value="all">All lines</option><option value="review">Needs review</option><option value="split">Valid splits</option></select>
 <button id="fExport">Download selected rows ↓</button></div>
 <table><thead><tr><th>Order / SKU</th><th>Shipped / ordered</th><th>Result</th><th>Next check</th></tr></thead><tbody id="fRows"></tbody></table>
 <small class="tableFoot" id="fFoot"></small></div></section>
 <aside class="review">
 <h2>Need a written order ID review?</h2>
-<p>I can check two anonymized CSV exports for missing and repeated orders and send a written report through Fiverr. One store and date range, one shared order ID, up to 1,000 rows per file, three days and one revision. The line check above is free. Warehouse integration and system changes are outside the review.</p>
+<p>I can check two anonymized CSV exports for missing and repeated orders and send a written report through Fiverr. One store and date range, one shared order ID, up to 1,000 rows per file, three days and one revision. Warehouse integration and system changes are outside the review.</p>
 <a target="_blank" rel="noopener noreferrer" href="https://www.fiverr.com/alex_dev_84/find-missing-and-duplicate-orders-between-two-csv-exports">View the $45 review on Fiverr ↗</a>
 <small>Optional paid service. Confirm the total on Fiverr. The link sends no files.</small>
-<label for="fNote">Optional message to copy into Fiverr</label><textarea rows="3" readonly id="fNote">I tried Order Desk (OD-WMS). Can you review missing or repeated order IDs in two anonymized exports? I can explain how the warehouse records split shipments.</textarea></aside>
-<footer><small>Machina · Order Desk 1.2 · Results describe the two exports. Check dispatch records before changing or resending an order.</small></footer></main>
+<details><summary>Message to copy into Fiverr</summary><label for="fNote">Optional note</label><textarea rows="3" readonly id="fNote">I tried Order Desk (OD-WMS). Can you review missing or repeated order IDs in two anonymized exports? I can explain how the warehouse records split shipments.</textarea></details></aside>
+<footer><small>Machina · Order Desk 1.3 · Results describe the two exports. Check dispatch records before changing or resending an order.</small></footer></main>
+<main class="flow" id="stockView" hidden>
+<button class="back">← Back to example</button>
+<div class="bar"><h1 class="flowTitle">Check your files</h1><button class="primary toFiles" hidden>Check my files →</button></div>
+<div class="inputPanel"><p>Use available units for the same items, locations and time. Exclude reserved stock on both sides. Remove customer details.</p>
+<details><summary>CSV rules and examples</summary><p>One row per SKU in each file. Use whole numbers including zero. A missing row is different from zero. Use matching letter case and keep leading zeros. Up to 1,000 data rows, 50 columns and 1 MB per UTF-8 CSV. Use commas or semicolons.</p>
+<button id="sTemplate0">Warehouse CSV ↓</button> <button id="sTemplate1">Store CSV ↓</button></details>
+<div class="bar"><button id="sClear">Clear files</button></div><div class="grid files"></div>
+</div>
+<section class="reportPane"><div class="bar showFiles"><h2>Stock differences</h2><button id="sRun" class="primary" disabled>Compare stock →</button></div>
+<p id="sNotice" role="status">Choose both stock files.</p>
+<div class="reportBody" id="sOutput" hidden><div class="bar"><strong id="sTotal"></strong><button id="sExport" disabled>Download differences ↓</button></div>
+<table><thead><tr><th>SKU</th><th>Warehouse</th><th>Store</th><th>Finding</th></tr></thead><tbody id="sRows"></tbody></table>
+<small>Check location filters, reservations and recent sales before changing stock. The first 100 differences are shown. The CSV includes all differences.</small>
+</div></section>
+</main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -246,7 +324,7 @@ function compare(){
   let exact=0,missing=0,duplicates=0,other=0;
   for(const id of ids){
    const l=a.get(id)||[],r=b.get(id)||[],flags=[],checks=[];
-   if(l.length>1||r.length>1){duplicates++;flags.push('Repeated rows ('+l.length+' / '+r.length+')');checks.push('Check split shipments and repeated exports');}
+   if(l.length>1||r.length>1){duplicates++;flags.push('Repeated rows ('+l.length+' / '+r.length+')');checks.push('Check for duplicate events or repeated exports');}
    if(!l.length){flags.push('Unexpected');checks.push('Check date range and order ID');other++;}
    else if(!r.length){flags.push('Missing');checks.push('Check ID format, time window, consent and source channel');missing++;}
    else if(l.length===1&&r.length===1&&l[0]!==r[0]){other++;flags.push('Amount mismatch');checks.push('Check taxes and discounts in the same currency');}
@@ -275,7 +353,7 @@ el('gaSample').onclick=()=>{
  load('b',{...parse('Transaction ID\n1001\n1003\n1003\n1004\n1005'),sample:true},'Synthetic purchase rows');
  el('aId').value='0';el('hash').checked=true;
  compare();
- el('notice').scrollIntoView({block:'center'});
+ el('sample').hidden=false;
 };
 el('sample').onclick=()=>{
  reset();
@@ -292,6 +370,12 @@ el('export').onclick=()=>{
 el('clear').onclick=reset;el('run').onclick=compare;
 el('hash').onchange=invalidate;
 document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalidate);
+ function download(name,csv){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ }
+
 // Shipment reconciliation is independent of the order-level analytics check.
 (()=>{
  const files=[null,null], generation=[0,0];
@@ -303,17 +387,6 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
  const columns=[0,1].map(i=>mapping.slice(0,3+i).map((_,c)=>el('f'+i+'col'+c)));
  const keyPattern=/^#?[A-Za-z0-9][A-Za-z0-9_./-]{0,63}$/;
  let lines=[],visible=[];
- function route(){
-  const shipping=location.hash==='#logistics';
-  el('analyticsView').hidden=shipping;
-  el('freightView').hidden=!shipping;
-  for(const a of document.querySelectorAll('.modes a')){
-   if((a.hash==='#logistics')===shipping)a.setAttribute('aria-current','page');
-   else a.removeAttribute('aria-current');
-  }
-  if(location.hash==='#review')el('review')?.scrollIntoView();
-  else if(shipping||location.hash==='#analytics')window.scrollTo(0,0);
- }
  function status(msg,bad=false){
   el('fNotice').textContent=msg;el('fNotice').classList.toggle('error',bad);
  }
@@ -322,7 +395,7 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
   el('fRows').replaceChildren();el('fStats').replaceChildren();
   el('fOutput').hidden=true;el('fExport').disabled=true;el('fScope').value='all';
   el('fRun').disabled=!files.every(Boolean);
-  status(el('fRun').disabled?'Choose both files or try the sample.':'Confirm the selected columns, then compare.');
+  status(el('fRun').disabled?'Choose both files to start.':'Confirm the selected columns, then compare.');
  }
  function assign(i,data){
   files[i]=data;
@@ -412,11 +485,6 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
    render();el('fOutput').hidden=false;
   }catch(e){status(e.message,true);}
  }
- function download(name,csv){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
- }
  el('fExport').onclick=()=>{
   if(!visible.length)return;
   const rows=[['order_id','sku','ordered_units','shipped_units','shipment_count','finding','next_check'],
@@ -442,8 +510,184 @@ document.querySelectorAll('#analyticsView select').forEach(x=>x.onchange=invalid
  el('fClear').onclick=()=>clearFiles();el('fScope').onchange=render;
  el('fRun').onclick=run;el('fSample').onclick=()=>{
   clearFiles();examples.forEach((s,i)=>assign(i,{...parse(s),sample:true}));run();
-  el('fNotice').scrollIntoView({block:'start'});
+  el('fScope').value='review';render();
  };
- clearFiles();window.addEventListener('hashchange',route);route();
+ clearFiles();
 })();
+// Compare snapshots only. Missing, zero and repeated stock rows have distinct meanings.
+(()=>{
+ const data=[null,null],ticket=[0,0],keys=[],qty=[];
+ const examples=['sku,available\nMUG,3\nPEN,0\nCAP,4\nBAG,2','sku,available\nMUG,5\nPEN,1\nCAP,4'];
+ let report=[];
+ function invalidate(){
+  report=[];el('sRows').replaceChildren();el('sOutput').hidden=true;el('sExport').disabled=true;
+  el('sRun').disabled=!data.every(Boolean);
+  el('sNotice').textContent=el('sRun').disabled?'Choose both stock files.':'Check your columns, then compare.';
+ }
+ function set(i,d){
+  data[i]=d;
+  for(const [select,rx] of [[keys[i],/^(sku|product_sku|item_code|articolo)$/i],[qty[i],/^(available|available_qty|quantity|stock|quantity_available|qty|giacenza|disponibile)$/i]]){
+   select.replaceChildren(new Option('Choose column',''));select.disabled=!d;
+   if(!d)continue;
+   d.headers.forEach((v,n)=>select.add(new Option(v,String(n))));
+   const found=d.headers.map((v,n)=>rx.test(v.replace(/[ -]/g,'_'))?n:-1).filter(n=>n>=0);
+   if(found.length===1)select.value=String(found[0]);
+  }
+  invalidate();
+ }
+ function clear(keep=-1){
+  for(const i of [0,1]){ticket[i]++;if(keep!==i)el('s'+i).value='';set(i,null);}
+ }
+ function run(){
+  invalidate();if(!data.every(Boolean))return;
+  try{
+   const records=new Map();
+   for(const i of [0,1]){
+    const sk=keys[i].value,q=qty[i].value;
+    if(!sk||!q||sk===q)throw Error('Choose a SKU column and a different quantity column in both files.');
+    for(const [n,r] of data[i].rows.entries()){
+     const k=r[sk],v=r[q];
+     if(!/^[a-zA-Z0-9][a-zA-Z0-9_./-]{0,63}$/.test(k)||!/^\d{1,9}$/.test(v))
+      throw Error((i?'Store':'Warehouse')+' · row '+(n+1)+' needs a plain SKU and whole units from 0 to 999999999.');
+     const pair=records.get(k)||[null,null];
+     pair[i]=pair[i]===null?Number(v):'Repeated';records.set(k,pair);
+    }
+   }
+   for(const [k,[a,b]] of records){
+    const reason=[a,b].includes('Repeated')?'Repeated SKU':a===null?'No warehouse row':b===null?'No store row':
+      b>a?'Store shows '+(b-a)+' more':b<a?'Store shows '+(a-b)+' fewer':'';
+    if(reason)report.push([k,a,b,reason]);
+   }
+   for(const r of report.slice(0,100)){
+    const row=el('sRows').insertRow();
+    for(const v of r)row.insertCell().textContent=v??'—';
+   }
+   el('sNotice').textContent=(data[0].sample?'Sample · ':'')+records.size+' SKUs compared';
+   el('sTotal').textContent=report.length+' to review';
+   el('sOutput').hidden=false;el('sExport').disabled=!report.length;
+  }catch(e){el('sNotice').textContent=e.message;}
+ }
+ for(const i of [0,1]){
+  const area=document.createElement('section');
+  area.innerHTML='<h2>'+(i?'Store':'Warehouse')+'</h2><label>Stock CSV<input accept=".csv,text/csv" type="file" id="s'+i+'"></label><div class="fields"><label>SKU<select></select></label><label>Available units<select></select></label></div>';
+  el('stockView').querySelector('.files').append(area);
+  [keys[i],qty[i]]=area.querySelectorAll('select');
+  keys[i].onchange=qty[i].onchange=invalidate;
+  el('sTemplate'+i).onclick=()=>download((i?'shop':'warehouse')+'-stock.csv',examples[i]+'\n');
+  el('s'+i).onchange=async e=>{
+   const f=e.target.files[0];if(!f)return;
+   if(data.some(d=>d?.sample))clear(i);
+   const rev=++ticket[i];set(i,null);
+   try{
+    if(f.size>1000000)throw Error('Use a CSV of at most 1 MB.');
+    const bytes=await f.arrayBuffer();if(rev!==ticket[i])return;
+    set(i,parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+   }catch(err){if(rev===ticket[i])el('sNotice').textContent=err instanceof TypeError?'Use a UTF-8 CSV.':err.message;}
+  };
+ }
+ el('sClear').onclick=()=>clear();
+ el('sRun').onclick=run;
+ el('sExport').onclick=()=>{
+  if(!report.length)return;
+  download('stock-differences.csv',[['sku','warehouse','store','finding'],...report].map(r=>r.map(v=>'"'+(v??'')+'"').join(',')).join('\r\n')+'\r\n');
+ };
+ el('stockSample').onclick=()=>{clear();examples.forEach((s,i)=>set(i,{...parse(s),sample:true}));run();};
+ clear();
+})();
+// Direct links retain their mode. Sample reports and client files never mix.
+const scenes={
+ logistics:{view:'freightView',sample:'fSample',clear:'fClear',run:'fRun',
+  title:'Did every item ship?',sub:'Compare order quantities with the warehouse shipping report.',
+  labels:['Ordered','Shipped'],cases:[
+   ['Order #1002 · Pens',4,3,'4 pens','3 pens','1 pen is missing from the shipping report','Check for a second parcel before sending a replacement.'],
+   ['Order #1003 · T-shirts',2,0,'2 shirts','No record','No shipment found','Check whether this order reached the warehouse before the cut-off.'],
+   ['Order #1001 · Mugs',5,5,'5 mugs','2 + 3 mugs','All 5 mugs are accounted for','Two parcels complete the order. No action needed.']]},
+ stock:{view:'stockView',sample:'stockSample',clear:'sClear',run:'sRun',
+  title:'Are you selling more than you have?',sub:'Compare available stock in your warehouse and online store.',
+  labels:['Warehouse','Online store'],cases:[
+   ['SKU MUG · Mugs',3,5,'3 available','5 for sale','2 more mugs listed than available','Check recent sales and reservations before changing the listing.'],
+   ['SKU PEN · Pens',0,1,'Out of stock','1 for sale','This item may oversell','Check when the last sale reached the store.'],
+   ['SKU CAP · Caps',4,4,'4 available','4 for sale','The quantities match','Both exports show the same number of caps.']]},
+ analytics:{view:'analyticsView',sample:'gaSample',clear:'clear',run:'run',
+  title:'Which sales did Google Analytics miss?',sub:'Compare paid Shopify orders with purchases in Google Analytics (GA4).',
+  labels:['Shopify','Google Analytics'],cases:[
+   ['Order #1002',1,0,'Paid','No record','Order #1002 is missing from Analytics','Check the transaction ID and reporting window. The order is still paid.'],
+   ['Order #1003',1,2,'1 order','2 entries','One sale appears twice','Check for a repeated purchase event before counting the revenue twice.'],
+   ['Order #1004',1,1,'1 order','1 entry','The order appears once','Both files contain one record with the same ID.']]}
+};
+let current,slide;
+function preview(){
+ const [name,a,b,left,right,outcome,check]=current.cases[slide];
+ const copy={caseName:name,counter:'Example '+(slide+1)+' / '+current.cases.length,beforeLabel:current.labels[0],afterLabel:current.labels[1],before:left,after:right,resultText:outcome,solution:check};
+ for(const [id,value] of Object.entries(copy))el(id).textContent=value;
+ el('finding').classList.toggle('ok',a===b);
+ el('finding').firstElementChild.textContent=a===b?'✓':'!';
+ for(const [id,n] of [['beforeBars',a],['afterBars',b]]){
+  const bars=el(id);bars.replaceChildren();
+  for(let i=0;i<Math.max(a,b);i++){
+   const bar=document.createElement('i');
+   bar.className=i>=n?'ghost':i>=a?'extra':'';
+   bars.append(bar);
+  }
+ }
+}
+function home(){
+ for(const cfg of Object.values(scenes)){
+  el(cfg.view).hidden=true;el(cfg.sample).hidden=cfg!==current;
+ }
+ // A sample must never replace a user's files, even during a read.
+ const hasFiles=Array.from(el(current.view).querySelectorAll('input[type=file]')).some(x=>x.files.length);
+ el('start').textContent=hasFiles?'Back to my files →':'Check my files →';
+ el(current.sample).hidden=hasFiles;
+ el('question').textContent=current.title;el('promise').textContent=current.sub;
+ el('expert').parentNode.hidden=current===scenes.stock;
+ el('intro').hidden=false;preview();window.scrollTo(0,0);
+}
+function route(){
+ const mode=location.hash.slice(1);
+ current=mode==='stock'?scenes.stock:mode==='analytics'||mode==='review'?scenes.analytics:scenes.logistics;
+ slide=0;
+ for(const link of document.querySelectorAll('.modes a')){
+  if(scenes[link.hash.slice(1)]===current)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ home();
+ if(mode==='review')showFlow('review');
+}
+function showFlow(step){
+ const view=el(current.view),sample=step==='sample',review=step==='review';
+ el('intro').hidden=true;view.hidden=false;
+ view.dataset.step=step;
+ el('sample').hidden=!(sample&&current===scenes.analytics);
+ if(step==='files'&&view.dataset.demo==='yes'){
+   el(current.clear).click();delete view.dataset.demo;
+ }
+ if(sample)view.dataset.demo='yes';
+ view.querySelector('.inputPanel').hidden=sample||review;
+ view.querySelector('.reportPane').hidden=review;
+ const offer=view.querySelector('.review');
+ if(offer)offer.hidden=step==='files'&&view.querySelector('.reportBody').hidden;
+ view.querySelector('.toFiles').hidden=!sample;
+ view.querySelector('.flowTitle').textContent=sample?'Sample report':review?'Order ID review':'Check your files';
+ window.scrollTo(0,0);view.querySelector('.back').focus({preventScroll:true});
+}
+for(const cfg of Object.values(scenes)){
+ const view=el(cfg.view);
+ view.querySelector('.back').onclick=()=>{home();el('start').focus({preventScroll:true});};
+ view.querySelector('.toFiles').onclick=()=>showFlow('files');
+ el(cfg.sample).addEventListener('click',()=>showFlow('sample'));
+ el(cfg.run).addEventListener('click',()=>{
+  const output=view.querySelector('.reportBody'),offer=view.querySelector('.review');
+  if(offer)offer.hidden=output.hidden;
+  if(!output.hidden)view.querySelector('.reportPane').scrollIntoView({block:'start'});
+ });
+}
+el('sample').addEventListener('click',()=>window.scrollTo(0,0));
+el('start').onclick=()=>showFlow('files');
+el('expert').onclick=()=>showFlow('review');
+el('prev').onclick=()=>{slide=(slide+current.cases.length-1)%current.cases.length;preview();};
+el('next').onclick=()=>{slide=(slide+1)%current.cases.length;preview();};
+document.querySelectorAll('.modes a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route();}));
+window.addEventListener('hashchange',route);route();
+
 </script></body></html>
