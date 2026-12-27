@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5G3vbabcmnx1LIDv8LMBEPDHYRs3ypGcQn6CKxYaDf0='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DEF5n7tD2U9NFB2x4CsOaN+K1HZUsINnnOrlOfB3nE4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Follow-up · Customer desk</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -43,11 +43,63 @@ header>div,main{padding-inline:15px}main{padding-top:22px}.stats{grid-template-c
 td{padding:0;border:none;font-size:13px}td:nth-child(even){text-align:right}td:last-child:after{display:none}
 .pagehead{align-items:flex-start;flex-wrap:wrap}.pagehead p{font-size:12px}.primary{padding:11px}footer{gap:6px}footer span{flex-basis:100%}footer .right{margin:0}
 dialog{padding:16px}.fields{gap:10px}label>*{padding:9px 6px}header small{font-size:12px}.person{gap:7px}.initial{width:31px;height:31px;font-size:11px}}
+.for-team{display:flex;align-items:center;gap:14px;text-align:right}
+.for-team strong{font-size:14px;font-weight:600;color:white;border-right:1px solid #ffffff47;padding-right:14px}
+.tools{display:flex;gap:10px}
+.with-icon{display:inline-flex;align-items:center;gap:8px;justify-content:center;color:#096955}
+.with-icon svg{width:18px;height:18px}
+.date-field{display:flex;align-items:stretch;position:relative}
+.date-field input{width:100%;padding-right:42px}
+.date-field input::-webkit-calendar-picker-indicator{display:none}
+.date-field button{position:absolute;inset:2px 2px 2px auto;border:0;padding:0 10px}
+#calendar{width:min(845px,96%);padding:0}
+.cal-header{padding:18px 24px;border-bottom:1px solid #dde5e2}
+.cal-body{display:grid;grid-template-columns:1.04fr 1fr}
+.month,.agenda{padding:21px;min-width:0}
+.month .row{gap:6px;margin-bottom:16px}
+.month .row button,.cal-header button,.agenda button.link{padding:6px 10px}
+.month h3,.agenda h3{margin:0;font-size:17px;letter-spacing:-.3px}
+.month .row button:not(#today){font-size:22px;line-height:20px}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.week{color:#536969;font-weight:600;font-size:12px;margin:6px 0}
+.days button{position:relative;min-height:44px;padding:5px 0;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.days button.busy{background:#e2f5ee;color:#055944}
+.days button[aria-current=date]{border-color:#168167}
+.days button[aria-pressed=true]{background:#096955;color:white}
+.days button:hover{border-color:#074f42}
+.days sup{position:absolute;right:2px;top:2px;font:600 10px/14px system-ui;min-width:14px;border-radius:8px;background:#096955;color:#fff}
+.days button[aria-pressed=true] sup{color:#096955;background:white}
+.legend{font-size:12px;color:#516667;margin:16px 0 0;display:flex;align-items:center;gap:6px}
+.legend:before{content:'';width:11px;height:11px;border-radius:3px;display:inline-block;background:#e2f5ee;border:1px solid #77b8a5}
+.agenda{background:#f6faf8;border-left:1px solid #dde5e2;display:flex;flex-direction:column;gap:12px}
+.agenda .row{flex-wrap:wrap;gap:7px}.agenda .link{border:0;color:#096955;background:none;font-size:13px;padding:4px 0}
+#events{overflow:auto;max-height:min(540px,66dvh);scrollbar-width:thin}
+#events h4{font-size:12px;color:#40675f;margin:13px 0 7px}#events h4:first-child{margin-top:0}
+.event{display:block;width:100%;padding:10px 12px;border:1px solid #e0e9e5;background:white;border-radius:10px;margin-bottom:7px;overflow-wrap:anywhere;text-align:left;font-size:14px}
+.event span{font-weight:650}.event small{display:block;margin-top:3px;font-weight:400}
+button.event:after{content:'›';font-size:20px;position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#528478}
+button.event{position:relative;padding-right:28px}
+.event:focus-visible{outline-offset:-3px}
+#apply-date{margin-top:auto}
+@media(max-width:750px){
+ .cal-body{grid-template-columns:1fr}.month,.agenda,.cal-header{padding:13px}
+ .month .row{margin-bottom:8px}.month h3,.agenda h3{font-size:15px}
+ .days button{min-height:38px}.days sup{right:0;top:0;min-width:11px;font-size:9px;line-height:11px}
+ .agenda{border-left:0;border-top:1px solid #dde5e2}#events{max-height:none;overflow:visible}
+ .cal-header{position:sticky;top:0;z-index:2;background:white}
+ #apply-date{position:sticky;bottom:0;box-shadow:0 6px 0 7px #f6faf8}
+ .legend{margin-top:10px}.cal-header h2{font-size:20px}
+ .for-team{align-items:flex-end;flex-direction:column;gap:1px}.for-team strong{padding:0;border:0;font-size:12px}
+ .pagehead .tools{margin:0;width:100%}.tools button{flex:1;padding-inline:5px}
+ header>div{gap:7px}header b{font-size:18px}header svg{width:26px}
+}
 </style></head>
 <body>
-<header><div><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#b9f4c7"/><path d="M8 17l6 6 12-13M19 24h7" stroke="#113935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Follow-up</b><small class="right">Local demo · Sample data</small></div></header>
+<header><div><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#b9f4c7"/><path d="M8 17l6 6 12-13M19 24h7" stroke="#113935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Follow-up</b><small class="right for-team"><strong>Prepared for your team</strong>Local demo · Sample data</small></div></header>
 <main>
-<div class="row pagehead"><div><h1>Customers</h1><p class="hint" id="day"></p></div><button id="add" class="right primary">＋ Add customer</button></div>
+<div class="row pagehead"><div><h1>Customers</h1><p class="hint" id="day"></p></div>
+<div class="right tools"><button class="with-icon" id="schedule" aria-haspopup="dialog"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g id="cal-icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m-3 3h7"/></g></svg>Calendar</button>
+<button id="add" class="primary">＋ Add customer</button></div></div>
 <details><summary>Try a follow-up in 30 seconds</summary>
 <ol><li>Select <b>Due today</b> and open a customer. Add a note and move their next follow-up to tomorrow.</li>
 <li>Choose <b>Save changes</b>. The number due today drops by one. Click <b>Next 7 days</b> to see the new date.</li>
@@ -67,12 +119,28 @@ dialog{padding:16px}.fields{gap:10px}label>*{padding:9px 6px}header small{font-s
 <label>Full name<input name="name" required maxlength="70" autofocus></label><label>Company<input name="company" maxlength="70"></label>
 <label class="wide">Email<input type="email" name="email" maxlength="180"></label>
 <label>Status<select name="status" id="status"></select></label>
-<label>Next follow-up<input type="date" name="due" min="1900-01-01" max="9999-12-31"></label>
+<div><label for="due">Next follow-up</label><div class="date-field" style="margin-top:5px;font-weight:400"><input type="date" id="due" name="due" min="1900-01-01" max="9999-12-31">
+<button type="button" class="with-icon" id="pick" aria-label="Choose a date and see other follow-ups" aria-haspopup="dialog"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#cal-icon"/></svg></button></div></div>
 <label class="wide">Next action<input name="task" maxlength="120" placeholder="What needs to happen next?"></label>
 <label class="wide">Notes<textarea name="notes" maxlength="3000" placeholder="Record the latest conversation…"></textarea></label>
 </div>
 <div class="row"><button id="remove" class="danger" type="button">Delete</button><button class="right" type="button" id="cancel">Cancel</button><button class="primary" type="button" id="save">Save changes</button></div></form></dialog>
 <dialog id="action" aria-labelledby="question"><h2 id="question"></h2><p id="details"></p><div class="row"><button class="right" id="back">Cancel</button><button id="confirm" class="danger"></button></div></dialog>
+<dialog id="calendar" aria-labelledby="cal-title">
+ <div class="row cal-header"><h2 id="cal-title">Follow-up calendar</h2><button id="cal-close" class="right" aria-label="Close calendar">✕</button></div>
+ <div class="cal-body">
+  <section class="month" aria-labelledby="month-name">
+   <div class="row"><h3 id="month-name" aria-live="polite"></h3><button class="right" id="today">Today</button><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div>
+   <div class="week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+   <div class="days"></div><p class="legend" id="legend"></p>
+  </section>
+  <section class="agenda" aria-labelledby="agenda-title">
+   <div class="row"><h3 id="agenda-title" aria-live="polite"></h3><button class="link right" id="upcoming">Upcoming</button></div>
+   <div id="events"></div>
+   <button id="apply-date" class="primary" hidden></button>
+  </section>
+ </div>
+</dialog>
 <script>
 'use strict';
 const $=q=>document.querySelector(q);
@@ -94,6 +162,75 @@ let customers=sample(), current=null, filter=0;
 function text(parent,tag,value,cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e;
 }
+// Use local calendar dates throughout, including across daylight-saving changes.
+const planner=$('#calendar'),dueField=$('#due');
+let picking=false,selected='',month;
+const parseDay=key=>new Date(key+'T12:00:00');
+const monthOf=key=>parseDay(key.slice(0,7)+'-01');
+const fullDay=key=>parseDay(key).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function calendarView(){
+ const today=day(0),hasDay=Boolean(selected),byDate=new Map();
+ for(const c of customers){
+   if(!c.due||(picking&&c===current))continue;
+   if(!byDate.has(c.due))byDate.set(c.due,[]);
+   byDate.get(c.due).push(c);
+ }
+ $('#month-name').textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ $('#prev').disabled=dateKey(month)==='1900-01-01';
+ $('#next').disabled=dateKey(month)==='9999-12-01';
+ $('#legend').textContent=picking?'Other follow-ups on this date':'Number of follow-ups · Select a date';
+ const days=$('.days');days.replaceChildren();
+ for(let i=0;i<(month.getDay()+6)%7;i++)text(days,'span','');
+ const cursor=new Date(month);
+ while(cursor.getMonth()===month.getMonth()){
+   const key=dateKey(cursor),n=byDate.get(key)?.length||0;
+   const btn=text(days,'button',cursor.getDate(),n?'busy':'');
+   btn.dataset.day=key;
+   btn.setAttribute('aria-label',fullDay(key)+', '+n+(picking?' other':'')+' follow-up'+(n===1?'':'s'));
+   btn.setAttribute('aria-pressed',String(selected===key));
+   if(key===today)btn.setAttribute('aria-current','date');
+   if(n)text(btn,'sup',n>99?'99+':n);
+   btn.onclick=()=>{selected=key;calendarView();$('.days [aria-pressed=true]').focus({preventScroll:true})};
+   cursor.setDate(cursor.getDate()+1);
+ }
+ const dates=[...byDate.keys()].sort();
+ const list=hasDay?[selected]:dates.filter(k=>k>=today);
+ const events=$('#events');events.replaceChildren();events.scrollTop=0;
+ $('#agenda-title').textContent=hasDay?formatDate(selected):picking?'Other upcoming follow-ups':'Upcoming follow-ups';
+ $('#upcoming').hidden=!hasDay;
+ if(!list.length)text(events,'p','No upcoming follow-ups.','hint');
+ for(const key of list){
+   const items=byDate.get(key)||[];
+   if(!items.length)text(events,'p',picking?'No other follow-ups on this date.':'No follow-ups on this date.','hint');
+   if(!hasDay)text(events,'h4',(key===today?'Today · ':key===day(1)?'Tomorrow · ':'')+formatDate(key));
+   for(const c of items){
+     const row=text(events,picking?'div':'button','','event');
+     text(row,'span',c.name);text(row,'small',c.task||c.company||c.status);
+     if(!picking)row.onclick=()=>{planner.close();openCustomer(c)};
+   }
+ }
+ const apply=$('#apply-date');apply.hidden=!picking||!hasDay;
+ if(!apply.hidden)apply.textContent='Use '+formatDate(selected);
+}
+function openCalendar(editing){
+ picking=editing;
+ selected=editing&&dueField.validity.valid?dueField.value:'';
+ month=monthOf(selected||day(0));
+ $('#cal-title').textContent=picking?'Choose a follow-up date':'Follow-up calendar';
+ calendarView();planner.showModal();planner.scrollTop=0;
+}
+$('#schedule').onclick=()=>openCalendar(false);
+$('#pick').onclick=()=>openCalendar(true);
+$('#cal-close').onclick=()=>planner.close();
+$('#upcoming').onclick=()=>{selected='';month=monthOf(day(0));calendarView();$('#today').focus()};
+$('#today').onclick=()=>{selected=day(0);month=monthOf(selected);calendarView()};
+for(const [id,delta] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
+ month.setMonth(month.getMonth()+delta);selected=dateKey(month);calendarView();
+};
+$('#apply-date').onclick=()=>{
+ if(!picking||!selected)return;
+ dueField.value=selected;dueField.dispatchEvent(new Event('input',{bubbles:true}));planner.close();
+};
 function render(){
  const now=day(0);
  $('#day').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Select a customer to edit';
