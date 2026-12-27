@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Workflow Check · Record &amp; email</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132944;--muted:#526478;--line:#dbe3eb;--pale:#f4f7fb;--teal:#026959;--mint:#e1f7f0;--rust:#a24218;--peach:#fff0df;--blue:#2556cc}
+body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+header{background:#102844;color:#fff}
+.wrap{width:min(1040px,93%);margin:auto}
+nav,.row,.brand,.inline,.tools{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}
+nav{min-height:64px}
+.brand{font-size:19px;font-weight:720;letter-spacing:-.6px}
+nav small{color:#cbddf1}
+svg{flex:none}
+main{padding:34px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.8vw,40px);line-height:1.16;letter-spacing:-.045em}
+h2{font-size:19px;letter-spacing:-.035em}
+h3{font-size:15px}
+p,small,footer,summary,label,.small{color:var(--muted)}
+small,.small,footer{font-size:13px}
+.intro p{margin:9px 0 23px;font-size:16px}
+.box{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 6px #24375105}
+.control{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:18px}
+label,.tag{font-weight:680;display:block;font-size:13px}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #cbd6e2;border-radius:9px;background:#fff;min-height:44px;padding:8px 13px;font-weight:600;max-width:100%}
+select{width:100%;margin-top:5px;color:var(--ink);font-size:15px;font-weight:520}
+button:hover,select:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #5281eb;outline-offset:3px}
+.primary{background:#194ec6;color:white;border:0;padding:10px 21px}
+.primary:hover{background:#113d9e}
+button:disabled{opacity:.55;cursor:default}
+.text{border:none;background:none;padding:6px;color:var(--blue);font-size:14px}
+.text:hover{text-decoration:underline}
+.lead{padding:0 22px 18px;font-size:14px}
+code,.mono{font:600 14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:#edf1f7;padding:3px 6px;border-radius:4px;color:#1b365a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.run{overflow:hidden;position:relative;min-width:0}
+.run .row{padding:17px 21px;border-bottom:1px solid var(--line);gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:740;padding:4px 10px;border-radius:30px;background:#eff3f9;color:#526478}
+.good{background:var(--mint);color:var(--teal)}
+.warn{background:var(--peach);color:var(--rust)}
+.trace{list-style:none;padding:17px 22px;margin:0}
+.trace li{display:flex;gap:12px;position:relative;padding-bottom:18px;align-items:flex-start}
+.trace li:last-child{padding-bottom:0}
+.trace li:not(:last-child):before{content:"";position:absolute;left:14px;top:31px;bottom:2px;border-left:1.5px dashed #c3d0dd}
+.dot{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:800;font-size:15px}
+.idle{color:#718096;background:#eff3f7}
+.trace p{font-size:14px;margin-top:1px}
+.result{padding:13px 20px;display:flex;gap:20px;align-items:center;border-top:1px solid var(--line);background:#fafbfd;flex-wrap:wrap}
+.result strong{font-size:20px;margin-right:5px}
+.result span{font-size:14px;color:var(--muted)}
+.callout{padding:17px 21px;gap:20px}
+.callout p{font-size:14px;margin-top:3px}
+.callout button{flex:none}
+.active .dot{animation:appear .26s ease both}
+.active li:nth-child(2) .dot{animation-delay:.06s}
+.active li:nth-child(3) .dot{animation-delay:.12s}
+.active li:nth-child(4) .dot{animation-delay:.18s}
+@keyframes appear{from{transform:scale(.7);opacity:.2}to{transform:scale(1);opacity:1}}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:650;padding:16px 21px;color:var(--ink)}
+.detail{padding:0 21px 14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+pre{margin:8px 0;background:var(--pale);padding:13px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+footer{padding:16px 2px 6px;line-height:1.65}
+footer strong{color:var(--ink)}
+@media(max-width:790px){.control{grid-template-columns:1fr 1fr;gap:13px}.control .tools{grid-column:1/-1}.primary{flex:1}.grid{gap:10px}.result{gap:10px}.trace{padding:15px}.run .row{padding:14px}.callout{flex-wrap:wrap}}
+@media(max-width:630px){.grid,.control,.detail{grid-template-columns:minmax(0,1fr)}.control{padding:15px}.lead{padding:0 15px 15px}main{padding:22px 0}.intro p{font-size:15px;margin-bottom:16px}.brand{font-size:16px;gap:7px}nav small{font-size:12px;text-align:right;max-width:105px}h2{font-size:17px}.grid{margin:12px 0}.trace li{padding-bottom:11px}.trace p{font-size:13px}.result{padding:9px 15px}.callout{padding:14px}.callout button{width:100%}.detail{padding:0 14px 14px;gap:8px}.tools{gap:6px}.primary{padding:10px 7px}.intro h1{max-width:19ch}}
+@media(prefers-reduced-motion:reduce){.active .dot{animation:none}}
+</style>
+<header><nav class="wrap"><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#7ce7d0"/><path d="M5 15h5l3-7 4 14 3-7h5" fill="none" stroke="#102844" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Workflow Check</div><small>Interactive demo · Sample data</small></nav></header>
+<main class="wrap">
+<div class="intro"><h1>Why did the update disappear?</h1>
+<p>The API returned 200, but the record stayed pending and no email was queued. Try the same event with a safer lookup.</p></div>
+<section class="box" aria-label="Test input">
+<div class="control"><div><label for="scenario">Sample API response</label><select id="scenario">
+<option value="padded">Extra spaces &amp; lowercase</option>
+<option value="clean">Exact match</option>
+<option value="blocked">Private record</option>
+<option value="missing">Unknown reference</option>
+<option value="ambiguous">Duplicate reference</option>
+<option value="fault">Email queue unavailable</option>
+</select></div>
+<div><label for="rule">Reference format</label><select id="rule"><option value="fold">Spaces &amp; case are insignificant</option><option value="exact">Exact characters required</option></select></div>
+<div class="tools"><button id="run" class="primary">Run comparison</button><button id="reset" class="text">Reset</button></div></div>
+<p class="lead">Incoming <code id="incoming"></code> &nbsp; Stored <code id="stored"></code></p>
+</section>
+<div class="grid" id="results"><section class="box run" id="before" aria-label="Original workflow"></section><section class="box run" id="after" aria-label="Guarded workflow"></section></div>
+<section class="row box callout"><div role="status" aria-live="polite"><h3 id="headline"></h3><p id="reason"></p></div><button id="retry">Replay event</button></section>
+<details class="box"><summary>Inspect the event, record and email queue</summary>
+<div class="detail"><div><h3>API payload</h3><pre id="payload"></pre><h3>Original result</h3><pre id="old"></pre></div><div><h3>Guarded result</h3><pre id="new"></pre><button id="download" class="text">Download test report ↓</button></div></div>
+</details>
+<footer><strong>Independent simulation.</strong> One possible failure, using fictional records in this tab. No live Bubble app or email service is connected. No email leaves the browser. Confirm the reference format and check permissions and server logs before applying any change.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const samples={
+ padded:{event_id:"EV-76",reference:" ord-204 ",status:"confirmed"},
+ clean:{event_id:"EV-76",reference:"ORD-204",status:"confirmed"}
+};
+const messages={
+ ok:['One update and one queued email','The reference matched one accessible record. Replay the same event to test duplicate protection.'],
+ normalized:['The lookup was the first difference','Removing outer spaces and matching case restored both steps. Replay the event to check that no second email is queued.'],
+ replay:['The same event arrived again','The guarded workflow kept the existing result. Check the email counts for each workflow.'],
+ blocked:['Access remains restricted','Check the user running the workflow and the record’s visibility. No extra access is granted.'],
+ missing:['No accessible match','Check the reference and the API response. Never invent a record or relax privacy rules to force a match.'],
+ exact:['Exact match required','The reference cannot be safely changed under this rule. Verify it at the source before retrying.'],
+ ambiguous:['More than one record matched','A unique reference is required. The guarded version stops instead of updating an arbitrary record.'],
+ fault:['Queue failure rolled back the change','The record stays pending. Restore the simulated queue and retry the same event to complete both steps.']
+};
+function setup(scenario){
+ const event={...(samples[scenario]||samples.clean)};
+ if(scenario==='missing')event.reference='ORD-404';
+ const rows=[{id:'row-A',ref:'ORD-204',status:'pending',visible:scenario!=='blocked'}];
+ if(scenario==='ambiguous')rows.push({...rows[0],id:'row-B'});
+ return {event,rows,outbox:[],writes:0,queueUp:scenario!=='fault'};
+}
+function runWorkflow(state,guard,rule,scenario){
+ const {event,rows,outbox}=state;
+ const ref=guard&&rule==='fold'?event.reference.trim().toUpperCase():event.reference;
+ const matches=rows.filter(r=>r.visible&&r.ref===ref);
+ const steps=[['good','API response','200 OK · '+event.event_id]];
+ let status='ok';
+ if(!matches.length||guard&&matches.length>1){
+   status=matches.length?'ambiguous':scenario==='blocked'?'blocked':scenario==='padded'&&rule==='exact'?'exact':'missing';
+   steps.push(['warn','Record lookup',matches.length?'Multiple matches · stopped':'No visible match'],
+     ['idle','Update record','Skipped'],['idle','Queue email','Skipped']);
+ }else{
+   const row=matches[0];
+   const changed=ref!==event.reference;
+   steps.push([matches.length>1?'warn':'good','Record lookup',matches.length>1?'First of two matches selected':(changed?'Normalized → ':'Matched ')+ref]);
+   if(guard&&outbox.some(m=>m.event_id===event.event_id)){
+     status='replay';
+     steps.push(['good','Update record','Already applied'],['good','Queue email','Duplicate prevented']);
+   }else{
+     const updated={...row,status:event.status};
+     const mail={event_id:event.event_id,record:row.id,subject:ref+' confirmed',delivery:'simulated queue'};
+     if(!guard||state.queueUp){rows[rows.indexOf(row)]=updated;state.writes++}
+     if(state.queueUp)outbox.push(mail);
+     else status='fault';
+     if(changed&&status==='ok')status='normalized';
+     steps.push([guard&&!state.queueUp?'warn':'good','Update record',guard&&!state.queueUp?'Rolled back':'Saved as confirmed'],
+       [state.queueUp?'good':'warn','Queue email',state.queueUp?'Queued for '+ref:'Queue unavailable']);
+   }
+ }
+ return {steps,status};
+}
+let a,b,attempt=0,report;
+function show(id,title,state,result){
+ const panel=$(id);
+ const problem=result.steps.some(x=>x[0]==='warn')||state.outbox.length>1;
+ const badge=problem?(state.outbox.length>1?'Duplicate':state.writes?'Review':'Stopped'):result.status==='replay'?'Protected':'Complete';
+ const icon={good:'✓',warn:'!',idle:'–'};
+ panel.innerHTML='<div class="row"><h2>'+title+'</h2><span class="badge '+(problem?'warn':'good')+'">'+badge+'</span></div>'+
+ '<ol class="trace active">'+result.steps.map(([kind,name,info])=>'<li><span class="dot '+kind+'" aria-hidden="true">'+icon[kind]+'</span><div><h3>'+name+'</h3><p>'+info+'</p></div></li>').join('')+'</ol>'+
+ '<div class="result"><span><strong>'+state.writes+'</strong>record writes</span><span><strong>'+state.outbox.length+'</strong>emails queued</span></div>';
+}
+const pretty=v=>JSON.stringify(v,null,2);
+function visible(state){
+ return {records:state.rows.filter(r=>r.visible).map(({id,ref,status})=>({id,ref,status})),writes:state.writes,emails:state.outbox};
+}
+function compare(replay=false){
+ const scenario=$('scenario').value,rule=$('rule').value;
+ if(!replay){a=setup(scenario);b=setup(scenario);attempt=0}
+ const restored=replay&&!b.queueUp;
+ if(restored)a.queueUp=b.queueUp=true;
+ attempt++;
+ const x=runWorkflow(a,false,rule,scenario),y=runWorkflow(b,true,rule,scenario);
+ show('before','Original workflow',a,x);
+ show('after','Guarded workflow',b,y);
+ $('incoming').textContent=JSON.stringify(a.event.reference);
+ $('stored').textContent=scenario==='blocked'?'restricted':a.rows[0].ref;
+ const [heading,reason]=messages[y.status];
+ $('headline').textContent=restored?'Queue restored · retry succeeded':heading;
+ $('reason').textContent=reason;
+ $('retry').textContent=!b.queueUp?'Restore queue & retry':'Replay event';
+ $('retry').disabled=attempt>=10;
+ if(attempt>=10)$('reason').textContent+=' Run a new comparison to start over.';
+ report={simulation:true,scenario,rule,attempt,event:b.event,original:visible(a),guarded:visible(b),trace:{original:x.steps,guarded:y.steps},outcome:y.status};
+ $('payload').textContent=pretty(b.event);
+ $('old').textContent=pretty(report.original);
+ $('new').textContent=pretty(report.guarded);
+}
+$('run').onclick=()=>compare();
+$('retry').onclick=()=>compare(true);
+$('scenario').onchange=$('rule').onchange=()=>compare();
+$('reset').onclick=()=>{$('scenario').selectedIndex=0;$('rule').selectedIndex=0;document.querySelector('details').open=false;compare()};
+$('download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([pretty(report)],{type:'application/json'}));
+ link.download='workflow-check-demo.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+compare();
+</script>
+</html>
