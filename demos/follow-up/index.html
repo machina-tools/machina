@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5G3vbabcmnx1LIDv8LMBEPDHYRs3ypGcQn6CKxYaDf0='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Follow-up · Customer desk</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163333;background:#f5f7f6;font:15px/1.45 system-ui,sans-serif}
+header{background:#113935;color:white}header>div,main{max-width:1120px;padding:0 24px;margin:auto}
+header>div,.row,.person,.bar,footer{display:flex;align-items:center;gap:12px}
+header>div{min-height:68px}header b{font-size:21px;letter-spacing:-.7px}header small{color:#cae2db}
+details{margin-top:12px;color:#24534c;font-size:14px}summary{cursor:pointer;width:fit-content;font-weight:650;color:#086852}
+details ol{padding:14px 20px 14px 35px;background:#e6f4ee;border-radius:12px;line-height:1.55}
+details li+li{margin-top:7px}
+svg{width:30px}.right{margin-left:auto}main{padding-top:36px;padding-bottom:38px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,36px);letter-spacing:-1.6px}
+h2{font-size:24px;letter-spacing:-.7px}small,.hint,footer{font-size:13px;color:#536969}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #d5dfdc;border-radius:9px;padding:10px 13px;min-width:0}
+button,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover,select:hover{border-color:#167361;background:#eef9f4}
+:focus-visible{outline:3px solid #35a48b;outline-offset:2px}.primary{color:white;background:#096955;border-color:#096955;padding:12px 17px}.primary:hover{color:white;background:#064c3d}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.stats button{text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:14px;border-radius:13px;padding:15px 19px}
+.stats strong{font-size:26px;font-variant-numeric:tabular-nums}.stats [aria-pressed=true]{background:#e2f5ee;color:#065c4b;border:1px solid #14816c;box-shadow:inset 0 0 0 1px #14816c}
+.panel{box-shadow:0 6px 24px #20443806;background:white;border:1px solid #dde5e2;border-radius:16px;overflow:hidden}
+.bar{padding:18px;flex-wrap:wrap}.bar input{flex:1}.bar button{border:0;color:#096955}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:15px 20px;overflow-wrap:anywhere;border-block-start:1px solid #e8eeed}
+th{font-size:12px;letter-spacing:.35px;color:#516667;font-weight:600;background:#f7f9f8;padding-block:11px}
+th:nth-child(1){width:30%}th:nth-child(2){width:18%}th:nth-child(4){width:18%}
+td:last-child:after{content:'›';float:right;color:#7a9292;font-size:20px;line-height:1}
+td{font-size:14px}tbody tr{cursor:pointer}tbody tr:hover{background:#f5fbf8}.person button{text-align:left;padding:0;border:0;background:transparent;overflow-wrap:anywhere}.person button:hover{text-decoration:underline}
+.initial{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:700;font-size:13px}
+.person small{display:block}.tag{border-radius:20px;font-weight:600;font-size:12px;padding:5px 10px;display:inline-block}
+.t0{background:#e8effe;color:#294a87}.t1{background:#f2eafb;color:#644098}.t2{background:#dff5e9;color:#12654e}.t3{background:#edf1f0;color:#455654}.t4{background:#ffe9db;color:#823d1f}
+.late{color:#ac4024;font-weight:600}.today{color:#096955;font-weight:650}footer{padding:16px 2px;flex-wrap:wrap}footer button{padding:7px 10px;font-size:13px}
+dialog{padding:25px;border:0;box-shadow:0 12px 64px #0f332d24;border-radius:18px;color:inherit;width:min(550px,96%);max-height:93dvh}
+dialog::backdrop{background:#09272380}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:19px 0}
+label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}label>*{width:100%;font-size:15px;font-weight:400}.wide{grid-column:1/-1}
+textarea{resize:vertical;min-height:95px}.danger{color:#a93526}.danger:hover{background:#ffece7;border-color:#de9a90}#empty{text-align:center;padding:35px}#msg{color:#176957;font-weight:600;min-height:24px}
+#action p{margin:16px 0 24px;overflow-wrap:anywhere}button[hidden],input[hidden],[hidden]{display:none}
+@media(max-width:780px){
+header>div,main{padding-inline:15px}main{padding-top:22px}.stats{grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.stats button{padding:9px 13px}.stats strong{font-size:21px}.bar{gap:7px;padding:12px}.bar input{flex-basis:100%}.bar select{flex:1;padding-inline:5px;font-size:13px}
+.bar button{padding:5px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:14px;border-top:1px solid #e3ebe8}
+td{padding:0;border:none;font-size:13px}td:nth-child(even){text-align:right}td:last-child:after{display:none}
+.pagehead{align-items:flex-start;flex-wrap:wrap}.pagehead p{font-size:12px}.primary{padding:11px}footer{gap:6px}footer span{flex-basis:100%}footer .right{margin:0}
+dialog{padding:16px}.fields{gap:10px}label>*{padding:9px 6px}header small{font-size:12px}.person{gap:7px}.initial{width:31px;height:31px;font-size:11px}}
+</style></head>
+<body>
+<header><div><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#b9f4c7"/><path d="M8 17l6 6 12-13M19 24h7" stroke="#113935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Follow-up</b><small class="right">Local demo · Sample data</small></div></header>
+<main>
+<div class="row pagehead"><div><h1>Customers</h1><p class="hint" id="day"></p></div><button id="add" class="right primary">＋ Add customer</button></div>
+<details><summary>Try a follow-up in 30 seconds</summary>
+<ol><li>Select <b>Due today</b> and open a customer. Add a note and move their next follow-up to tomorrow.</li>
+<li>Choose <b>Save changes</b>. The number due today drops by one. Click <b>Next 7 days</b> to see the new date.</li>
+<li>Choose <b>Save file</b> for a local copy. Select <b>Reset demo</b>, then <b>Open file</b> to restore your changes. No sign-in is needed. Use fictional data only.</li></ol></details>
+<nav class="stats" aria-label="Filter by next follow-up"></nav>
+<section class="panel" aria-label="Customer list">
+<div class="bar"><input type="search" aria-label="Search customers" id="query" placeholder="Search names, companies or notes…">
+<select id="stage" aria-label="Filter by status"><option value="">All statuses</option></select>
+<select id="sort" aria-label="Sort customers"><option>Next follow-up</option><option>Name A–Z</option><option>Company A–Z</option></select><button id="clear">Clear</button></div>
+<table><thead><tr><th>Customer</th><th>Status</th><th>Next action</th><th>Follow-up</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden>No matches. Clear the filters or add a customer.</p></section>
+<footer><span id="count"></span><button class="right" id="restore">Open file</button><button id="export">Save file</button><button id="reset">Reset demo</button></footer>
+<input hidden id="upload" type="file" accept=".json,application/json"><p class="hint">Changes stay in this tab. Choose Save file before closing, then Open file to continue. Use sample data only.</p><p id="msg" role="status"></p>
+</main>
+<dialog id="edit" aria-labelledby="heading"><form id="form" autocomplete="off"><div class="row"><h2 id="heading">Add customer</h2><button class="right" type="button" id="close" aria-label="Close">✕</button></div>
+<div class="fields">
+<label>Full name<input name="name" required maxlength="70" autofocus></label><label>Company<input name="company" maxlength="70"></label>
+<label class="wide">Email<input type="email" name="email" maxlength="180"></label>
+<label>Status<select name="status" id="status"></select></label>
+<label>Next follow-up<input type="date" name="due" min="1900-01-01" max="9999-12-31"></label>
+<label class="wide">Next action<input name="task" maxlength="120" placeholder="What needs to happen next?"></label>
+<label class="wide">Notes<textarea name="notes" maxlength="3000" placeholder="Record the latest conversation…"></textarea></label>
+</div>
+<div class="row"><button id="remove" class="danger" type="button">Delete</button><button class="right" type="button" id="cancel">Cancel</button><button class="primary" type="button" id="save">Save changes</button></div></form></dialog>
+<dialog id="action" aria-labelledby="question"><h2 id="question"></h2><p id="details"></p><div class="row"><button class="right" id="back">Cancel</button><button id="confirm" class="danger"></button></div></dialog>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const form=$('#form'), stages=['Lead','Proposal','Customer','Paused'], limits={name:70,company:70,email:180,status:12,due:10,task:120,notes:3000};
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return dateKey(d)};
+const formatDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:d.slice(0,4)!==day(0).slice(0,4)?'numeric':undefined});
+const sample=()=>[
+ ['Nora Chen','Juniper Studio',1,-2,'Review revised proposal','Needs an updated quote for the second location.'],
+ ['Maya Singh','Orbit Supply',2,0,'Confirm delivery schedule','Send dispatch dates in writing.'],
+ ['Eli Brooks','North Pier',0,0,'Share the product sample','Interested in the compact set.'],
+ ['Ines Rossi','Field & Form',1,1,'Check sample feedback','Requested two finish options.'],
+ ['Owen Gray','Willow Works',2,3,'Send renewal options','Annual review next month.'],
+ ['Lina Ortiz','Sierra Paper',0,6,'Prepare product list','New wholesale enquiry.'],
+ ['Theo Bell','Maple Press',3,null,'','Revisit after the summer.']
+].map(([name,company,status,n,task,notes])=>({name,company,status:stages[status],due:n===null?'':day(n),task,notes,email:name.split(' ')[0].toLowerCase()+'@example.com'}));
+for(const name of stages)for(const id of ['#status','#stage'])$(id).add(new Option(name,name));
+let customers=sample(), current=null, filter=0;
+function text(parent,tag,value,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e;
+}
+function render(){
+ const now=day(0);
+ $('#day').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Select a customer to edit';
+ const tests=[()=>true,c=>c.due&&c.due<now,c=>c.due===now,c=>c.due>now&&c.due<=day(7)];
+ const nav=$('.stats');nav.replaceChildren();
+ ['All customers','Overdue','Due today','Next 7 days'].forEach((label,i)=>{
+   const b=text(nav,'button',label);text(b,'strong',customers.filter(tests[i]).length);
+   b.setAttribute('aria-pressed',String(i===filter));b.onclick=()=>{filter=i;render();nav.children[i].focus()};
+ });
+ const q=$('#query').value.toLowerCase().trim(),st=$('#stage').value;
+ const sort=['due','name','company'][$('#sort').selectedIndex];
+ const rows=customers.filter(c=>tests[filter](c)&&(!st||c.status===st)&&Object.values(c).some(v=>v.toLowerCase().includes(q)));
+ rows.sort((a,b)=>a[sort]&&b[sort]?a[sort].localeCompare(b[sort],'en')||a.name.localeCompare(b.name):Number(!a[sort])-Number(!b[sort]));
+ const body=$('tbody');body.replaceChildren();
+ rows.forEach(c=>{
+   const tr=body.insertRow(),person=text(tr.insertCell(),'div','','person');
+   text(person,'span',c.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(),'initial t'+(c.name.charCodeAt(0)%5));
+   const info=text(person,'div','');text(info,'button',c.name);text(info,'small',c.company||c.email||'Individual');
+   text(tr.insertCell(),'span',c.status,'tag t'+stages.indexOf(c.status));
+   tr.insertCell().textContent=c.task||'—';
+   const due=tr.insertCell();due.textContent=!c.due?'Unscheduled':c.due===now?'Today':c.due===day(1)?'Tomorrow':formatDate(c.due);
+   due.className=c.due===now?'today':c.due&&c.due<now?'late':'';
+   tr.onclick=()=>openCustomer(c);
+ });
+ $('#count').textContent=rows.length+' of '+customers.length+' customers';
+ $('#empty').hidden=rows.length!==0;
+}
+function resetFilters(message=''){
+ filter=0;$('#stage').value='';$('#query').value='';$('#msg').textContent=message;render();
+}
+function openCustomer(c){
+ if(!c&&customers.length>=1000){$('#msg').textContent='This demo supports up to 1,000 records. Save a copy before starting a new list.';return}
+ current=c;form.reset();$('#heading').textContent=c?'Edit customer':'Add customer';
+ $('#remove').hidden=!c;form.elements.namedItem('name').setCustomValidity('');notes.setCustomValidity('');
+ if(c)for(const k of Object.keys(limits))form.elements.namedItem(k).value=c[k];
+ $('#edit').showModal();
+}
+function confirmAction(title,detail,label,fn){
+ $('#question').textContent=title;$('#details').textContent=detail;$('#confirm').textContent=label;
+ $('#confirm').onclick=()=>{$('#action').close();fn()};$('#action').showModal();
+}
+$('#back').onclick=()=>$('#action').close();
+$('#add').onclick=()=>openCustomer(null);
+$('#close').onclick=$('#cancel').onclick=()=>$('#edit').close();
+$('#clear').onclick=()=>resetFilters();
+for(const el of ['#query','#stage','#sort'])$(el).oninput=()=>{$('#msg').textContent='';render()};
+form.elements.namedItem('name').oninput=e=>e.target.setCustomValidity('');
+const serialise=customers=>new Blob([JSON.stringify({version:1,customers})],{type:'application/json'});
+const maxBytes=5000000;
+const notes=form.elements.namedItem('notes');
+form.addEventListener('input',()=>notes.setCustomValidity(''));
+// Keep native form submission disabled, including in the dashboard sandbox.
+form.onsubmit=e=>e.preventDefault();
+form.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'){e.preventDefault();$('#save').click()}
+};
+$('#save').onclick=()=>{
+ if(!form.reportValidity())return;
+ const record=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+ if(!record.name){form.elements.namedItem('name').setCustomValidity('Enter a customer name.');form.reportValidity();return}
+ if(serialise(current?customers.map(c=>c===current?record:c):[...customers,record]).size>maxBytes){
+  notes.setCustomValidity('This change exceeds the 5 MB file limit. Shorten this entry or remove another record first.');
+  form.reportValidity();return;
+ }
+ if(current)Object.assign(current,record);else customers.push(record);
+ $('#edit').close();resetFilters(record.name+' saved in this tab.');
+};
+$('#remove').onclick=()=>confirmAction('Delete customer?',current.name+' and their notes will be removed from this list.','Delete',()=>{
+ customers=customers.filter(c=>c!==current);$('#edit').close();render();$('#msg').textContent='Customer removed.';
+});
+$('#reset').onclick=()=>confirmAction('Reset demo?','Replace all changes in this tab with seven sample customers.','Reset',()=>{
+ customers=sample();resetFilters('Sample list restored.');
+});
+$('#export').onclick=()=>{
+ const link=document.createElement('a');
+ link.download='customers-'+day(0)+'.json';
+ link.href=URL.createObjectURL(serialise(customers));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ $('#msg').textContent='Download requested. Keep the JSON file to reopen this list.';
+};
+$('#restore').onclick=()=>$('#upload').click();
+function validate(c){
+ if(!c||typeof c!=='object'||Array.isArray(c)||Object.keys(c).length!==Object.keys(limits).length)throw Error();
+ for(const [k,max] of Object.entries(limits))if(typeof c[k]!=='string'||c[k].length>max)throw Error();
+ const input=document.createElement('input');input.type='email';input.value=c.email;
+ if(!input.validity.valid||input.value!==c.email||!c.name.trim()||!stages.includes(c.status))throw Error();
+ if(c.due&&(!/^\d{4}-\d{2}-\d{2}$/.test(c.due)||c.due<'1900-01-01'||dateKey(new Date(c.due+'T12:00:00'))!==c.due))throw Error();
+ return c;
+}
+$('#upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+  if(file.size>maxBytes)throw Error();
+  const data=JSON.parse(await file.text());
+  if(data.version!==1||!Array.isArray(data.customers)||data.customers.length>1000)throw Error();
+  const list=data.customers.map(validate);
+  confirmAction('Open customer file?',list.length+' records will replace the list in this tab. Unsaved changes will be lost.','Open file',()=>{
+    customers=list;resetFilters('Customer file loaded.');
+  });
+ }catch{$('#msg').textContent='Choose a Follow-up JSON file up to 5 MB and 1,000 records. Your list is unchanged.'}
+};
+render();
+</script></body></html>

@@ -39,6 +39,8 @@ jobs:
           cp demos/webhook-lab/index.html _site/demos/webhook-lab/
           mkdir -p _site/demos/coloring-book-lab
           cp demos/coloring-book-lab/index.html _site/demos/coloring-book-lab/
+          mkdir -p _site/demos/follow-up
+          cp demos/follow-up/index.html _site/demos/follow-up/
           cp -r assets/ _site/assets/
           cp -r blog/dist/. _site/blog/
           mkdir -p _site/tools/order-desk
