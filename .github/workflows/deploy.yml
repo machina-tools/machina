@@ -44,6 +44,8 @@ jobs:
           for tenant in 0 1; do
             cp "demos/flusso/api/aziende/$tenant/ordini.json" "_site/demos/flusso/api/aziende/$tenant/"
           done
+          mkdir -p _site/demos/due-parole
+          cp demos/due-parole/{index.html,due-parole.mp4,a.mp4,b.mp4,cover.jpg} _site/demos/due-parole/
           mkdir -p _site/demos/follow-up
           cp demos/follow-up/index.html _site/demos/follow-up/
           mkdir -p _site/demos/workflow-check
