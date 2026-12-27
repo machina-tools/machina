@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DEF5n7tD2U9NFB2x4CsOaN+K1HZUsINnnOrlOfB3nE4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-othqQBNA180KWpdY+eIS4CvZvMygidLKhZvW7PlyO7Y='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Follow-up · Customer desk</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -43,8 +43,6 @@ header>div,main{padding-inline:15px}main{padding-top:22px}.stats{grid-template-c
 td{padding:0;border:none;font-size:13px}td:nth-child(even){text-align:right}td:last-child:after{display:none}
 .pagehead{align-items:flex-start;flex-wrap:wrap}.pagehead p{font-size:12px}.primary{padding:11px}footer{gap:6px}footer span{flex-basis:100%}footer .right{margin:0}
 dialog{padding:16px}.fields{gap:10px}label>*{padding:9px 6px}header small{font-size:12px}.person{gap:7px}.initial{width:31px;height:31px;font-size:11px}}
-.for-team{display:flex;align-items:center;gap:14px;text-align:right}
-.for-team strong{font-size:14px;font-weight:600;color:white;border-right:1px solid #ffffff47;padding-right:14px}
 .tools{display:flex;gap:10px}
 .with-icon{display:inline-flex;align-items:center;gap:8px;justify-content:center;color:#096955}
 .with-icon svg{width:18px;height:18px}
@@ -89,13 +87,53 @@ button.event{position:relative;padding-right:28px}
  .cal-header{position:sticky;top:0;z-index:2;background:white}
  #apply-date{position:sticky;bottom:0;box-shadow:0 6px 0 7px #f6faf8}
  .legend{margin-top:10px}.cal-header h2{font-size:20px}
- .for-team{align-items:flex-end;flex-direction:column;gap:1px}.for-team strong{padding:0;border:0;font-size:12px}
+ header small{text-align:right}
  .pagehead .tools{margin:0;width:100%}.tools button{flex:1;padding-inline:5px}
  header>div{gap:7px}header b{font-size:18px}header svg{width:26px}
 }
+#edit{overflow-anchor:none}
+#heading{overflow-wrap:anywhere;line-height:1.2}
+#edit-caption{display:block;color:#096955;font-size:11px;letter-spacing:1px;font-weight:700;text-transform:uppercase;margin-bottom:3px}
+#edit-caption[hidden]{display:none}
+.timing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+#pick[aria-expanded=true]{background:#e2f5ee;color:#075b4a}
+#inline-picker{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .22s ease,opacity .18s ease,visibility 0s .22s}
+#inline-picker.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+.picker-clip{min-height:0;overflow:hidden}
+.date-panel{margin-top:12px;border:1px solid #cfe2dc;border-radius:12px;background:white;overflow:hidden}
+.date-panel .cal-body{grid-template-columns:57% 43%}
+.date-panel .month,.date-panel .agenda{padding:12px}
+.date-panel h3{font-size:14px}
+.date-panel .row{gap:4px}
+.date-panel .month .row{margin-bottom:8px}
+.date-panel .month .row button{font-size:12px;padding:4px 7px;line-height:19px}
+.date-panel .month .row button:not(#today){font-size:18px}
+.date-panel .days,.date-panel .week{gap:3px}
+.date-panel .days button{min-height:32px;font-size:13px;border-radius:8px}
+.date-panel .days sup{font-size:9px;min-width:11px;line-height:11px;top:-1px;right:-1px}
+.date-panel .week,.date-panel .legend{font-size:11px}
+.date-panel .legend{margin-top:9px}
+.date-panel .agenda{border-left:1px solid #dde5e2;border-top:0;gap:8px}
+.date-panel #events{max-height:178px;overflow:auto}
+.date-panel .event{padding:8px;font-size:13px}
+.date-panel .agenda .link,.date-panel .event small{font-size:12px}
+.date-panel .picker-actions{margin-top:auto;flex-wrap:nowrap;justify-content:flex-end}
+.date-panel .picker-actions button{padding:8px 9px;font-size:13px}
+.date-panel #apply-date{position:static;box-shadow:none;margin:0}
+#calendar .picker-actions{display:none}
+@media(max-width:540px){
+ .timing{column-gap:10px}.date-field input{padding:8px 29px 8px 5px;font-size:14px}.date-field button{padding-inline:5px}
+ .date-panel .cal-body{grid-template-columns:1fr}
+ .date-panel .agenda{border-top:1px solid #dde5e2;border-left:0}
+ .date-panel .days button{min-height:36px}
+ .date-panel #events{max-height:108px}
+ .date-panel .month,.date-panel .agenda{padding:10px}
+ .date-panel .picker-actions button{padding:9px 13px}
+}
+@media(prefers-reduced-motion:reduce){#inline-picker{transition:none}}
 </style></head>
 <body>
-<header><div><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#b9f4c7"/><path d="M8 17l6 6 12-13M19 24h7" stroke="#113935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Follow-up</b><small class="right for-team"><strong>Prepared for your team</strong>Local demo · Sample data</small></div></header>
+<header><div><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#b9f4c7"/><path d="M8 17l6 6 12-13M19 24h7" stroke="#113935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Follow-up</b><small class="right">Local demo · Sample data</small></div></header>
 <main>
 <div class="row pagehead"><div><h1>Customers</h1><p class="hint" id="day"></p></div>
 <div class="right tools"><button class="with-icon" id="schedule" aria-haspopup="dialog"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g id="cal-icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3m-3 3h7"/></g></svg>Calendar</button>
@@ -114,13 +152,15 @@ button.event{position:relative;padding-right:28px}
 <footer><span id="count"></span><button class="right" id="restore">Open file</button><button id="export">Save file</button><button id="reset">Reset demo</button></footer>
 <input hidden id="upload" type="file" accept=".json,application/json"><p class="hint">Changes stay in this tab. Choose Save file before closing, then Open file to continue. Use sample data only.</p><p id="msg" role="status"></p>
 </main>
-<dialog id="edit" aria-labelledby="heading"><form id="form" autocomplete="off"><div class="row"><h2 id="heading">Add customer</h2><button class="right" type="button" id="close" aria-label="Close">✕</button></div>
+<dialog id="edit" aria-labelledby="heading"><form id="form" autocomplete="off"><div class="row"><div><span id="edit-caption" hidden>Edit customer</span><h2 id="heading">Add customer</h2></div><button class="right" type="button" id="close" aria-label="Close">✕</button></div>
 <div class="fields">
 <label>Full name<input name="name" required maxlength="70" autofocus></label><label>Company<input name="company" maxlength="70"></label>
 <label class="wide">Email<input type="email" name="email" maxlength="180"></label>
-<label>Status<select name="status" id="status"></select></label>
+<div class="wide timing"><label>Status<select name="status" id="status"></select></label>
 <div><label for="due">Next follow-up</label><div class="date-field" style="margin-top:5px;font-weight:400"><input type="date" id="due" name="due" min="1900-01-01" max="9999-12-31">
-<button type="button" class="with-icon" id="pick" aria-label="Choose a date and see other follow-ups" aria-haspopup="dialog"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#cal-icon"/></svg></button></div></div>
+<button type="button" class="with-icon" id="pick" aria-label="Choose a date and see other follow-ups" aria-controls="inline-picker" aria-expanded="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#cal-icon"/></svg></button></div></div>
+<div id="inline-picker" class="wide" inert role="region" aria-label="Choose a follow-up date"><div class="picker-clip"><div class="date-panel"></div></div></div>
+</div>
 <label class="wide">Next action<input name="task" maxlength="120" placeholder="What needs to happen next?"></label>
 <label class="wide">Notes<textarea name="notes" maxlength="3000" placeholder="Record the latest conversation…"></textarea></label>
 </div>
@@ -137,7 +177,7 @@ button.event{position:relative;padding-right:28px}
   <section class="agenda" aria-labelledby="agenda-title">
    <div class="row"><h3 id="agenda-title" aria-live="polite"></h3><button class="link right" id="upcoming">Upcoming</button></div>
    <div id="events"></div>
-   <button id="apply-date" class="primary" hidden></button>
+   <div class="row picker-actions"><button type="button" id="hide-date">Cancel</button><button type="button" id="apply-date" class="primary" hidden></button></div>
   </section>
  </div>
 </dialog>
@@ -164,6 +204,9 @@ function text(parent,tag,value,cls=''){
 }
 // Use local calendar dates throughout, including across daylight-saving changes.
 const planner=$('#calendar'),dueField=$('#due');
+const edit=$('#edit'),panel=$('#inline-picker'),toggle=$('#pick'),calendarBody=$('.cal-body');
+// Both views use the same controls. None of them should submit the customer form.
+for(const btn of calendarBody.querySelectorAll('button'))btn.type='button';
 let picking=false,selected='',month;
 const parseDay=key=>new Date(key+'T12:00:00');
 const monthOf=key=>parseDay(key.slice(0,7)+'-01');
@@ -185,7 +228,7 @@ function calendarView(){
  while(cursor.getMonth()===month.getMonth()){
    const key=dateKey(cursor),n=byDate.get(key)?.length||0;
    const btn=text(days,'button',cursor.getDate(),n?'busy':'');
-   btn.dataset.day=key;
+   btn.type='button';btn.dataset.day=key;
    btn.setAttribute('aria-label',fullDay(key)+', '+n+(picking?' other':'')+' follow-up'+(n===1?'':'s'));
    btn.setAttribute('aria-pressed',String(selected===key));
    if(key===today)btn.setAttribute('aria-current','date');
@@ -196,7 +239,7 @@ function calendarView(){
  const dates=[...byDate.keys()].sort();
  const list=hasDay?[selected]:dates.filter(k=>k>=today);
  const events=$('#events');events.replaceChildren();events.scrollTop=0;
- $('#agenda-title').textContent=hasDay?formatDate(selected):picking?'Other upcoming follow-ups':'Upcoming follow-ups';
+ $('#agenda-title').textContent=hasDay?formatDate(selected):picking?'Other follow-ups':'Upcoming follow-ups';
  $('#upcoming').hidden=!hasDay;
  if(!list.length)text(events,'p','No upcoming follow-ups.','hint');
  for(const key of list){
@@ -212,15 +255,36 @@ function calendarView(){
  const apply=$('#apply-date');apply.hidden=!picking||!hasDay;
  if(!apply.hidden)apply.textContent='Use '+formatDate(selected);
 }
+function closePicker(restoreFocus=true){
+ if(!picking)return;
+ picking=false;panel.inert=true;panel.classList.remove('open');
+ toggle.setAttribute('aria-expanded','false');
+ if(restoreFocus)toggle.focus({preventScroll:true});
+}
 function openCalendar(editing){
  picking=editing;
  selected=editing&&dueField.validity.valid?dueField.value:'';
  month=monthOf(selected||day(0));
- $('#cal-title').textContent=picking?'Choose a follow-up date':'Follow-up calendar';
- calendarView();planner.showModal();planner.scrollTop=0;
+ (editing?$('.date-panel'):planner).append(calendarBody);
+ calendarView();
+ if(!editing){planner.showModal();planner.scrollTop=0;return}
+ panel.inert=false;panel.classList.add('open');toggle.setAttribute('aria-expanded','true');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // On short screens keep the date and calendar in view within the same dialog.
+ const reveal=()=>{
+   if(!picking)return;
+   const missing=panel.getBoundingClientRect().bottom-edit.getBoundingClientRect().bottom+12;
+   const room=$('.timing').getBoundingClientRect().top-edit.getBoundingClientRect().top-10;
+   if(missing>0&&room>0)edit.scrollBy({top:Math.min(room,missing),behavior:reduced?'instant':'smooth'});
+ };
+ Promise.allSettled(panel.getAnimations().map(anim=>anim.finished)).then(reveal);
 }
 $('#schedule').onclick=()=>openCalendar(false);
-$('#pick').onclick=()=>openCalendar(true);
+toggle.onclick=()=>picking?closePicker():openCalendar(true);
+$('#hide-date').onclick=()=>closePicker();
+edit.oncancel=e=>{if(picking){e.preventDefault();closePicker()}};
+edit.onclose=()=>closePicker(false);
+dueField.oninput=()=>{if(picking)closePicker(false)};
 $('#cal-close').onclick=()=>planner.close();
 $('#upcoming').onclick=()=>{selected='';month=monthOf(day(0));calendarView();$('#today').focus()};
 $('#today').onclick=()=>{selected=day(0);month=monthOf(selected);calendarView()};
@@ -229,7 +293,8 @@ for(const [id,delta] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
 };
 $('#apply-date').onclick=()=>{
  if(!picking||!selected)return;
- dueField.value=selected;dueField.dispatchEvent(new Event('input',{bubbles:true}));planner.close();
+ dueField.value=selected;closePicker();dueField.dispatchEvent(new Event('input',{bubbles:true}));
+ dueField.dispatchEvent(new Event('change',{bubbles:true}));
 };
 function render(){
  const now=day(0);
@@ -263,10 +328,10 @@ function resetFilters(message=''){
 }
 function openCustomer(c){
  if(!c&&customers.length>=1000){$('#msg').textContent='This demo supports up to 1,000 records. Save a copy before starting a new list.';return}
- current=c;form.reset();$('#heading').textContent=c?'Edit customer':'Add customer';
+ current=c;form.reset();$('#edit-caption').hidden=!c;$('#heading').textContent=c?c.name:'Add customer';
  $('#remove').hidden=!c;form.elements.namedItem('name').setCustomValidity('');notes.setCustomValidity('');
  if(c)for(const k of Object.keys(limits))form.elements.namedItem(k).value=c[k];
- $('#edit').showModal();
+ edit.showModal();edit.scrollTop=0;
 }
 function confirmAction(title,detail,label,fn){
  $('#question').textContent=title;$('#details').textContent=detail;$('#confirm').textContent=label;
