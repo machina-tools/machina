@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Session Ledger | Attendance &amp; billing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f31;background:#f2f5f2;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1060px,93%);margin:auto}header{background:#123d3c;color:white}nav,.line,header strong,button{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:74px}header strong{font-size:21px;letter-spacing:-.7px}header small{color:#daf2e4}svg{width:31px;height:31px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.05em;line-height:1.24;margin:6px 0}h2{font-size:19px;letter-spacing:-.025em}p,small{color:#51696a}small{font-size:13px;display:block}.caps{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;font-weight:700;color:#346965}.top{margin:34px 0 23px}.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:22px;align-items:start}article{background:white;border:1px solid #d5e0dc;border-radius:20px;box-shadow:0 6px 17px #14453906;overflow:hidden;padding:24px}.bar{height:7px;background:#e6eeed;border-radius:8px;overflow:hidden;margin:16px 0 18px}.bar div{height:100%;background:#167664;transition:width .25s}.person{display:flex;gap:13px;align-items:center;padding:17px 0;border-bottom:1px solid #e6ece9}.badge{display:grid;place-items:center;flex:none;border-radius:50%;height:42px;width:42px;background:#eee8fb;color:#514097;font-weight:700;font-size:14px}.person:nth-child(2) .badge{color:#855125;background:#ffedd2}.person:nth-child(3) .badge{color:#236596;background:#e1f1ff}.state{margin-left:auto;font-size:13px;background:#e3f7ef;color:#075e48;padding:5px 10px;border-radius:18px;font-weight:600}.pending{background:#fff0d3;color:#7a4916}.invoice{background:#eef6f1;margin:18px 0 13px;padding:17px;border-radius:12px;font-size:15px}.invoice .line+.line{margin-top:8px}.total{font-weight:bold;font-size:18px;border-top:1px dashed #b6ccc3;padding-top:12px}.money{color:#07624f}.hint{margin-top:19px;font-size:14px}.hint b{display:block;color:#193e41;margin-bottom:4px}button{border:1px solid #ccdad7;color:#16443e;cursor:pointer;background:white;font:600 14px/1.4 system-ui;padding:11px 15px;border-radius:10px;justify-content:center}button:hover{background:#eff7f3}button:focus-visible{outline:3px solid #419ad9;outline-offset:3px}.primary{background:#136a5b;color:white;border:0;width:100%;padding:15px;margin-top:18px;font-size:16px}.primary:hover{background:#0d5345}.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:16px;gap:8px}.actions button{flex:auto}.status{border-left:3px solid #1f8d77;padding-left:13px;font-size:14px;margin:17px 0 6px;min-height:44px}.foot{padding:21px 0 30px}.foot small:last-child{text-align:right}#list{margin-bottom:8px}#charge{font-size:14px}.sub{color:#557474;font-size:14px}#ref{color:#476361;font-size:13px}#csv{border:0;text-decoration:underline;background:none;padding:7px 0}button[hidden]{display:none}
+@media(max-width:790px){.cols{grid-template-columns:1fr}main,nav{max-width:570px}article{padding:18px}.foot{display:block}.foot small:last-child{text-align:left}.top{align-items:flex-start;margin:22px 0}.top button{padding:9px 11px}.person{gap:9px}.state{padding:4px 8px}header strong{font-size:18px;gap:7px}header small{font-size:12px}.invoice{padding:13px}nav{height:61px}.person b{font-size:15px}.person small{font-size:12px}.badge{width:33px;height:33px}.line{gap:7px}.total{font-size:16px}.sub{max-width:238px}}
+</style>
+<header><nav><strong><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#acf1c5"/><path d="M7 10h18M7 16h6M7 22h5M16 20l3 3 6-8" stroke="#154840" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Session Ledger</strong><small>Demo · Sample data</small></nav></header>
+<main>
+<div class="line top"><div><div class="caps">Tuesday, 15 September 2026</div><h1>Algebra workshop</h1><p class="sub">4–5 pm · Room B · Harbour Learning</p></div><button id="reset">Reset</button></div>
+<div class="cols">
+<article>
+<div class="line"><h2>Attendance</h2><b id="count"></b></div>
+<div class="bar"><div id="fill"></div></div>
+<div id="list"><div class="person"><span class="badge">IL</span><div><b>Iris Lim</b><small>Regular lesson</small></div><span class="state">Present</span></div>
+<div class="person"><span class="badge">NT</span><div><b>Noah Tan</b><small>Regular lesson</small></div><span class="state">Present</span></div>
+<div class="person"><span class="badge">ML</span><div><b>Mia Lee</b><small id="visit">Make-up lesson</small></div><span id="mia" class="state pending">Expected</span></div></div>
+<p class="hint"><b>One session, one charge</b>Mia missed a prepaid lesson on 8 September. Mark her present today, then retry the same check-in to see what the family pays.</p>
+<div class="line actions"><button id="download">Export register ↓</button><button id="undo" hidden>Undo check-in</button></div>
+</article>
+<article id="bill">
+<div class="line"><h2>Mia’s statement</h2><span id="ref">SEP · 014</span></div>
+<div class="invoice">
+<div class="line"><span>1 Sep · Regular lesson</span><b>S$40</b></div>
+<div class="line"><span>8 Sep · Missed lesson</span><b>S$40</b></div>
+<div class="line money"><span id="charge">15 Sep · Scheduled</span><b>S$0</b></div>
+<div class="line total"><span>September total</span><span id="total"></span></div>
+<div class="line"><span>Already paid</span><span>−S$80</span></div>
+<div class="line money"><b>Balance due</b><b id="due"></b></div>
+</div>
+<div class="line"><small>Make-up credits remaining</small><b id="credits"></b></div>
+<button id="record" class="primary">Record make-up →</button>
+<div role="status" class="status" id="status"></div>
+</article></div>
+<div class="line foot"><small>Offline prototype · Refresh to start over</small><small>Illustrative policy · One credit covers one missed class</small></div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const events = new Map(), key = 'ML-014/2026-09-15/ALG-B';
+function render(note) {
+ const used = events.has(key), present = 2+events.size;
+ const amount = 40+40+(events.get(key)?.fee ?? 0);
+ el('count').textContent = present+' of 3 present';
+ el('fill').style.width = present/3*100+'%';
+ el('mia').textContent = used?'Present':'Expected';
+ el('mia').classList.toggle('pending',!used);
+ el('visit').textContent = used?'Credit from 8 Sep':'Make-up lesson';
+ el('charge').textContent = '15 Sep · '+(used?'Credit applied':'Scheduled');
+ el('total').textContent = 'S$'+amount;
+ el('due').textContent = 'S$'+(amount-80);
+ el('credits').textContent = String(1-events.size);
+ el('record').textContent = used?'Retry the same check-in':'Record make-up →';
+ el('undo').hidden = !used;
+ el('status').textContent = note || 'Mia has one unused credit. Check her in to apply it to today’s class.';
+}
+el('record').onclick=()=>{
+ if(events.has(key)) return render('Duplicate ignored. Mia is already present. No second charge or credit was recorded.');
+ events.set(key,{fee:0});
+ render('Mia is present. One credit used, S$0 added. Retry to simulate a repeated check-in.');
+};
+el('undo').onclick=()=>{events.delete(key);render('Check-in reversed. Mia has one credit available again.')};
+el('reset').onclick=()=>{events.clear();render()};
+el('download').onclick=()=>{
+ const rows = [['date','student','session','attendance','credit_used','additional_charge_sgd'],
+ ...['Iris Lim','Noah Tan','Mia Lee'].map((name,i)=>['2026-09-15',name,i===2?'Make-up':'Regular',i<2?'Present':el('mia').textContent,i===2?events.size:0,i===2?0:40])];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ a.download='algebra-2026-09-15.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script></html>
