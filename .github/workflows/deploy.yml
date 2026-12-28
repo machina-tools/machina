@@ -46,6 +46,8 @@ jobs:
           done
           mkdir -p _site/demos/due-parole
           cp demos/due-parole/{index.html,due-parole.mp4,a.mp4,b.mp4,cover.jpg} _site/demos/due-parole/
+          mkdir -p _site/demos/stockroom
+          cp demos/stockroom/index.html _site/demos/stockroom/
           mkdir -p _site/demos/follow-up
           cp demos/follow-up/index.html _site/demos/follow-up/
           mkdir -p _site/demos/workflow-check
