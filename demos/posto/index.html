@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jt1UWfIqSVLyohnqXYZxeYmt0ehhS1J1YAEY2q0tVZs='; style-src 'unsafe-inline'">
+<meta name="robots" content="noindex, nofollow">
+<title>Posto · Prenotazioni per corsi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#172f2b;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(960px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #d5dad3}header strong{font-size:23px;letter-spacing:-.8px}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;color:#dcffb1;background:#164a3e;border-radius:12px 12px 12px 0}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1.6px;line-height:1.13;margin:28px 0 12px}p{margin:0 0 18px}h2{font-size:21px;letter-spacing:-.5px;margin:6px 0 16px}
+small,.meta{font-size:14px;color:#52675f}.tag{font-size:12px;letter-spacing:1.4px;font-weight:720}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 14px}
+section{background:white;border:1px solid #dfe4db;border-radius:22px;padding:clamp(17px,3vw,30px);box-shadow:0 6px 14px #2b422b06}
+.course{background:#164a3e;color:white;border-radius:14px;padding:18px 20px;margin:16px 0 22px}.course b{font-size:20px}.course span{display:block;color:#dbf5e1;font-size:14px;margin-top:3px}
+button{border:1px solid #c6d2c8;color:inherit;background:#fff;border-radius:11px;font:inherit;font-weight:620;padding:11px 15px;cursor:pointer}
+button:hover:enabled{border-color:#164a3e;box-shadow:0 2px 6px #21423320}button:focus-visible{outline:3px solid #bb6600;outline-offset:3px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.buttons button{flex:1;padding:10px 5px}
+button[aria-pressed=true]{background:#e5f7ce;border-color:#528334;box-shadow:inset 0 0 0 1px #528334}
+button:disabled{opacity:.55;cursor:default;text-decoration:line-through}
+.primary{color:white;background:#164a3e;border-color:#164a3e;width:100%;margin-bottom:10px}.plain{background:none;font-size:14px}
+.result{padding:13px;font-size:15px;background:#edf2ed;border-radius:12px;margin:6px 0 0}
+.good{background:#e5f7ce}.warn{background:#fff1d2;color:#734708}
+li{border-top:1px solid #e3e7e1;display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:10px;flex-wrap:wrap}ul{list-style:none;padding:0;margin:0}
+li small{display:block}li button{font-size:14px;padding:8px 11px}.count{background:#e8f1e7;border-radius:20px;font-size:14px;padding:4px 11px;font-weight:650}
+footer{padding:8px 0 28px}.note{font-size:14px;margin:16px 0 8px}#repeat{width:100%;font-size:14px}
+@media(max-width:670px){.grid{grid-template-columns:1fr}header{padding:15px 0}main{padding-bottom:18px}header small{font-size:12px}h1{margin-top:18px}}
+</style>
+<header><strong><span class="logo">P</span>Posto</strong><small>Demo interattiva · Dati di esempio</small></header>
+<main>
+<h1>Un posto, una conferma.</h1>
+<p>Prova a prenotare l’ultimo posto e ripeti l’invio. Controlla cosa vede la segreteria quando arriva una seconda richiesta per lo stesso orario.</p>
+<div class="grid">
+<section>
+<div class="tag">01 · ISCRIZIONE</div>
+<div class="course"><b>Laboratorio di ceramica</b><span>Sabato 9 gennaio 2027 · 60 minuti</span></div>
+<b>Partecipante</b><div class="buttons" id="people" role="group" aria-label="Partecipante"></div>
+<b>Orario</b><div class="buttons" id="slots" role="group" aria-label="Orario"></div>
+<button class="primary" id="book">Prenota il posto</button>
+<button id="repeat" disabled>Ripeti ultimo invio</button>
+<div class="result" id="status" role="status">Scegli un orario. Ogni sessione ha un posto libero.</div>
+</section>
+<section>
+<div class="row"><span class="tag">02 · SEGRETERIA</span><span class="count" id="count"></span></div>
+<h2>Registro iscrizioni</h2>
+<ul id="list"></ul>
+<p class="note"><b>Prova anche l’annullamento</b></p>
+<p class="meta">Il posto torna disponibile. Se arriva una copia tardiva della richiesta originale, l’iscrizione resta annullata.</p>
+</section>
+</div>
+<footer class="row"><small>Simulazione nel browser. Ricaricando la pagina si riparte da zero.</small><button class="plain" id="reset">Ricomincia</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names=['Ada','Luca'],times=['10:00','11:30','15:00'];
+let active,person,hour,last,sequence,processed;
+function show(msg,kind=''){
+ $('status').className='result '+kind;
+ $('status').textContent=msg;
+}
+function choose(id,options,current,select){
+ $(id).replaceChildren(...options.map(value=>{
+  const btn=document.createElement('button');
+  btn.textContent=value;
+  btn.setAttribute('aria-pressed',String(value===current));
+  btn.onclick=()=>{select(value);render();$(id).querySelector('[aria-pressed=true]').focus();show(person+' · '+hour+' · Premi Prenota per verificare il posto.')};
+  return btn;
+ }));
+}
+function render(){
+ choose('people',names,person,v=>person=v);
+ choose('slots',times,hour,v=>hour=v);
+ $('repeat').disabled=!last;
+ $('repeat').textContent=last?'Ripeti conferma '+last.id+' · '+last.person+' '+last.hour:'Ripeti ultimo invio';
+ $('count').textContent=active.size+' / 3 confermati';
+ $('list').replaceChildren(...times.map(time=>{
+  const entry=active.get(time),li=document.createElement('li'),wrap=document.createElement('div'),detail=document.createElement('small');
+  wrap.textContent=time+' · '+(entry?entry.person:'Disponibile');
+  detail.textContent=entry?entry.id+' · Confermata':'1 posto libero';wrap.append(detail);li.append(wrap);
+  if(entry){
+   const cancel=document.createElement('button');cancel.textContent='Annulla';
+   cancel.setAttribute('aria-label','Annulla '+entry.id);
+   cancel.onclick=()=>{active.delete(time);render();show(entry.id+' annullata. Posto delle '+time+' di nuovo libero.');$('book').focus()};li.append(cancel);
+  }
+  return li;
+ }));
+}
+function submit(request){
+ const {id,person,hour}=request;
+ if(processed.has(id)){
+  return show(id+(active.get(hour)===processed.get(id)?' già confermata. Nessuna nuova iscrizione.':' già annullata. Il registro resta invariato.'),'good');
+ }
+ const existing=active.get(hour);
+ if(existing){
+  if(existing.person===person)return show('Iscrizione già confermata · '+existing.id+'. Nessuna nuova riga.','good');
+  const next=times.find(t=>!active.has(t));
+  return show('Posto delle '+hour+' già occupato. '+(next?'Prova le '+next+'.':'Tutte le sessioni sono complete.'),'warn');
+ }
+ last=request;processed.set(id,request);
+ active.set(hour,last);render();show(last.id+' · '+person+' alle '+hour+'. Iscrizione confermata.','good');
+};
+$('book').onclick=()=>submit({id:'P-'+(++sequence),hour,person});
+$('repeat').onclick=()=>submit(last);
+function reset(){processed=new Map();active=new Map();person=names[0];hour=times[0];last=null;sequence=100;render();show('Scegli un orario. Ogni sessione ha un posto libero.')}
+$('reset').onclick=reset;reset();
+</script>
+</html>

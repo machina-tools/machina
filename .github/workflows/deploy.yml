@@ -50,6 +50,8 @@ jobs:
           cp demos/stockroom/index.html _site/demos/stockroom/
           mkdir -p _site/demos/session-ledger
           cp demos/session-ledger/index.html _site/demos/session-ledger/
+          mkdir -p _site/demos/posto
+          cp demos/posto/index.html _site/demos/posto/
           mkdir -p _site/demos/rehearsal
           cp demos/rehearsal/index.html _site/demos/rehearsal/
           mkdir -p _site/demos/folio
