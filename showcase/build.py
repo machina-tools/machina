@@ -87,6 +87,42 @@ def render(root):
         en=lang=='en'
         def tr(it,eng):
             return eng if en else it
+        gallery='/demos/en/' if en else '/demos/'
+        destination='/contact/en/' if en else '/contact/'
+        def header(contact_page=False):
+            prefix='/contact/' if contact_page else '/demos/'
+            return Template((HERE/'header.html').read_text()).substitute(
+                it_path=prefix, en_path=prefix+'en/', lang_label=tr('Lingua del sito','Site language'),
+                it='aria-current="page"' if not en else '',en='aria-current="page"' if en else '',
+                symbol=icon('apps' if contact_page else 'mail'),
+                action=tr('Demo','Demos') if contact_page else tr('Contatti','Contact'),
+                target=gallery if contact_page else destination)
+        topics=[('project','Progetto','Project'),('fix','Problema tecnico','Technical issue'),
+                ('agency','Collaborazione','Partnership'),('other','Altro','Other')]
+        options=''.join(f'<label><input type="radio" name="topic" value="{val}" {"checked" if i==0 else ""}><span>{tr(it,eng)}</span></label>' for i,(val,it,eng) in enumerate(topics))
+        contact=Template((HERE/'contact.html').read_text()).substitute(
+            lang=lang,canonical=destination,title=tr('Contatti','Contact'),header=header(True),
+            style=style,contact_style=asset(root,'contact.css'),plane=asset(root,'flight.svg'),script=asset(root,'contact.js'),
+            line1=tr('Parliamo del ','Tell me about '),line2=tr('tuo progetto','your project'),
+            summary=tr('Che cosa vuoi creare o sistemare? Raccontami da dove parti e il risultato che cerchi. Ti risponderò via email.',
+                       'What would you like to build or fix? Tell me where things stand and what you want to achieve. I’ll reply by email.'),
+            fallback=tr('Per scrivermi senza JavaScript usa','Without JavaScript, email me at'),
+            intent=tr('Di cosa hai bisogno?','What do you need?'),options=options,
+            name=tr('Nome','Name'),name_hint=tr('Il tuo nome','Your name'),email_hint=tr('nome@azienda.it','you@company.com'),
+            request=tr('Descrivi la tua richiesta','Describe your request'),
+            prompt=tr('Qual è l’obiettivo? Se qualcosa non funziona, indica i passaggi, cosa succede e cosa ti aspettavi. Aggiungi eventuali scadenze.',
+                      'What’s the goal? If something is broken, include the steps, what happened and what you expected. Mention any deadlines.'),
+            limit=tr('Almeno 30 caratteri','At least 30 characters'),
+            warning=tr('Evita password e dati riservati.','Leave out passwords and confidential data.'),
+            privacy=tr('Uso dei dati','How your data is used'),
+            policy=tr('Alessandro Panigada usa nome, email e descrizione per gestire la tua richiesta e risponderti. Il servizio di invio su commesio.it, ospitato da Hostinger, inoltra il messaggio alla casella Machina. Il filtro antispam usa impronte temporanee di IP, email e contenuto per un’ora e le elimina alla successiva elaborazione. Nessuna iscrizione a newsletter. Per accesso o cancellazione scrivi a',
+                      'Alessandro Panigada uses your name, email and description to handle and reply to your request. The mail service on commesio.it, hosted by Hostinger, forwards it to the Machina inbox. Spam prevention uses temporary hashes of IP, email and message for one hour and removes them on the next request. No newsletter sign-up. For access or deletion, email'),
+            send=tr('Invia richiesta','Send request'),mail=icon('mail'),arrow=icon('arrow'),
+            success=tr('Richiesta inviata','Request sent'),ref=tr('Riferimento','Reference'),
+            explain=tr('Grazie! Ti risponderò a','Thank you! I’ll reply to'),gallery=gallery,back=tr('Esplora le demo','Explore the demos'))
+        contact_path=root/destination.strip('/')
+        contact_path.mkdir(parents=True,exist_ok=True)
+        (contact_path/'index.html').write_text(contact)
         cards=[]
         for i,p in enumerate(PROJECTS):
             preview=asset(root,'previews/'+p['id']+'.webp')
@@ -108,9 +144,8 @@ def render(root):
         path=base/'en' if en else base
         path.mkdir(exist_ok=True)
         page=template.substitute(lang=lang, canonical='/demos/en/' if en else '/demos/', script=script, style=style,
-            it='aria-current="page"' if not en else '',en='aria-current="page"' if en else '',
+            header=header(), destination=destination, cta=tr('Raccontami il progetto','Tell me about it'),
             headline=tr('Demo interattive','Interactive demos'), summary=summary, choices=opts, share=tr('share.jpg','share-en.jpg'),
-            contact=tr('Scrivimi','Email me'), email=icon('mail'), lang_label=tr('Lingua del sito','Site language'),
             app_lang=tr('Lingua delle demo','Demo language'), all_lang=tr('Tutte le lingue','All languages'),
             italian=tr('Italiano','Italian'), english=tr('Inglese','English'), filters=tr('Filtra i progetti','Filter projects'),
             globe=icon('globe'),down=icon('down'), cards='\n'.join(cards), arrow=icon('arrow'),

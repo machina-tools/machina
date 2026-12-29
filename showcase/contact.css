@@ -1,0 +1,36 @@
+.reach{display:grid;grid-template-columns: .91fr 1.09fr;align-items:start;gap:6%;padding-block:clamp(44px,6.8vh,84px) 65px}
+.copy{padding-top:31px;min-width:0}
+.copy h1{font-size:clamp(52px,5.25vw,78px);margin:24px 0}
+.copy p,.success p{font-size:clamp(16px,1.34vw,20px);color:#b4b8c9;letter-spacing:-.016em;line-height:1.55;max-width:23em;text-wrap:pretty;margin:0}
+.plane{display:block;width:min(100%,480px);height:auto;margin:15px 0 12px}
+.direct{font-size:17px;font-weight:595;letter-spacing:-.02em;color:#eef6ff;display:inline-flex;align-items:center;gap:12px}
+.direct svg{color:var(--aqua);width:21px;height:21px}.direct:hover,summary:hover{color:var(--aqua)}
+.sheet{min-width:0;padding:clamp(24px,2.7vw,41px);border:1px solid #333542;border-radius:26px;background:linear-gradient(133deg,#171923,#12131a 62%);box-shadow:0 12px 80px #49309515}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend,label{display:block;font-size:15px;font-weight:590;letter-spacing:-.015em;line-height:1.4;padding:0}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 25px}
+.topics label{position:relative;font-size:14px;cursor:pointer;font-weight:520}
+.topics input,.trap{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%);margin:0;padding:0}
+.topics span{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #373948;border-radius:25px;color:#c3c6d5}
+.topics input:checked+span{color:#8df9ee;border-color:#51e6e3aa;background:#15444271}
+.topics input:focus-visible+span{outline:2px solid white;outline-offset:3px}
+.topics label:hover span{border-color:#919ab4}
+.pair{display:grid;grid-template-columns:1fr 1.18fr;gap:16px;margin-bottom:23px}
+.pair label{min-width:0}
+.pair input,textarea{width:100%;margin-top:9px;border-radius:12px;padding:13px 14px;background:#0c0d13;border:1px solid #343646;color:white;display:block;font:400 16px/1.5 Adwaita,system-ui,sans-serif;letter-spacing:-.013em;resize:vertical}
+textarea{min-height:145px}input::placeholder,textarea::placeholder{color:#9195aa}
+input:focus,textarea:focus{border-color:#5fe9e1;outline:none;box-shadow:0 0 0 3px #51e6e31a}
+.hint,.notice{font-size:13px;color:#acaec0;line-height:1.5}.hint{display:flex;justify-content:space-between;margin-top:8px;gap:8px}
+.notice{margin:21px 0}.notice details,.notice summary{display:inline}summary{cursor:pointer;color:#d8dced;text-decoration:underline;text-underline-offset:3px}
+.sheet [type=submit],.success a{font-size:16px;font-weight:650;width:100%;display:flex;justify-content:center;align-items:center;gap:12px;border-radius:13px;background:#6af0df;color:#09171d;padding:16px}
+.sheet [type=submit]:hover,.success a:hover{background:#a7fff5}.sheet button:disabled{opacity:.65;cursor:progress}
+[role=alert]{padding:14px;color:#ffddcc;border:1px solid #995a45;border-radius:10px;font-size:14px;line-height:1.5;margin:12px 0}
+.success{padding:12px 0}.tick{color:var(--aqua);background:#123a38;border-radius:50%;display:grid;place-items:center;width:70px;height:70px}
+.success h2{font-size:34px;margin:24px 0 20px}.success p{overflow-wrap:anywhere;margin-bottom:22px}.success bdi{color:white}
+@media(max-width:1020px){.reach{gap:4%;grid-template-columns:.79fr 1.21fr}.copy h1{font-size:clamp(41px,5.4vw,55px)}.kicker{font-size:10px}.topics span{padding:8px 11px}}
+@media(max-width:860px){.reach{display:block;max-width:630px;padding-top:34px}.copy{padding:0 0 28px}.copy h1{margin:14px 0;font-size:clamp(40px,7vw,58px)}.copy h1 br{display:none}.copy p{font-size:16px;max-width:100%}.plane{display:none}.direct{margin-top:16px;font-size:15px}.sheet{padding:26px}}
+@media(max-width:535px){.pair{grid-template-columns:1fr;gap:17px}.sheet{padding:21px 17px;border-radius:18px}.topics{margin-bottom:20px;gap:7px}.topics label{font-size:13px}.topics span{padding:8px 11px}.kicker{font-size:9px}.hint{font-size:12px}.reach{width:92%}.copy{padding-inline:3px}}
+
+.notice summary{white-space:nowrap}
+@media(max-width:860px){.copy{position:relative}.copy h1{font-size:clamp(34px,8.5vw,53px);letter-spacing:-.05em}.copy h1 br{display:block}.plane{display:block;position:absolute;right:-2%;top:24px;width:42%;pointer-events:none}.copy p{font-size:15px}}
+@media(max-width:480px){.plane{width:37%;top:34px;right:-3%}.copy h1{font-size:8.1vw}}

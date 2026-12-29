@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://commesio.it/machina/contact.php; base-uri 'none'; form-action 'none'">
+<title>$title · Machina</title>
+<meta name="description" content="$summary">
+<link rel="canonical" href="https://machina.chat$canonical">
+<link rel="alternate" hreflang="it" href="https://machina.chat/contact/">
+<link rel="alternate" hreflang="en" href="https://machina.chat/contact/en/">
+<link rel="alternate" hreflang="x-default" href="https://machina.chat/contact/">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preload" href="/demos/adwaita-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="$style">
+<link rel="stylesheet" href="$contact_style">
+<script defer src="$script"></script>
+</head>
+<body>
+$header
+<main class="wrap reach">
+<div class="copy">
+<div class="kicker"><i></i>$title <span>/</span> Alessandro Panigada</div>
+<h1>$line1<br>$line2<span>.</span></h1>
+<p>$summary</p>
+<img class="plane" width="520" height="245" src="$plane" alt="">
+<a class="direct" href="mailto:contact@machina.chat">$mail contact@machina.chat</a>
+</div>
+<div class="sheet">
+<noscript>$fallback <a href="mailto:contact@machina.chat">contact@machina.chat</a></noscript>
+<form hidden method="post">
+<fieldset><legend>$intent</legend>
+<div class="topics">$options</div></fieldset>
+<div class="pair">
+<label>$name<input required autocomplete="name" name="name" maxlength="90" placeholder="$name_hint"></label>
+<label>Email<input required type="email" name="email" autocomplete="email" maxlength="254" placeholder="$email_hint"></label>
+</div>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label for="details">$request</label>
+<textarea name="details" id="details" rows="6" required minlength="30" maxlength="4000" aria-describedby="hint counter" placeholder="$prompt"></textarea>
+<div class="hint" id="hint"><span>$limit</span><span id="counter">0 / 4000</span></div>
+<div class="notice">$warning <details><summary>$privacy</summary><p>$policy <a href="mailto:contact@machina.chat">contact@machina.chat</a>.</p></details></div>
+<div role="alert" hidden></div>
+<button type="submit"><span>$send</span>$arrow</button>
+</form>
+<section class="success" hidden tabindex="-1">
+<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36"><path d="m4 12 5 5L20 6"/></svg></div>
+<h2>$success</h2><p>$explain <bdi></bdi></p><p>$ref <b></b></p>
+<a href="$gallery">$back $arrow</a>
+</section>
+</div>
+</main></body></html>

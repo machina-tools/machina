@@ -10,3 +10,7 @@ The Pages workflow runs `python3 showcase/build.py _site` once the website is as
 4. Run the build against the assembled output directory and serve that directory locally. Check both versions on mobile and desktop, the empty filter state, keyboard focus, back navigation and the real destinations. Check them again after the approved deployment.
 
 The build fails on unclassified demo directories, missing local targets, missing previews or duplicate entries. It copies only named assets into the public directory. Do not publish a working directory or generate entries from an unrestricted directory listing.
+
+## Contact pages
+
+The gallery header links to /blog/ and the corresponding /contact/ or /contact/en/ page. Use header.html for shared navigation and build.py for bilingual copy. Contact links on the English homepage and blog go to /contact/en/. The client sends JSON directly to the single allowed origin and endpoint in contact.js and contact.html. Keep the receiver separate from this public repository. There are no mail credentials, attachments or third-party scripts in the form. Never use real submissions in CI. Intercept requests in browser tests and check validation, an unavailable service, uncertain responses and a successful acknowledgement.
