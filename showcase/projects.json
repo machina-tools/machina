@@ -1,0 +1,62 @@
+[
+  {
+    "id": "folio", "name": "Folio", "path": "/demos/folio/", "type": "apps", "language": "en", "cover": "iris",
+    "it": "Gestisci i profili del team. Verifica cosa succede se due persone modificano lo stesso profilo.",
+    "en": "Manage team profiles. See what happens when two people edit the same profile."
+  },
+  {
+    "id": "commesio", "name": "Commesio", "path": "https://app.commesio.it/demo", "type": "business", "language": "it", "cover": "aqua",
+    "it": "Segui le commesse dal preventivo alla fattura e scopri quali lavori sono in perdita.",
+    "en": "Track jobs from estimate to invoice and spot projects that are losing money."
+  },
+  {
+    "id": "order-desk", "name": "Order Desk", "path": "/tools/order-desk/#logistics", "type": "business", "language": "en", "cover": "sky",
+    "it": "Confronta ordini, spedizioni e scorte. Trova gli articoli mancanti e le vendite assenti da GA4.",
+    "en": "Compare orders, shipments and stock. Find missing items and sales that never reached GA4."
+  },
+  {
+    "id": "posto", "name": "Posto", "path": "/demos/posto/", "type": "apps", "language": "it", "cover": "pear",
+    "it": "Prenota l’ultimo posto a un corso. Prova un secondo invio e controlla il registro iscrizioni.",
+    "en": "Book the last seat in a class. Send the request again and check the enrolment list."
+  },
+  {
+    "id": "workflow", "name": "Workflow Check", "path": "/demos/workflow-check/", "type": "automation", "language": "en", "cover": "coral",
+    "it": "L’API risponde, ma il dato non cambia. Confronta due flussi per individuare il passaggio che fallisce.",
+    "en": "The API responds but the record stays unchanged. Compare two workflows to find the failed step."
+  },
+  {
+    "id": "follow-up", "name": "Follow-up CRM", "path": "/demos/follow-up/", "type": "business", "language": "en", "cover": "mint",
+    "it": "Trova i clienti da ricontattare oggi, aggiorna le note e sposta il prossimo appuntamento.",
+    "en": "See who needs a follow-up today, update their notes and reschedule the next appointment."
+  },
+  {
+    "id": "session-ledger", "name": "Session Ledger", "path": "/demos/session-ledger/", "type": "business", "language": "en", "cover": "sand",
+    "it": "Registra una lezione di recupero e verifica che la famiglia paghi una volta sola.",
+    "en": "Record attendance for a make-up class and check that the family is charged only once."
+  },
+  {
+    "id": "uptime", "name": "Rehearsal", "path": "/demos/rehearsal/", "type": "automation", "language": "en", "cover": "ocean",
+    "it": "Simula il ripristino di un sito Laravel da un backup e individua i link al vecchio dominio.",
+    "en": "Rehearse a Laravel site restore from a backup and find links that still point to the old domain."
+  },
+  {
+    "id": "promptboard", "name": "PromptBoard", "path": "/tools/promptboard/index.html", "type": "tools", "language": "en", "cover": "rose",
+    "it": "Disponi testi, immagini e istruzioni su una lavagna. Collega i passaggi ed esporta il prompt.",
+    "en": "Arrange text, images and instructions on a canvas. Connect the steps and export your prompt."
+  },
+  {
+    "id": "testforge", "name": "TestForge", "path": "/tools/testforge/index.html", "type": "tools", "language": "en", "cover": "iris",
+    "it": "Descrivi un percorso utente e genera le istruzioni per creare test automatici con Playwright.",
+    "en": "Describe a user journey and generate instructions to build automated tests with Playwright."
+  },
+  {
+    "id": "learnboard", "name": "LearnBoard", "path": "/tools/learnboard/index-web.html", "type": "tools", "language": "en", "cover": "aqua",
+    "it": "Organizza richieste, suggerimenti e lezioni apprese. Esporta la memoria del progetto in Markdown.",
+    "en": "Organise requests, suggestions and lessons learned. Export your project notes as Markdown."
+  },
+  {
+    "id": "bugcapture", "name": "BugCapture", "path": "/tools/bugcapture/index-web.html", "type": "tools", "language": "en", "cover": "sky",
+    "it": "Documenta un errore con schermate e voce. Per registrare servono i permessi del browser.",
+    "en": "Document a bug with screen captures and voice notes. Recording requires browser permissions."
+  }
+]

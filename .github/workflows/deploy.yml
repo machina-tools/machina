@@ -116,6 +116,9 @@ jobs:
               page.write_text(source.replace(original, label), encoding='utf-8')
           PY
 
+      - name: Build bilingual demo showcase
+        run: python3 showcase/build.py _site
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
