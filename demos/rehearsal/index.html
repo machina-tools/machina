@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vOqI/u32W6DQc5jnIQKTZaCFJ3lJL6GCBifgBi37ldk='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Rehearsal · Laravel recovery</title>
+<style>
+*{box-sizing:border-box}body{--ink:#17243a;--sub:#516278;--line:#dce4ec;--bg:#f4f7fa;--color:#056855;--pale:#e2f5ee;margin:0;font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{border-bottom:1px solid var(--line);background:white}main,nav,footer{max-width:1160px;margin:auto;padding:0 4vw}nav,.bar,.actions,.brand,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.bar,footer{justify-content:space-between}nav{min-height:74px;padding-block:12px}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand svg{background:var(--color);border-radius:11px;color:white}main{padding-top:clamp(22px,4vw,48px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,45px);line-height:1.13;letter-spacing:-.045em;margin:8px 0 12px}h2{font-size:20px;line-height:1.24;letter-spacing:-.5px}h3{font-size:16px}p,small,footer{color:var(--sub)}p{max-width:74ch}small,footer{font-size:13px}small{display:block}.overline{color:var(--color);font-weight:bold;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+#stage{margin-top:24px}.split,.stats,.pair{display:grid;gap:16px}.split{grid-template-columns: minmax(0, .86fr) minmax(0,1.34fr);align-items:start}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+section,.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,2.1vw,25px);box-shadow:0 3px 6px #15223803;min-width:0;overflow-wrap:anywhere}
+.stat{padding:16px 21px}.stat b{font-size:28px;display:block;letter-spacing:-1px}.stat:first-child{color:var(--color);background:var(--pale);border-color:transparent}.stat:first-child small{color:inherit}section>*+*,.stack>*+*{margin-top:16px}
+button,input,select,textarea{font:inherit;border:1px solid #cdd7e3;border-radius:9px;padding:10px 13px;color:inherit;background:white;min-width:0;max-width:100%}button{font-weight:600;cursor:pointer;font-size:14px;min-height:40px}button:hover{border-color:var(--color);box-shadow:0 2px 6px #15223816}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #77bffa;outline-offset:2px}.primary,[aria-pressed=true]{color:white;background:var(--color);border-color:transparent}.actions{gap:8px}
+input,select,textarea{width:100%;margin-top:6px;display:block;font-weight:400}input[type=checkbox]{accent-color:var(--color);width:18px;height:18px;display:inline;margin:0 6px 0 0;vertical-align:middle}label{font-weight:600;font-size:14px;display:block}textarea{resize:vertical;min-height:84px}
+.row{border-top:1px solid var(--line);padding:14px 0;margin:0;display:flex;align-items:center;justify-content:space-between;gap:9px;overflow-wrap:anywhere}.row>*{min-width:0}.row:first-child{border:0}.pill{border-radius:8px;display:inline-block;padding:5px 10px;font-size:12px;font-weight:700;background:var(--pale);color:var(--color);flex-shrink:0}.bad{background:#ffede5;color:#983b17}.note,pre{background:var(--bg);border-radius:12px;padding:14px;color:var(--ink)}pre{font:13px/1.75 ui-monospace,monospace;background:#152338;color:#e3effe;white-space:pre-wrap;overflow-wrap:anywhere}
+#notice:not(:empty){border-radius:12px;margin:17px 0 0;padding:14px 18px;font-weight:600;border-left:4px solid currentColor}#notice:not(.bad){color:var(--color);background:var(--pale)}
+footer{margin-top:34px;padding-bottom:24px}.meter{height:9px;border-radius:8px;background:var(--line);overflow:hidden}.meter i{height:100%;display:block;background:var(--color);border-radius:inherit}.big{font-size:25px;font-weight:700}.detail{margin-top:16px}
+@media(max-width:730px){.split,.pair{grid-template-columns:minmax(0,1fr)}.stats{gap:7px}.stat{padding:10px 8px}.stat small{font-size:11px}.stat b{font-size:21px;overflow-wrap:anywhere}.brand{font-size:18px;gap:6px}nav{gap:5px}nav small{display:none}.row{flex-wrap:wrap}footer{margin-top:20px}.actions{gap:6px}}
+</style>
+<header><nav><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M8 22l6-6 5 5 9-10M21 11h7v7M8 27h19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rehearsal</div><div class="actions"><small>Interactive demo · Sample data</small><button id="restart">↺ Reset</button></div></nav></header>
+<main><div id="intro"></div><div id="notice" role="status"></div><div id="stage"></div></main>
+<footer><span>Sample data only · Reset to start over</span><span>Built by Machina</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stage=$('stage'), value=id=>$(id).value.trim();
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setup(label,heading,info,color,pale){
+ document.body.style.setProperty('--color',color);document.body.style.setProperty('--pale',pale);
+ $('intro').innerHTML='<div class="overline">'+esc(label)+'</div><h1>'+esc(heading)+'</h1><p>'+esc(info)+'</p>';
+}
+const btn=(id,label,p=false)=>'<button id="'+id+'" class="'+(p?'primary':'')+'">'+esc(label)+'</button>';
+const input=(id,label,txt='',type='text')=>'<label>'+esc(label)+'<input autocomplete="off" type="'+type+'" id="'+id+'" maxlength="100" value="'+esc(txt)+'"></label>';
+const tag=(t,bad=false)=>'<span class="pill'+(bad?' bad':'')+'">'+esc(t)+'</span>';
+const row=(name,detail,end)=>'<div class="row"><div><strong>'+esc(name)+'</strong><small>'+esc(detail)+'</small></div>'+end+'</div>';
+const stats=(...pairs)=>'<div class="stats">'+pairs.map(([label,n])=>'<div class="stat"><small>'+esc(label)+'</small><b>'+esc(n)+'</b></div>').join('')+'</div>';
+function note(s,bad=false){$('notice').className=bad?'bad':'';$('notice').textContent=s}
+function bind(map){for(const [id,f] of Object.entries(map))$(id).onclick=f}
+function download(name,data,type='application/json'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function report(data){download('Rehearsal-report.json',JSON.stringify(data,null,2))}
+function start(){
+ window.onresize=null;stage.oninput=null;note('');
+ // The browser replays the synthetic cases in proofs/restore-domain.php.
+const mode = document.createElement('div')
+mode.className = 'actions'
+mode.id = 'modes'
+mode.innerHTML = btn('move','Domain recovery') + btn('incident','Server error')
+$('modes')?.remove()
+$('intro').before(mode)
+const css=document.createElement('style')
+css.id='recovery-theme'
+css.textContent=`
+ #modes{margin:0 0 23px;gap:4px;padding:4px;width:fit-content;background:#e6edf6;border-radius:12px}
+ #modes button{min-height:36px;padding:7px 14px;border:none;background:transparent;color:#4f627d}
+ #modes [aria-pressed=true]{background:white;color:#174e94;box-shadow:0 1px 5px #1e395420}
+ #transfer{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:18px;background:linear-gradient(112deg,#0f2542,#173f69);color:white;margin-bottom:18px;padding:22px;border-radius:16px}
+ #transfer small{color:#bed4f1}#transfer strong{font-size:clamp(16px,1.8vw,20px);letter-spacing:-.03em;overflow-wrap:anywhere}
+ #transfer svg{display:block;width:26px;height:26px}#transfer .box{border-radius:11px;padding:10px;background:#ffffff16;color:#c5e1ff}
+ #transfer .node{display:flex;align-items:center;gap:13px;min-width:0}#transfer .node>div{min-width:0}
+ #transfer .arrow{color:#93bdf6;font-size:26px}.recover strong{letter-spacing:-.015em}
+ .recover select{background:#f8faff}.recover .note{font-size:14px}
+ .recover .ok{background:#def6ec;color:#066349}.recover .danger{background:#fff1df;color:#894108}
+ .recover .signal{font-size:12px;font-weight:650;display:inline-block;padding:6px 11px;border-radius:20px;white-space:nowrap}
+ .recover .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ .recover .files .row{padding-block:12px}.recover .row strong{font-size:15px}
+ .recover .result{border-left:3px solid currentColor}.recover .result p{margin-top:5px;color:inherit}
+ .recover .footnote{margin-top:20px;font-size:13px;color:var(--sub)}
+ @media(max-width:850px){#transfer{grid-template-columns:1fr auto 1fr}#transfer .signal{grid-column:1/-1;width:fit-content}#transfer .box{display:none}}
+ @media(max-width:560px){#transfer{grid-template-columns:1fr;gap:12px;padding:17px}#transfer .box{display:block;padding:7px}#transfer .arrow{display:none}#modes button{padding:7px 9px;font-size:13px}.recover .row{flex-wrap:wrap}.recover .row div{flex:1 1 124px}}
+`
+$('recovery-theme')?.remove()
+document.head.append(css)
+function changeMode(move){
+ note('')
+ $('move').setAttribute('aria-pressed',String(move))
+ $('incident').setAttribute('aria-pressed',String(!move))
+ if(move) return recovery()
+ incident()
+}
+$('move').onclick=()=>changeMode(true)
+$('incident').onclick=()=>changeMode(false)
+function recovery(){
+ setup('Laravel / Domain recovery','What can we restore?','Compare four sample backups. Check for missing files, restore a private copy and catch links that still point to the old domain.','#205da2','#e1efff')
+ const samples=[
+  ['Complete backup','workshop.zip',[true,true,true],''],
+  ['Database only','data.zip',[false,true,false],'Keep the database intact. Ask the previous host for the matching code and uploaded files.'],
+  ['Code and uploads only','site-files.zip',[true,false,true],'Request the database export from the previous host. The site files alone cannot restore the three orders.'],
+  ['Missing uploads','partial.zip',[true,true,false],'The records refer to an attachment. Recover the upload directory or storage backup before switching domains.']
+ ]
+ const parts=[['Application','routes/web.php'],['Database','database.sqlite'],['Uploaded file','uploads/note.txt']]
+ const icons=['<path d="M3 6h7l2 2h9v12H3z M3 11h18"/>','<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3q-8 9 0 18 M12 3q8 9 0 18"/>']
+ const node=(i,label,name)=>`<div class="node"><span class="box"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${icons[i]}</svg></span><div><small>${label}</small><strong>${name}</strong></div></div>`
+ let sample=0,phase=0
+ function paint(focus){
+  const [name,zip,present,hint]=samples[sample]
+  const missing=parts.filter((p,i)=>!present[i]).map(p=>p[1])
+  const ready=!missing.length,done=phase===2,staged=phase>0
+  const badge=(s,c)=>'<span class="signal '+c+'">'+s+'</span>'
+  const state=!ready?'Restore on hold':done?'4 of 4 passed':staged?'1 link to fix':'Ready to test'
+  const details=[
+    ['Homepage',staged?'GET / · 200 OK':'Open the restored site'],
+    ['Order history',staged?'3 orders · #41 Paper':'Compare the restored data with the source'],
+    ['Attachment link',done?'preview.example.test/files/note.txt':staged?'old.example.test/files/note.txt':'Check where the order link points'],
+    ['File contents',staged?'Delivery note #41 · file verified':'Read the original delivery note']
+  ]
+  const msg=!ready?['Keep the current site unchanged',hint]:done?['Private preview verified','The attachment opens on the new host. The original archive is intact. Review the preview and rollback plan before any public switch.']:staged?['The old address is still in use','The file exists, but its link points to the lost domain. Update the preview URL and repeat the checks.']:['All three components found','Restore a copy on an isolated preview host and compare it with the original.']
+  stage.innerHTML=`<div class="recover">
+   <div id="transfer">${node(0,'Source archive',zip)}<span class="arrow" aria-hidden="true">→</span>${node(1,'Private destination','preview.example.test')}${badge(state,ready&&(!staged||done)?'ok':'danger')}</div>
+   <div class="split">
+    <section><h2>Backup inventory</h2>
+    <label>Sample archive<select id="backup">${samples.map(([n],i)=>'<option value="'+i+'" '+(sample===i?'selected':'')+'>'+n+'</option>').join('')}</select></label>
+    <div class="files">${parts.map(([n,f],i)=>row(n,f,badge(present[i]?'Found':'Missing',present[i]?'ok':'danger'))).join('')}</div>
+    <small>Original archive · Read only</small></section>
+    <section><div class="bar"><h2>Preview checks</h2><strong id="score">${done?'4 / 4':staged?'3 / 4':'0 / 4'}</strong></div>
+    <div class="meter"><i style="width:${done?100:staged?75:0}%"></i></div>
+    <div>${details.map(([n,t],i)=>row(n,t,!staged?tag('Pending'):i===2&&!done?badge('Old host','danger'):badge('Pass','ok'))).join('')}</div>
+    <div id="verdict" role="status" class="note result ${!ready||phase===1?'danger':done?'ok':''}"><strong>${msg[0]}</strong><p>${msg[1]}</p></div>
+    <div class="tools">${btn('advance',!ready?'Try complete backup':done?'Start again':staged?'Fix link & retest':'Restore to preview',true)}${btn('export','Export report')}</div>
+    </section>
+   </div>
+   <p class="footnote">Interactive replay of a local Laravel 11 and SQLite test. All data is fictional. No live domain or hosting account is changed.</p></div>`
+  $('backup').onchange=()=>{sample=Number(value('backup'));phase=0;paint('backup')}
+  $('advance').onclick=()=>{if(!ready){sample=0;phase=0}else phase=(phase+1)%3;paint('advance')}
+  $('export').onclick=()=>report({simulation:true,archive:zip,scenario:name,missing,status:state,
+    checks:details.map(([test,detail],i)=>({test,detail,status:!staged?'pending':i===2&&!done?'failed':'passed'})),
+    next:msg[1],publicChanges:false})
+  if(focus) $(focus).focus({preventScroll:true})
+ }
+ paint()
+}
+function incident(){
+
+setup('Recovery drill','Return to a healthy release.','Rehearse a Laravel outage in a staging model. Clear the fault, verify pages and check the queue before promoting. No live server is connected.','#125a97','#e3f0ff')
+let fault=0,restored=false,fixed=false,tested=false,promoted=false,history=[]
+const faults=[['Stale config','Cached database target differs from the active configuration.','Rebuild config cache'],['Missing dependencies','Autoload cannot find a required package.','Restore locked packages'],['Write access','The application cannot write to its cache directory.','Restore app permissions']]
+function draw(){
+ const healthy=restored||promoted
+ stage.innerHTML=stats(['Public route',healthy?'200 OK':'500'],['Serving',restored?'v41':'v42'],['Staging checks',tested?'4 / 4':'Pending'])+
+ '<div class="split"><section><h2>Incident</h2><label>Failure scenario<select id="type">'+faults.map((a,i)=>'<option value="'+i+'" '+(i===fault?'selected':'')+'>'+a[0]+'</option>').join('')+'</select></label><p class="note">'+esc(faults[fault][1])+'</p>'+btn('back','Roll back to v41')+'</section><section><h2>Staging · v42</h2><div>'+['Homepage','Database read','Session','Queue worker'].map(x=>row(x,'Synthetic smoke check',tag(tested?'Pass':'Pending',!tested))).join('')+'</div><div class="actions">'+btn('fix',faults[fault][2],!fixed)+btn('probe','Test staging',fixed&&!tested)+btn('deploy','Promote',tested)+'</div></section></div><section class="detail"><div class="bar"><h2>Runbook</h2>'+btn('export','Export drill')+'</div><pre>'+esc(history.join('\n')||'v42 · HTTP 500 after release')+'</pre></section>'
+ const step=(s,bad=false)=>{history.push(s);draw();note(s,bad)}
+ $('type').onchange=()=>{fault=Number(value('type'));restored=fixed=tested=promoted=false;history=[];draw();note('New drill loaded.')}
+ bind({back:()=>{restored=true;promoted=false;step('v41 restored. Public checks green.')},fix:()=>{fixed=true;tested=false;step('Staged correction. Check all four paths.')},probe:()=>{tested=fixed;step(fixed?'All staging checks passed.':'Staging failed. Correct the incident first.',!fixed)},deploy:()=>{if(!tested)return step('Promotion blocked until all checks pass.',true);promoted=true;restored=false;step('v42 promoted. Public check returned 200.')},export:()=>report(history)})
+}
+draw()
+
+}
+window.onhashchange=()=>changeMode(location.hash!=='#incident')
+changeMode(location.hash!=='#incident')
+
+}
+$('restart').onclick=start;
+start();
+</script>
+</html>
