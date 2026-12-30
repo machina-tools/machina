@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@name@@ · Calcolatore del margine di commessa | Commesio</title>
+<meta name="description" content="Calcolatore gratuito per officine. @@description@@">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://machina.chat/demos/@@slug@@/">
+<meta property="og:title" content="@@headline@@">
+<meta property="og:description" content="@@description@@">
+<meta property="og:image" content="https://machina.chat/demos/previews/@@slug@@.webp">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"><style>
+:root{--ink:#11272c;--nav:@@nav@@;--dim:#51696e;--accent:@@accent@@;--teal:#02695b;--stroke:#dbe4df;--paper:#f4f6f1}*{box-sizing:border-box}html{scroll-padding-top:22px}
+body{margin:0;font:16px/1.5 "Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}button,input{font:inherit;color:inherit}
+button,a{cursor:pointer}a{color:inherit;text-underline-offset:4px}p,h1,h2,h3{margin:0}p+p{margin-top:12px}
+h1,h2,h3,.big{line-height:1.04;letter-spacing:-.052em;text-wrap:balance}h1{font-size:clamp(42px,5.25vw,80px)}h2{font-size:clamp(31px,3.55vw,52px)}h3{font-size:22px;letter-spacing:-.03em}
+.wrap{width:min(1192px,90%);margin:auto}header,.dark{background:var(--nav);color:#fafcf6}header .wrap,nav,.menu,.brand,.row,.actions{display:flex;align-items:center;gap:22px}header .wrap,.row{justify-content:space-between}
+header .wrap{padding:20px 0;border-bottom:1px solid #ffffff24}header a{text-decoration:none}header a:hover{text-decoration:underline}nav,.menu{font-size:14px;font-weight:600;gap:28px}
+.brand{font-size:24px;font-weight:740;letter-spacing:-1px;gap:10px}.brand i{width:28px;height:28px;border:6px solid var(--accent);border-right-color:transparent;border-radius:9px;transform:rotate(-30deg)}
+.btn,button{padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;border-radius:9px;background:var(--accent);color:var(--ink);transition:background .15s,transform .15s}
+.btn:hover,button:hover{background:#e2ff99;transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #339bc5;outline-offset:3px}header .btn{padding:9px 16px;font-size:14px}
+.alt{background:white;border-color:#cddad7}.alt:hover{background:#edf3f1}.deep{background:var(--ink);color:white}.deep:hover{background:var(--teal)}.dark .alt{background:transparent;color:inherit;border-color:#ffffff55}.dark .alt:hover{background:#ffffff15}
+.hero,.split,.signup{display:grid;grid-template-columns:1.04fr .96fr;gap:4%;align-items:center}.hero{padding:56px 0 62px;min-height:500px}.hero h1{margin-top:18px}.hero p,.intro{font-size:clamp(17px,1.4vw,20px);line-height:1.48;max-width:48ch;color:var(--dim);margin-top:18px}
+.dark p{color:#c3d4d7}.hero h1 em{color:var(--accent);font-style:normal}.art svg{width:100%;display:block}.tag,.mono{font:650 12px/1.35 ui-monospace,"Liberation Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+.tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}.tag:before{content:'';width:22px;height:2px;background:currentColor}.dark .tag,.dark .mono{color:var(--accent)}.hero .tag{margin-bottom:0}
+.actions{flex-wrap:wrap;margin-top:27px;gap:12px}.link{font-weight:600;font-size:15px;padding:12px}.fine,small,footer{font-size:14px;line-height:1.45;color:var(--dim)}.dark .fine,.dark small{color:#acc3c6}.fine{margin-top:12px}
+.pad{padding:72px 0}.desk{margin-top:30px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}.panel{background:white;border:1px solid var(--stroke);border-radius:20px;padding:clamp(20px,2.4vw,36px);min-width:0}.panel.dark{background:var(--nav);border-color:transparent}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button,#reset{background:#edf1ef;font-size:14px;padding:8px 13px}.tabs button[aria-pressed=true]{background:var(--ink);color:white}#reset{color:var(--teal);background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.inputs,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.inputs label:nth-child(5){grid-column:span 2}.inputs label{display:flex;flex-direction:column;justify-content:space-between}
+label{font-weight:600;font-size:14px;line-height:1.35;min-width:0}input{display:block;width:100%;min-width:0;background:#fafcfb;padding:12px;border:1px solid #c8d6d3;border-radius:8px;margin-top:6px;font-size:17px;font-weight:500;accent-color:var(--teal)}
+input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0;width:18px;height:18px;margin:1px 0}.check{display:flex;align-items:start;gap:10px;font-weight:400;margin:16px 0}.alert,#error{color:#923719;font-weight:550;font-size:15px}.alert{background:#fff1df;padding:14px;border-radius:10px;margin-bottom:15px}
+#result h3{letter-spacing:-.015em;font-size:18px}.big{font-size:clamp(44px,4vw,67px);font-weight:bold;overflow-wrap:anywhere;margin:20px 0 9px;color:var(--accent)}.loss .big{color:#ffb7a3}
+.track{display:flex;height:13px;border-radius:6px;overflow:hidden;margin:18px 0 7px}.track span:first-child{background:#547780}.track span+span{background:var(--accent)}.loss .track span+span{background:#ff967e}
+.metric{border-top:1px solid #ffffff2b;margin-top:14px;padding-top:14px;flex-wrap:wrap;gap:5px}.metric b{font-size:18px;overflow-wrap:anywhere}.callout{padding:18px;background:#ffffff0e;border-radius:11px;margin:20px 0;overflow-wrap:anywhere}.callout b,.callout strong{color:var(--accent)}
+.full{width:100%}button:disabled{opacity:.5;cursor:default}summary{cursor:pointer;font-weight:600}details{padding:18px 0;border-bottom:1px solid #cedbd7}details p{max-width:78ch;margin-top:10px;color:var(--dim)}
+#metodo{background:white}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}.steps article{border-top:2px solid #cfdbd6;padding:20px 0}.steps h3{margin:12px 0}.steps p{color:var(--dim)}.signup{align-items:start;gap:6%}.signup h2{margin-bottom:24px}.price{font-size:46px;font-weight:750;letter-spacing:-.04em}form label:not(.check){display:block;margin-bottom:12px}form .pair{margin:0 0 3px}.panel h3+.fine{margin:8px 0 20px}footer{padding:32px 0;border-top:1px solid var(--stroke)}
+.portal{max-width:930px}.portal h1{font-size:clamp(36px,4vw,56px);margin-bottom:14px}.portal .panel{margin-top:16px}.portal .row{flex-wrap:wrap}.date{font-size:26px;font-weight:650;line-height:1.25;letter-spacing:-.025em}.portal form{max-width:620px}.portal progress{width:100%;height:13px;accent-color:#147568}
+[hidden]{display:none!important}
+@media(max-width:950px){.hero,.signup{gap:22px}.desk{grid-template-columns:1fr 1fr}.menu,nav{gap:14px}.hero{padding:42px 0}.actions{gap:6px}.link{padding:9px}.row{flex-wrap:wrap;gap:12px}}
+@media(max-width:820px){nav{display:none}.signup,.hero,.desk,.steps{grid-template-columns:1fr}.hero{gap:18px}.art{max-width:440px;margin:auto}.pad{padding:45px 0}.steps{gap:0}.hero h1{font-size:clamp(39px,8vw,60px)}.inputs label{font-size:13px}.inputs,.pair{gap:12px}.signup{gap:22px}.hero p{margin-top:15px}.menu .btn{display:none}.menu{font-size:15px}.brand{font-size:22px}.brand i{width:25px;height:25px}.tag{font-size:11px}.actions{margin-top:20px}.steps article{padding:17px 0}.panel{border-radius:15px}.metric{font-size:15px}.tabs button{padding:8px 10px}.wrap{width:91%}.art{width:100%}.portal .btn{width:100%}.big{font-size:39px}}
+@media(max-width:520px){.hero{padding:34px 0 18px}.art{max-width:335px}.hero .actions .btn{width:100%}.hero .actions{justify-content:center}.hero .link{padding-bottom:0}.pair{display:block}input{padding:10px 8px}header .wrap{padding:16px 0}.menu .login{white-space:nowrap}h2{font-size:31px}}
+@media print{body{background:white}header,main>section:not(#calcolo),footer,details,button,.btn,.tabs,.intro,.track,#explain{display:none!important}.desk{display:block;margin-top:6px}.panel,.pad{background:white!important;padding:7px;border:0}.panel *{color:black!important}.inputs{grid-template-columns:repeat(3,1fr);gap:9px;margin:6px 0}.inputs label:nth-child(5){grid-column:auto}.big{font-size:29px;margin:7px 0}.callout,.metric{padding:7px 0;margin:6px 0}input{padding:4px}}
+
+ .mini{padding:42px 0 70px}.mini h1{max-width:24ch;font-size:clamp(34px,4vw,55px);margin:14px 0}.mini p{max-width:73ch;color:#dbedeb;font-size:18px}
+ .desk{margin-top:-36px;align-items:stretch}.inputs{margin-bottom:16px}.panel{min-width:0}.panel label,.row>b{min-width:0;overflow-wrap:anywhere}
+ .desk .panel:first-child{box-shadow:0 12px 30px #102e3210}.desk .panel.dark{background:@@panel@@}
+ #calcolo{padding:0 0 32px}.actions{margin-top:16px}.lesson{background:#e2eee8;border-radius:16px;margin:22px 0 8px;padding:24px}.lesson p{max-width:85ch;margin-top:8px}.lesson h2{font-size:23px}
+ .quantity{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px}
+ .quantity p{font-size:13px;color:var(--dim);padding-bottom:4px}#one{color:var(--accent)}
+ .mini .tag{color:var(--accent)}.menu{font-size:13px}.brand{font-size:20px}
+ @media(max-width:600px){.mini{padding:27px 0 58px}.mini p{font-size:16px}.menu{max-width:43%;text-align:right}.quantity{grid-template-columns:1fr}.row{flex-wrap:wrap}.panel{padding:18px}}
+ @media print{.desk{margin:0}.lesson,.quantity p,#jump{display:none}.panel.dark,#one{color:black!important;background:white!important}.metric{margin-top:6px;padding-top:6px}.dark .big{color:black}}
+  .mini{display:grid;grid-template-columns:1fr 26%;align-items:center;gap:4%;padding:36px 0 66px}
+ .mini svg{width:100%;max-width:290px;color:var(--accent);justify-self:center}
+ .mini h1{max-width:26ch;margin:6px 0 15px}
+ .demo{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:19px}
+ .demo button{padding:9px 14px;font-size:14px}.demo a{font-size:14px;font-weight:600}
+ .menu a{display:inline-flex;align-items:center;gap:7px}.menu a:after{content:"↗"}.menu{max-width:none}
+ .metric b{max-width:100%}.desk{margin-top:-36px}.metric strong, .metric b, .big{font-variant-numeric:tabular-nums}
+ .related{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:24px;font-weight:600;color:var(--teal)}
+ .row small{max-width:34em}footer .row{flex-wrap:wrap}
+ @media(max-width:740px){.mini{display:block;padding:28px 0 59px}.mini svg,.menu span{display:none}.mini p{font-size:16px}.metric b{font-size:16px}}
+ @media print{.related{display:none}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.quantity{grid-template-columns:1fr}.desk{margin:0}.inputs label{font-size:11px}input{font-size:14px}}
+ </style></head>
+<body id="inizio">
+<header><div class="wrap"><a class="brand" href="#inizio"><i></i>Commesio</a>
+<div class="menu"><span>Gratuito · Senza account</span><a href="/demos/?type=officine">Tutti i calcolatori</a></div></div></header>
+<main>
+<section class="dark"><div class="wrap mini"><div>
+<span class="tag">@@name@@ · Dati di esempio</span>
+<h1>@@headline@@</h1><p>@@intro@@</p>
+<div class="demo"><button id="compare">@@button@@</button><a href="#risultato">Vedi il margine ↓</a></div></div>
+<svg viewBox="0 0 270 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">@@drawing@@</svg>
+</div></section>
+<section id="calcolo" class="wrap"><noscript>Abilita JavaScript nel browser per calcolare il margine.</noscript><div class="desk">
+<article class="panel"><div class="row"><h3>@@name@@</h3><button id="reset">Ripristina</button></div>
+
+<div class="inputs" id="inputs"></div><div class="quantity"><label>Pezzi nel lotto<input id="qty" type="text" inputmode="numeric" autocomplete="off"></label><p>A parità di ore totali cambia solo la quota per pezzo.</p></div><div id="error" role="alert"></div>
+<p class="fine">Usa importi al netto dell’IVA e ore decimali (1,5 per un’ora e mezza). Se la tariffa macchina include l’operatore, evita di contarlo anche nella manodopera.</p>
+</article>
+<article class="panel dark" id="risultato" tabindex="-1"><div id="invalid" hidden>Correggi i campi indicati per vedere il margine.</div>
+<div id="result" aria-live="polite" aria-atomic="true"><h3 id="title"></h3><div class="big" id="margin"></div><span id="ratio"></span>
+<div class="track" aria-hidden="true"><span id="costBar"></span><span id="profitBar"></span></div>
+<small id="explain"></small><div class="metric row">Costi effettivi <b id="cost"></b></div>
+<div class="metric row">Margine previsto <b id="planned"></b></div><div class="metric row">Differenza sul previsto <b id="delta"></b></div>
+<div class="metric row">Differenza di margine per pezzo <b id="one"></b></div><div id="tip" class="callout"></div></div>
+<div class="actions"><button class="btn alt full" id="print">Stampa il riepilogo</button></div>
+</article></div>
+
+<div class="lesson"><h2>Una verifica con i dati iniziali</h2><p>@@lesson@@</p></div>
+<details><summary>Come vengono calcolati margine e prezzo minimo?</summary><p>Al prezzo di vendita sottraiamo materiali, lavorazioni esterne e altri costi inseriti, manodopera e costo delle macchine sulle ore effettive. Il margine percentuale è riferito al prezzo di vendita. Il prezzo minimo si ottiene dividendo il costo per 1 meno la percentuale obiettivo e arrotondando al centesimo superiore. Eventuali spese escluse dalle tariffe restano fuori dal calcolo.</p></details>
+<nav class="related" aria-label="Altri esempi">@@related@@</nav>
+</section>
+</main><footer><div class="wrap row"><strong>Commesio · Officine</strong><small>Il calcolo avviene sul dispositivo. Ricaricando la pagina si riparte dall’esempio.</small><a href="#inizio">Torna in alto ↑</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const initial=@@values@@;
+const fields=['Prezzo al cliente (€)','Materiali, terzi e altri costi (€)','Manodopera (€/h)','Macchina (€/h)','Margine obiettivo (%)','Ore lavoro previste','Ore macchina previste','Ore lavoro effettive','Ore macchina effettive'];
+const order=[0,1,2,3,8,4,5,6,7];
+const euros=n=>(n/100).toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'}),num=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2});
+const boxes=fields.map((f,i)=>{const label=document.createElement('label'),el=document.createElement('input');el.id='v'+order[i];el.inputMode='decimal';el.type='text';el.autocomplete='off';el.maxLength=16;label.append(f,el);$('inputs').append(label);el.addEventListener('input',calc);return el});
+function calc(){
+ const vals=[],errors=[];
+ boxes.forEach((el,k)=>{const s=el.value.trim().replace(',','.'),i=order[k],n=Math.round(Number(s)*100);
+ const ok=/^\d+(?:\.\d{1,2})?$/.test(s)&&n<=(i===8?9999:i===0||i===1?999999999:1000000)&&(i!==0||n>0);if(!ok)errors.push(fields[k]);el.setAttribute('aria-invalid',!ok);vals[i]=n});
+ const qty=$('qty').value.trim(),validQty=/^[1-9][0-9]{0,6}$/.test(qty);
+ $('qty').setAttribute('aria-invalid',!validQty);
+ if(!validQty)errors.push('Pezzi nel lotto');
+ $('result').hidden=!!errors.length;$('invalid').hidden=!errors.length;$('print').disabled=!!errors.length;
+ $('error').textContent=errors.length?'Controlla '+errors.join(', ')+'. Usa valori da zero in su e al massimo due decimali, senza separatori delle migliaia. Prezzo positivo, margine sotto il 100%, ore e costi orari fino a 10.000. Per i pezzi indica un intero da 1 a 9.999.999.':'';
+ const test=$('@@field@@');
+ const alt=Number(test.value.replace(',','.'))===@@alternative@@;
+ $('compare').textContent=alt?'Ripristina il valore iniziale':'@@button@@';
+ if(errors.length)return;
+ const [price,mats,l,m,pL,pM,aL,aM,target]=vals,cost=(a,b)=>mats+Math.round(l*a/100)+Math.round(m*b/100),expected=cost(pL,pM),actual=cost(aL,aM),margin=price-actual,delta=expected-actual;
+ $('result').classList.toggle('loss',margin<0);$('margin').textContent=euros(margin);$('title').textContent=margin<0?'Perdita sui costi inseriti':margin===0?'Pareggio':'Margine sui costi inseriti';
+ $('ratio').textContent=num(100*margin/price)+'% del prezzo di vendita';$('cost').textContent=euros(actual);$('planned').textContent=euros(price-expected);$('delta').textContent=(delta>0?'+':'')+euros(delta);
+ $('one').textContent=(delta>0?'+':'')+euros(Math.sign(delta)*Math.round(Math.abs(delta)/Number(qty)));
+ const pct=100*Math.min(actual,price)/Math.max(price,actual);
+ $('costBar').style.width=pct+'%';$('profitBar').style.width=(100-pct)+'%';
+ $('explain').textContent=margin<0?'Il rosso indica i costi oltre il prezzo.':'La parte chiara indica il margine residuo.';
+ const suggested=Math.ceil(actual*10000/(10000-target));$('tip').innerHTML='Per ottenere un margine del '+num(target/100)+'% con questi costi, il prezzo minimo è <strong>'+euros(suggested)+'</strong>.';
+}
+$('qty').addEventListener('input',calc);
+function reset(){
+ $('qty').value='50';
+ boxes.forEach((b,k)=>b.value=String(initial[order[k]]).replace('.',','));
+ calc();
+}
+$('compare').onclick=()=>{
+ const el=$('@@field@@');
+ const restore=Number(el.value.replace(',','.'))===@@alternative@@;
+ el.value=restore?String(@@original@@).replace('.',','):'@@alternative@@';
+ calc();
+ ($('result').hidden?document.querySelector('[aria-invalid=true]'):$('risultato')).focus();
+};
+$('reset').onclick=reset;
+$('print').onclick=()=>window.print();
+reset();
+</script></body></html>

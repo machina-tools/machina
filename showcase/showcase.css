@@ -121,6 +121,8 @@ h2{font-size:24px;margin-top:8px}.bottom{font-size:12px;margin-top:38px}footer{m
  .select select,.choices button{font-size:11px}.brand{gap:5px}.select select{letter-spacing:-.04em}
  .select .icon:last-child{right:2px;width:12px}
 }
+@media(min-width:761px) and (max-width:1210px){.controls{flex-wrap:wrap;gap:8px}.choices button{padding:9px 11px}.choices .icon{display:none}}
+@media(max-width:640px){.controls .select{grid-column:1/-1;justify-self:stretch}.controls .select select{text-align:center;text-align-last:center}.controls .select .icon:last-child{right:12px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important}}
 .blog{color:#d5d9e7;font-size:15px;font-weight:595;padding:9px 0}
 .blog:hover{color:var(--aqua)}

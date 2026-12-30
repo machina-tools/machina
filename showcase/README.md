@@ -14,3 +14,7 @@ The build fails on unclassified demo directories, missing local targets, missing
 ## Contact pages
 
 The gallery header links to /blog/ and the corresponding /contact/ or /contact/en/ page. Use header.html for shared navigation and build.py for bilingual copy. Contact links on the English homepage and blog go to /contact/en/. The client sends JSON directly to the single allowed origin and endpoint in contact.js and contact.html. Keep the receiver separate from this public repository. There are no mail credentials, attachments or third-party scripts in the form. Never use real submissions in CI. Intercept requests in browser tests and check validation, an unavailable service, uncertain responses and a successful acknowledgement.
+
+## Workshop calculators
+
+Run `python3 showcase/officine.py _site` before building the gallery. The template and the three reviewed examples in `officine.json` produce independent Italian pages. All calculations run in the browser. The gallery link `/demos/?type=officine` selects these three cases and preserves the filter when switching languages. Keep the scenarios synthetic, update the matching previews and check the initial margin, alternate case, input errors, reset and print from each page.

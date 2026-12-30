@@ -15,6 +15,21 @@
     "en": "Compare orders, shipments and stock. Find missing items and sales that never reached GA4."
   },
   {
+    "id": "piccole-serie", "name": "Piccole serie", "path": "/demos/piccole-serie/", "type": "officine", "language": "it", "cover": "pear",
+    "it": "Dividi il costo di un secondo attrezzaggio su 50 o su 10 pezzi e confronta i due lotti.",
+    "en": "Spread a second setup across 50 parts or 10 and compare the extra cost per part."
+  },
+  {
+    "id": "isola-robotizzata", "name": "Isola robotizzata", "path": "/demos/isola-robotizzata/", "type": "officine", "language": "it", "cover": "aqua",
+    "it": "Separa le ore di fresatura dalle ore al banco. Misura il costo del controllo aggiuntivo.",
+    "en": "Separate milling time from operator hours. See what an extra quality check costs."
+  },
+  {
+    "id": "rettifica", "name": "Rettifica", "path": "/demos/rettifica/", "type": "officine", "language": "it", "cover": "sand",
+    "it": "Aggiungi 45 minuti di rettifica e verifica quanto margine resta sul prezzo concordato.",
+    "en": "Add 45 minutes of grinding and see how much margin is left at the agreed price."
+  },
+  {
     "id": "posto", "name": "Posto", "path": "/demos/posto/", "type": "apps", "language": "it", "cover": "pear",
     "it": "Prenota l’ultimo posto a un corso. Prova un secondo invio e controlla il registro iscrizioni.",
     "en": "Book the last seat in a class. Send the request again and check the enrolment list."

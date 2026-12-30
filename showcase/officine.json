@@ -1,0 +1,77 @@
+{
+  "piccole-serie": {
+    "name": "Piccole serie",
+    "headline": "Quanto pesa un secondo attrezzaggio?",
+    "intro": "Un nuovo attrezzaggio occupa il centro di lavoro per 90 minuti in più. Il resto dei tempi resta invariato. Confronta il costo extra per pezzo su 50 e su 10 pezzi.",
+    "lesson": "Prova a cambiare la quantità da 50 a 10. Gli 82,50 € di costo aggiuntivo passano da 1,65 € a 8,25 € al pezzo. Qui si distribuisce solo lo scostamento a parità di ore totali. Le eventuali ore dell’operatore vanno aggiunte a parte.",
+    "values": [
+      2400,
+      840,
+      35,
+      55,
+      12,
+      10,
+      12,
+      11.5,
+      25
+    ],
+    "description": "Dividi il costo di un secondo attrezzaggio su 50 o su 10 pezzi e confronta i due lotti.",
+    "drawing": "<g transform=\"translate(8 12)\"><path d=\"M22 96 126 36l123 58-105 60Z M22 96v19l122 60 105-61V94m-105 60v21\" fill=\"currentColor\" fill-opacity=\".09\"/><g transform=\"matrix(1 .47 -1 .58 126 36)\"><circle cx=\"20\" cy=\"18\" r=\"6\"/><circle cx=\"20\" cy=\"52\" r=\"6\"/><circle cx=\"20\" cy=\"86\" r=\"6\"/><circle cx=\"60\" cy=\"18\" r=\"6\"/><circle cx=\"60\" cy=\"52\" r=\"6\"/><circle cx=\"60\" cy=\"86\" r=\"6\"/><circle cx=\"100\" cy=\"18\" r=\"6\"/><circle cx=\"100\" cy=\"52\" r=\"6\"/><circle cx=\"100\" cy=\"86\" r=\"6\"/></g><path d=\"M125 0v30l10 9h11l10-9V0m-21 39v19l6 9 5-9V39M24 139l118 58m42-20 66-39\" /></g>",
+    "nav": "#0d252c",
+    "panel": "#12333a",
+    "accent": "#d2f66d",
+    "field": "qty",
+    "alternative": 10,
+    "button": "Prova con 10 pezzi"
+  },
+  "isola-robotizzata": {
+    "name": "Isola robotizzata",
+    "headline": "Le ore della macchina e quelle della persona",
+    "intro": "Dieci ore di fresatura, due di intervento umano. A fine lotto il controllo al banco ha richiesto un’ora e mezza in più. Quanto pesa sul margine?",
+    "lesson": "Prova a riportare le ore di lavoro effettive da 3,5 a 2. Il tempo macchina resta invariato. Il controllo aggiuntivo incide per 52,50 € sul lotto. La tariffa macchina dell’esempio esclude il lavoro umano.",
+    "values": [
+      1200,
+      240,
+      35,
+      55,
+      2,
+      10,
+      3.5,
+      10,
+      25
+    ],
+    "description": "Separa le ore di fresatura dalle ore al banco. Misura il costo del controllo aggiuntivo.",
+    "drawing": "<path d=\"M37 178h90v13H37zM56 178v-21h52v21M64 133l51-80m31 16-45 76M151 36l60 36-12 23-61-23M215 93l12 10-13 18-13-9M214 121l19 14 15-12m-34-2-2 21-15 10M167 177h84v14h-84z\"/><circle cx=\"82\" cy=\"142\" r=\"20\"/><circle cx=\"82\" cy=\"142\" r=\"8\"/><circle cx=\"131\" cy=\"53\" r=\"24\"/><circle cx=\"131\" cy=\"53\" r=\"10\"/><circle cx=\"208\" cy=\"86\" r=\"13\"/><path d=\"M37 118A106 106 0 0 1 199 36\" stroke-dasharray=\"4 7\"/>",
+    "nav": "#131f3d",
+    "panel": "#192f53",
+    "accent": "#72f0da",
+    "field": "v6",
+    "alternative": 2,
+    "button": "Prova con 2 ore al banco"
+  },
+  "rettifica": {
+    "name": "Rettifica",
+    "headline": "Quanto costa un passaggio in più?",
+    "intro": "Una rettifica richiede 45 minuti oltre le tre ore previste. Con una tariffa macchina di 60 € l’ora, quanto resta sul prezzo concordato?",
+    "lesson": "Prova a cambiare le ore macchina effettive da 3,75 a 3. Con 45 minuti in meno il margine passa da 55 a 100 €. Per simulare solo questa fase si usa una tariffa unica. I costi delle lavorazioni precedenti sono inclusi nella prima voce di costo.",
+    "values": [
+      600,
+      260,
+      30,
+      60,
+      2,
+      3,
+      2,
+      3.75,
+      20
+    ],
+    "description": "Aggiungi 45 minuti di rettifica e verifica quanto margine resta sul prezzo concordato.",
+    "drawing": "<g transform=\"translate(121 94)\"><circle r=\"74\"/><circle r=\"64\" stroke-width=\"9\" stroke-dasharray=\"2 5\"/><circle r=\"42\"/><circle r=\"12\"/><path d=\"M-94 0H94 M0-90V81\" stroke-dasharray=\"12 6 3 6\"/></g><path d=\"M14 169H246V191H14zM136 165l72-25m-41 24 74-8m-43-42 51-38m-31 50 38-17M21 191l21-21m14 21 21-21m14 21 21-21m14 21 21-21m14 21 21-21m14 21 21-21\"/>",
+    "nav": "#302125",
+    "panel": "#422d32",
+    "accent": "#ffd186",
+    "field": "v7",
+    "alternative": 3,
+    "button": "Prova con 3 ore macchina"
+  }
+}

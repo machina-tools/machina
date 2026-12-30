@@ -15,11 +15,13 @@ EXCLUDED = {'webhook-lab', 'coloring-book-lab', 'due-parole', 'stockroom', 'list
 SECTIONS = {
     'all': ('Tutti', 'All'),
     'business': ('Gestionali', 'Business'),
+    'officine': ('Officine', 'Machining'),
     'apps': ('App web', 'Web apps'),
     'automation': ('Automazioni', 'Automation'),
     'tools': ('Strumenti dev', 'Dev tools'),
 }
 ICONS = {
+    'officine': '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/>',
     'all': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     'business': '<path d="M4 20V10m8 10V4m8 16v-7" stroke-width="2.6"/>',
     'apps': '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2"/>',

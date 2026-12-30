@@ -116,6 +116,9 @@ jobs:
               page.write_text(source.replace(original, label), encoding='utf-8')
           PY
 
+      - name: Build standalone workshop calculators
+        run: python3 showcase/officine.py _site
+
       - name: Build bilingual demo showcase
         run: python3 showcase/build.py _site
 
