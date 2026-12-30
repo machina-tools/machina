@@ -45,15 +45,15 @@ function formatDate(d: string) {
     {featured && (
       <div class="featured-section">
         <div class="section-eyebrow">Latest article</div>
-        <a href={`${base}/posts/${slug(featured)}`} class="featured-card">
+        <a lang={featured.frontmatter.lang} href={`${base}/posts/${slug(featured)}/`} class="featured-card">
           <div class="featured-meta">
             {featured.frontmatter.tag && <span class="tag">{featured.frontmatter.tag}</span>}
-            <time>{formatDate(featured.frontmatter.date)}</time>
-            {featured.frontmatter.readingTime && <span class="read-time">{featured.frontmatter.readingTime} min read</span>}
+            <time>{featured.frontmatter.lang === 'it' ? new Date(featured.frontmatter.date).toLocaleDateString('it-IT', {dateStyle:'long'}) : formatDate(featured.frontmatter.date)}</time>
+            {featured.frontmatter.readingTime && <span class="read-time">{featured.frontmatter.readingTime} {featured.frontmatter.lang === 'it' ? 'min di lettura' : 'min read'}</span>}
           </div>
           <h2 class="featured-title">{featured.frontmatter.title}</h2>
           <p class="featured-desc">{featured.frontmatter.description}</p>
-          <span class="read-more-btn">Read article →</span>
+          <span class="read-more-btn">{featured.frontmatter.lang === 'it' ? 'Leggi in italiano' : 'Read article'} →</span>
         </a>
       </div>
     )}
@@ -63,7 +63,7 @@ function formatDate(d: string) {
         <div class="section-eyebrow">More articles</div>
         <div class="posts-list">
           {rest.map(post => (
-            <a href={`${base}/posts/${slug(post)}`} class="post-row">
+            <a lang={post.frontmatter.lang} href={`${base}/posts/${slug(post)}`} class="post-row">
               <div class="post-row-left">
                 {post.frontmatter.tag && <span class="tag tag-sm">{post.frontmatter.tag}</span>}
                 <h3>{post.frontmatter.title}</h3>

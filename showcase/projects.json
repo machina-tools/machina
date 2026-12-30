@@ -16,18 +16,18 @@
   },
   {
     "id": "piccole-serie", "name": "Piccole serie", "path": "/demos/piccole-serie/", "type": "officine", "language": "it", "cover": "pear",
-    "it": "Dividi il costo di un secondo attrezzaggio su 50 o su 10 pezzi e confronta i due lotti.",
-    "en": "Spread a second setup across 50 parts or 10 and compare the extra cost per part."
+    "it": "Quanto costa un secondo attrezzaggio? Dividi 82,50 € su 50 o 10 pezzi e confronta i lotti.",
+    "en": "Compare the cost per part when you spread an extra €82.50 setup over 50 or 10 parts."
   },
   {
     "id": "isola-robotizzata", "name": "Isola robotizzata", "path": "/demos/isola-robotizzata/", "type": "officine", "language": "it", "cover": "aqua",
-    "it": "Separa le ore di fresatura dalle ore al banco. Misura il costo del controllo aggiuntivo.",
-    "en": "Separate milling time from operator hours. See what an extra quality check costs."
+    "it": "Confronta 2 e 3,5 ore al banco per isolare il costo di un controllo in più.",
+    "en": "Compare 2 and 3.5 hours of bench work to isolate the cost of an extra inspection."
   },
   {
     "id": "rettifica", "name": "Rettifica", "path": "/demos/rettifica/", "type": "officine", "language": "it", "cover": "sand",
-    "it": "Aggiungi 45 minuti di rettifica e verifica quanto margine resta sul prezzo concordato.",
-    "en": "Add 45 minutes of grinding and see how much margin is left at the agreed price."
+    "it": "Aggiungi 45 minuti di rettifica. Calcola il margine e il prezzo minimo per il prossimo ordine.",
+    "en": "Add 45 minutes of grinding. Check the margin and minimum price for your next order."
   },
   {
     "id": "posto", "name": "Posto", "path": "/demos/posto/", "type": "apps", "language": "it", "cover": "pear",

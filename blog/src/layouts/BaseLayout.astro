@@ -3,13 +3,15 @@ export interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  lang?: string;
 }
-const { title, description = 'Machina — open-source AI tools that close the gap between seeing a bug and fixing it.', ogImage } = Astro.props;
+const { title, description = 'Machina — open-source AI tools that close the gap between seeing a bug and fixing it.', ogImage, lang='en' } = Astro.props;
+const it = lang === 'it';
 const base = import.meta.env.BASE_URL;
 const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_ckaeJU-t0nAn8FNfAFgvVW9hS1KpSrA9DaE02ZAQ5AIZnzWHb6C2sNme7xqNWzEjIOdNsgN6EXhqoM-VVDLEt5sD7rNJ945jIjBQhNt8SuZvjv5Fvbv3t5-dJQcOi6CoDCbSOIkH5jDhALn2idBp4phZZKiX5W_hd68H0v3pF2VCIAf15-BO87YU23kXw==";
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +20,8 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:site_name" content="Machina">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content={it ? 'article' : 'website'}>
+  {it && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
   {ogImage && <meta property="og:image" content={ogImage}>}
   <meta name="twitter:card" content="summary_large_image">
   {ogImage && <meta name="twitter:image" content={ogImage}>}
@@ -184,8 +187,15 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
     .footer-links a:hover { color: #e07820; text-shadow: 0 0 4px #e07820, 0 0 12px #c96010, 0 0 28px #b04c00cc; text-decoration: none; }
     .footer-copy { font-size: 12px; color: #2a3a5a; }
 
+    html[lang=it] { --muted: #a1aecc; }
+    @media(max-width:480px) {
+      .nav-divider,.nav-label { display:none; }
+      .nav-logo img {height:32px}
+      .nav-right {gap:12px;white-space:nowrap}
+      .footer-links {gap:14px;flex-wrap:wrap}
+    }
     @media (max-width: 640px) {
-      nav { padding: 0 20px; gap: 14px; }
+      nav { padding: 0 16px; gap: 8px; }
       .footer-nl { padding: 40px 20px; }
       .footer-bottom { padding: 20px; }
     }
@@ -200,7 +210,7 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
     <span class="nav-divider">|</span>
     <span class="nav-label">Blog</span>
     <div class="nav-right">
-      <a href={`${base}/`} class="nav-link">All posts</a>
+      <a href={`${base}/`} class="nav-link">{it ? 'Tutti gli articoli' : 'All posts'}</a>
       <a href="https://github.com/machina-tools/machina" class="nav-link" target="_blank">GitHub</a>
     </div>
   </nav>
@@ -210,7 +220,7 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
   </main>
 
   <footer class="footer-main">
-    <div class="footer-nl">
+    {!it && <div class="footer-nl">
       <div class="label">Stay in the loop</div>
       <h3>New tools, lessons, and AI workflow insights</h3>
       <p>Monthly digest of what was built, what was learned, and what's next. No spam.</p>
@@ -222,7 +232,7 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
         <input type="hidden" name="html_type" value="simple">
       </form>
       <p class="nl-note">No spam · Unsubscribe anytime</p>
-    </div>
+    </div>}
     <script>
       document.querySelectorAll('.nl-form').forEach(form => {
         if (form.dataset.nlAttached) return;
@@ -248,9 +258,9 @@ const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_c
       </a>
       <div class="footer-links">
         <a href={`${base}/`}>Blog</a>
-        <a href="https://machina.chat/#tools">Tools</a>
+        <a href="https://machina.chat/#tools">{it ? 'Strumenti' : 'Tools'}</a>
         <a href="https://github.com/machina-tools/machina" target="_blank">GitHub</a>
-        <a href="/contact/en/">Contact</a>
+        <a href={it ? '/contact/' : '/contact/en/'}>{it ? 'Contatti' : 'Contact'}</a>
       </div>
       <span class="footer-copy">© {new Date().getFullYear()} Machina · MIT License</span>
     </div>

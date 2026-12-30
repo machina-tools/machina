@@ -1,27 +1,29 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 const { frontmatter } = Astro.props;
+const it = frontmatter.lang === 'it';
 const base = import.meta.env.BASE_URL;
 const BREVO_ACTION = "https://5d3be9d9.sibforms.com/serve/MUIFAIn7IRpmiqnzJd2S_ckaeJU-t0nAn8FNfAFgvVW9hS1KpSrA9DaE02ZAQ5AIZnzWHb6C2sNme7xqNWzEjIOdNsgN6EXhqoM-VVDLEt5sD7rNJ945jIjBQhNt8SuZvjv5Fvbv3t5-dJQcOi6CoDCbSOIkH5jDhALn2idBp4phZZKiX5W_hd68H0v3pF2VCIAf15-BO87YU23kXw==";
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return new Date(d).toLocaleDateString(it ? 'it-IT' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 ---
 <BaseLayout
   title={`${frontmatter.title} — Machina Blog`}
   description={frontmatter.description}
   ogImage={frontmatter.ogImage}
+  lang={frontmatter.lang}
 >
   <article class="post">
 
     <!-- HEADER -->
     <div class="post-header">
-      <a href={`${base}/`} class="back-link">← All posts</a>
+      <a href={`${base}/`} class="back-link">← {it ? 'Tutti gli articoli' : 'All posts'}</a>
       <div class="post-meta-top">
         {frontmatter.tag && <span class="tag">{frontmatter.tag}</span>}
         <time>{formatDate(frontmatter.date)}</time>
-        {frontmatter.readingTime && <span class="read-time">{frontmatter.readingTime} min read</span>}
+        {frontmatter.readingTime && <span class="read-time">{frontmatter.readingTime} {it ? 'min di lettura' : 'min read'}</span>}
       </div>
       <h1>{frontmatter.title}</h1>
       <p class="post-description">{frontmatter.description}</p>
@@ -89,7 +91,7 @@ function formatDate(d: string) {
     )}
 
     <!-- NEWSLETTER INLINE -->
-    <div class="post-newsletter">
+    {!it && <div class="post-newsletter">
       <div class="pnl-label">Stay in the loop</div>
       <h3>New tools, workflows, and AI dev insights</h3>
       <p>Monthly digest of what was built, what was learned, and what's next.</p>
@@ -101,7 +103,7 @@ function formatDate(d: string) {
         <input type="hidden" name="html_type" value="simple">
       </form>
       <p class="nl-note">No spam · Unsubscribe anytime</p>
-    </div>
+    </div>}
 
   </article>
 </BaseLayout>
@@ -284,5 +286,30 @@ function formatDate(d: string) {
     .post-footer-links { padding: 24px 20px; }
     .pfl-items { flex-direction: column; }
     .pfl-btn { justify-content: center; }
+  }
+  :global(html[lang=it]) .post h1 { text-wrap:balance; }
+  :global(html[lang=it]) .post-meta-top { flex-wrap:wrap; gap:9px; }
+  :global(html[lang=it]) .post-header { margin-bottom:28px; padding-bottom:0; border:0; }
+  :global(html[lang=it]) .prose :global(table) {font-variant-numeric:tabular-nums;}
+  :global(html[lang=it]) .prose :global(:is(th,td):not(:first-child)) { text-align:right;white-space:nowrap; }
+  .prose :global(.margin-chart) { padding: clamp(16px,4vw,32px); background:#101a24; border:1px solid #26404d; border-radius:18px; font-variant-numeric:tabular-nums; }
+  .prose :global(.margin-chart .chart-line),.prose :global(.margin-chart li) { display:flex; align-items:center; gap:10px; font-size:clamp(14px,2.4vw,17px); margin:0; }
+  .prose :global(.margin-chart strong){margin-left:auto;white-space:nowrap}
+  .prose :global(.margin-chart .chart-line strong){font-size:26px;letter-spacing:-.03em}
+  .prose :global(.margin-track){display:grid;grid-template-columns:19fr 33fr 7fr;gap:3px;height:20px;overflow:hidden;border-radius:6px;margin:12px 0 20px}
+  .prose :global(.margin-chart ul){list-style:none;padding:0;display:grid;gap:5px;margin:0 0 23px}
+  .prose :global(.margin-chart li::before){content:"";flex:none;width:10px;height:10px;border-radius:3px}
+  .prose :global(.margin-chart li:first-child::before),.prose :global(.margin-track i:first-child){background:#6af0df}
+  .prose :global(.margin-chart li:nth-child(2)::before),.prose :global(.margin-track i:nth-child(2)){background:#ffbb74}
+  .prose :global(.margin-chart li:last-child::before),.prose :global(.margin-track i:last-child){background:#ae9cff}
+  .prose :global(.margin-chart a),.prose :global(a.example-link){box-sizing:border-box;display:inline-block;background:#6af0df;color:#09221f;padding:12px 17px;border-radius:10px;line-height:1.45;font-weight:700;font-size:15px;text-decoration:none}
+  .prose :global(.margin-chart a:hover),.prose :global(a.example-link:hover){background:#adfff3}
+  .prose :global(a.example-link){margin-bottom:20px}
+  @media(max-width:540px){
+    :global(html[lang=it]) .post {padding:32px 16px 48px;}
+    :global(html[lang=it]) .prose :global(:is(th,td)) {padding:9px 3px;font-size:clamp(11px,3.2vw,14px)}
+    :global(html[lang=it]) .prose :global(h2){line-height:1.25;margin-top:35px}
+    .prose :global(.margin-chart a),.prose :global(a.example-link){text-align:center;text-wrap:balance;width:100%}
+    .prose :global(.margin-chart li){gap:6px;font-size:clamp(12px,3.6vw,16px)}
   }
 </style>

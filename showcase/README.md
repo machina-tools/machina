@@ -18,3 +18,5 @@ The gallery header links to /blog/ and the corresponding /contact/ or /contact/e
 ## Workshop calculators
 
 Run `python3 showcase/officine.py _site` before building the gallery. The template and the three reviewed examples in `officine.json` produce independent Italian pages. All calculations run in the browser. The gallery link `/demos/?type=officine` selects these three cases and preserves the filter when switching languages. Keep the scenarios synthetic, update the matching previews and check the initial margin, alternate case, input errors, reset and print from each page.
+
+The article at /blog/posts/margine-commessa-officina/ opens a fixed variation of Piccole serie with ?esempio=sei-ore. Keep the default values on the original links. After the result, link to /contact/?officina= followed by the reviewed slug. The article uses officina=articolo. Only these four labels appear in the editable contact message. Never include numbers from the calculator, client data or a free-form URL parameter. Keep the language links in sync and use intercepted responses for all form tests.

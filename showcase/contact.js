@@ -9,6 +9,27 @@ const error=form.querySelector('[role=alert]');
 const success=document.querySelector('.success');
 const description=form.elements.details;
 const counter=document.getElementById('counter');
+// Only approved public labels can enter the editable message. No job data or tracking.
+const workshops=new Map([
+  ['piccole-serie', t('Piccole serie','Small batches')],
+  ['isola-robotizzata', t('Isola robotizzata','Robotic cell')],
+  ['rettifica', t('Rettifica','Grinding')],
+  ['articolo', t('Margine di commessa in officina','Job margins in the workshop')]
+]);
+const source=new URLSearchParams(location.search).get('officina');
+if(workshops.has(source)){
+  const topic=workshops.get(source);
+  const title=document.querySelector('.copy h1');
+  title.replaceChildren(t('Un esempio per','An example for'),document.createElement('br'),
+      t('la tua officina','your workshop'),title.querySelector('span'));
+  document.querySelector('.copy p').textContent=t(
+    'Ti risponderò via email con un esempio di Commesio. Puoi modificare la richiesta. Non servono importi, documenti o nomi dei clienti.',
+    'I’ll email you a Commesio example. Edit the request as you like. No prices, documents or client names are needed.');
+  if(!description.value)description.value=t(
+    'Vorrei un esempio di Commesio con dati fittizi per confrontare preventivo e consuntivo. Mi interessa il caso «'+topic+'».',
+    'Please send me a Commesio example with sample data comparing estimated and actual costs. I’m interested in “'+topic+'”.');
+  for(const a of document.querySelectorAll('.locales a'))a.search='?officina='+source;
+}
 function measure(){
   counter.textContent=description.value.length+' / 4000';
 }

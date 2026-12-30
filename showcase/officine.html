@@ -59,6 +59,15 @@ input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0
  .row small{max-width:34em}footer .row{flex-wrap:wrap}
  @media(max-width:740px){.mini{display:block;padding:28px 0 59px}.mini svg,.menu span{display:none}.mini p{font-size:16px}.metric b{font-size:16px}}
  @media print{.related{display:none}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.quantity{grid-template-columns:1fr}.desk{margin:0}.inputs label{font-size:11px}input{font-size:14px}}
+ .next-job{display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid var(--stroke);border-radius:18px;background:white;padding:clamp(20px,2.4vw,32px);margin-top:22px}
+ .next-job h2{font-size:clamp(23px,2vw,29px);letter-spacing:-.036em;margin:8px 0 10px}
+ .next-job p{max-width:62ch;color:var(--dim)}
+ .next-job .btn{flex:none;background:var(--nav);color:var(--accent);line-height:1.4;text-align:center}
+ .next-job .btn:hover{box-shadow:0 4px 14px #11272c24}
+ .lesson a{display:inline-block;font-weight:650;margin-top:12px;color:var(--teal)}
+ @media(max-width:900px){.next-job{display:block}.next-job .btn{margin-top:15px}}
+ @media(max-width:520px){.next-job .btn{width:100%;padding:13px 10px}}
+ @media print{.next-job{display:none}}
  </style></head>
 <body id="inizio">
 <header><div class="wrap"><a class="brand" href="#inizio"><i></i>Commesio</a>
@@ -85,7 +94,14 @@ input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0
 <div class="actions"><button class="btn alt full" id="print">Stampa il riepilogo</button></div>
 </article></div>
 
-<div class="lesson"><h2>Una verifica con i dati iniziali</h2><p>@@lesson@@</p></div>
+<aside class="next-job" aria-labelledby="job-heading">
+<div><span class="tag">Commesio · Officine</span>
+<h2 id="job-heading">E sulla prossima commessa?</h2>
+<p>Con Commesio puoi confrontare le ore previste con quelle effettive mentre lavori. Chiedi un esempio via email. I valori del calcolatore restano qui.</p></div>
+<a class="btn" href="/contact/?officina=@@slug@@" target="_blank" rel="noopener noreferrer" aria-label="Chiedi un esempio per la tua officina, apre una nuova scheda">Chiedi un esempio per la tua officina <span aria-hidden="true">↗</span></a>
+</aside>
+<div class="lesson"><h2>Una verifica con i dati iniziali</h2><p>@@lesson@@</p>
+<a href="/blog/posts/margine-commessa-officina/" target="_blank" rel="noopener noreferrer">Quanto costano sei ore macchina in più? Leggi il caso ↗</a></div>
 <details><summary>Come vengono calcolati margine e prezzo minimo?</summary><p>Al prezzo di vendita sottraiamo materiali, lavorazioni esterne e altri costi inseriti, manodopera e costo delle macchine sulle ore effettive. Il margine percentuale è riferito al prezzo di vendita. Il prezzo minimo si ottiene dividendo il costo per 1 meno la percentuale obiettivo e arrotondando al centesimo superiore. Eventuali spese escluse dalle tariffe restano fuori dal calcolo.</p></details>
 <nav class="related" aria-label="Altri esempi">@@related@@</nav>
 </section>
@@ -93,7 +109,19 @@ input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+// The article selects one published example. Never read arbitrary numbers from a URL.
+const article='@@slug@@'==='piccole-serie' && new URLSearchParams(location.search).get('esempio')==='sei-ore';
 const initial=@@values@@;
+const variant=article ? {field:'v7', value:10, original:16, label:'Prova con 10 ore macchina'} :
+  {field:'@@field@@', value:@@alternative@@, original:@@original@@, label:'@@button@@'};
+if(article){
+ initial[6]=14;
+ initial[7]=16;
+ document.querySelector('.mini h1').textContent='Quanto costano sei ore macchina in più?';
+ document.querySelector('.mini p').textContent='Su 50 pezzi, le ore macchina passano da 10 a 16 e quelle di manodopera da 12 a 14. Verifica quali costi hanno ridotto il margine da 590 a 190 €.';
+ document.querySelector('.lesson p').textContent='Riporta le ore macchina effettive a 10. Recuperi 330 € e il margine risale a 520 €. Per tornare ai 590 € previsti, riporta anche le ore di lavoro da 14 a 12.';
+ document.querySelector('.lesson a').textContent='Torna al calcolo del prezzo minimo nell’articolo ↗';
+}
 const fields=['Prezzo al cliente (€)','Materiali, terzi e altri costi (€)','Manodopera (€/h)','Macchina (€/h)','Margine obiettivo (%)','Ore lavoro previste','Ore macchina previste','Ore lavoro effettive','Ore macchina effettive'];
 const order=[0,1,2,3,8,4,5,6,7];
 const euros=n=>(n/100).toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'}),num=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2});
@@ -107,9 +135,9 @@ function calc(){
  if(!validQty)errors.push('Pezzi nel lotto');
  $('result').hidden=!!errors.length;$('invalid').hidden=!errors.length;$('print').disabled=!!errors.length;
  $('error').textContent=errors.length?'Controlla '+errors.join(', ')+'. Usa valori da zero in su e al massimo due decimali, senza separatori delle migliaia. Prezzo positivo, margine sotto il 100%, ore e costi orari fino a 10.000. Per i pezzi indica un intero da 1 a 9.999.999.':'';
- const test=$('@@field@@');
- const alt=Number(test.value.replace(',','.'))===@@alternative@@;
- $('compare').textContent=alt?'Ripristina il valore iniziale':'@@button@@';
+ const test=$(variant.field);
+ const alt=Number(test.value.replace(',','.'))===variant.value;
+ $('compare').textContent=alt?'Ripristina il valore iniziale':variant.label;
  if(errors.length)return;
  const [price,mats,l,m,pL,pM,aL,aM,target]=vals,cost=(a,b)=>mats+Math.round(l*a/100)+Math.round(m*b/100),expected=cost(pL,pM),actual=cost(aL,aM),margin=price-actual,delta=expected-actual;
  $('result').classList.toggle('loss',margin<0);$('margin').textContent=euros(margin);$('title').textContent=margin<0?'Perdita sui costi inseriti':margin===0?'Pareggio':'Margine sui costi inseriti';
@@ -127,9 +155,9 @@ function reset(){
  calc();
 }
 $('compare').onclick=()=>{
- const el=$('@@field@@');
- const restore=Number(el.value.replace(',','.'))===@@alternative@@;
- el.value=restore?String(@@original@@).replace('.',','):'@@alternative@@';
+ const el=$(variant.field);
+ const restore=Number(el.value.replace(',','.'))===variant.value;
+ el.value=String(restore?variant.original:variant.value).replace('.',',');
  calc();
  ($('result').hidden?document.querySelector('[aria-invalid=true]'):$('risultato')).focus();
 };
