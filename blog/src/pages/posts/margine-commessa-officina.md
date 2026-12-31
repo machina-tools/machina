@@ -14,6 +14,7 @@ ogImage: "https://machina.chat/demos/previews/piccole-serie.webp"
   <div class="margin-track" aria-hidden="true"><i></i><i></i><i></i></div>
   <ul><li>Margine rimasto <strong>190 €</strong></li><li>6 ore macchina in più <strong>330 €</strong></li><li>2 ore di lavoro in più <strong>70 €</strong></li></ul>
   <a href="/demos/piccole-serie/?esempio=sei-ore">Prova il calcolo →</a>
+  <a class="official-demo" href="https://app.commesio.it/demo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Apri la demo di Commesio ↗</a>
 </div>
 
 ## Ricostruisci il preventivo
@@ -50,7 +51,9 @@ Puoi provare altri tre casi con i calcolatori gratuiti per [piccole serie](/demo
 
 ## Come seguire più commesse
 
-In Commesio, con il modulo attivo, apri **Operatività → Analisi commesse**. Parti da un lavoro concluso e confronta preventivo e consuntivo. Sulla commessa successiva, controlla le ore già utilizzate prima di mettere in macchina l’ultimo lotto.
+Il calcolatore stima il margine di un lotto al prezzo concordato. Per vedere quanto hai già fatturato e quali costi hai registrato sui diversi lavori, <a href="https://app.commesio.it/demo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">apri la demo di Commesio ↗</a>.
+
+In **Operatività → Analisi commesse**, cerca un lavoro con margine basso e apri **Dettaglio**. Controlla se hai già fatturato tutto prima di concludere che la commessa è in perdita. La demo usa dati di esempio propri. I valori del calcolatore rimangono nella tua scheda.
 
 <a class="example-link" href="/contact/?officina=articolo">Chiedi un esempio di Commesio per la tua officina →</a>
 

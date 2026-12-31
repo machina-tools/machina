@@ -68,15 +68,23 @@ input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0
  @media(max-width:900px){.next-job{display:block}.next-job .btn{margin-top:15px}}
  @media(max-width:520px){.next-job .btn{width:100%;padding:13px 10px}}
  @media print{.next-job{display:none}}
+ .demo .to-app{color:var(--accent);text-decoration-thickness:1px}
+ .bridge{border-top:1px solid #ffffff36;padding-top:18px}.bridge strong{font-size:19px;line-height:1.2}
+ .bridge p,#split-cost{font-size:15px;margin:9px 0 14px;overflow-wrap:anywhere}
+ .bridge small{display:block;margin-top:8px;text-align:center}.bridge .btn{text-align:center}
+ #intro{overflow-wrap:anywhere}.mini>div{min-width:0}
+ @media(max-width:450px){.demo .to-app{width:100%}.tag{flex-wrap:wrap;gap:6px}}
+ @media print{.bridge{display:none}}
  </style></head>
 <body id="inizio">
-<header><div class="wrap"><a class="brand" href="#inizio"><i></i>Commesio</a>
+<header><div class="wrap"><a class="brand" href="https://app.commesio.it/demo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Commesio, apri la demo in una nuova scheda"><i></i>Commesio</a>
 <div class="menu"><span>Gratuito · Senza account</span><a href="/demos/?type=officine">Tutti i calcolatori</a></div></div></header>
 <main>
 <section class="dark"><div class="wrap mini"><div>
-<span class="tag">@@name@@ · Dati di esempio</span>
-<h1>@@headline@@</h1><p>@@intro@@</p>
-<div class="demo"><button id="compare">@@button@@</button><a href="#risultato">Vedi il margine ↓</a></div></div>
+<span class="tag">@@name@@ · <span id="scenario">Dati di esempio</span></span>
+<h1 id="headline">@@headline@@</h1><p id="intro">@@intro@@</p>
+<div class="demo"><button id="compare">@@button@@</button><a href="#risultato">Vedi il margine ↓</a>
+<a class="to-app" href="https://app.commesio.it/demo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Apri la demo di Commesio ↗</a></div></div>
 <svg viewBox="0 0 270 220" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">@@drawing@@</svg>
 </div></section>
 <section id="calcolo" class="wrap"><noscript>Abilita JavaScript nel browser per calcolare il margine.</noscript><div class="desk">
@@ -90,14 +98,19 @@ input[aria-invalid=true]{border-color:#b33519}input[type=checkbox]{flex-shrink:0
 <div class="track" aria-hidden="true"><span id="costBar"></span><span id="profitBar"></span></div>
 <small id="explain"></small><div class="metric row">Costi effettivi <b id="cost"></b></div>
 <div class="metric row">Margine previsto <b id="planned"></b></div><div class="metric row">Differenza sul previsto <b id="delta"></b></div>
-<div class="metric row">Differenza di margine per pezzo <b id="one"></b></div><div id="tip" class="callout"></div></div>
+<div class="metric row">Differenza di margine per pezzo <b id="one"></b></div><p id="split-cost"></p><div id="tip" class="callout"></div></div>
+<div class="bridge">
+<strong>Quali commesse ti lasciano più margine?</strong>
+<p>In Commesio apri <b>Operatività → Analisi commesse</b>. Confronta fatturato, costi e margine, poi scegli <b>Dettaglio</b> per approfondire un lavoro.</p>
+<a class="btn full" href="https://app.commesio.it/demo" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Apri la demo di Commesio ↗</a>
+<small>La demo usa dati propri. I tuoi valori restano qui.</small></div>
 <div class="actions"><button class="btn alt full" id="print">Stampa il riepilogo</button></div>
 </article></div>
 
 <aside class="next-job" aria-labelledby="job-heading">
 <div><span class="tag">Commesio · Officine</span>
-<h2 id="job-heading">E sulla prossima commessa?</h2>
-<p>Con Commesio puoi confrontare le ore previste con quelle effettive mentre lavori. Chiedi un esempio via email. I valori del calcolatore restano qui.</p></div>
+<h2 id="job-heading">Vuoi un esempio per la tua officina?</h2>
+<p>Se vuoi, descrivi una lavorazione senza indicare nomi o prezzi reali. Ti rispondo via email con un caso di prova.</p></div>
 <a class="btn" href="/contact/?officina=@@slug@@" target="_blank" rel="noopener noreferrer" aria-label="Chiedi un esempio per la tua officina, apre una nuova scheda">Chiedi un esempio per la tua officina <span aria-hidden="true">↗</span></a>
 </aside>
 <div class="lesson"><h2>Una verifica con i dati iniziali</h2><p>@@lesson@@</p>
@@ -122,6 +135,12 @@ if(article){
  document.querySelector('.lesson p').textContent='Riporta le ore macchina effettive a 10. Recuperi 330 € e il margine risale a 520 €. Per tornare ai 590 € previsti, riporta anche le ore di lavoro da 14 a 12.';
  document.querySelector('.lesson a').textContent='Torna al calcolo del prezzo minimo nell’articolo ↗';
 }
+const sample={title:$('headline').textContent,intro:$('intro').textContent};
+function describe(isSample,summary){
+ $('headline').textContent=isSample?sample.title:'Quanto resta su questo lotto?';
+ $('scenario').textContent=isSample?'Dati di esempio':'Simulazione';
+ $('intro').textContent=isSample?sample.intro:summary;
+}
 const fields=['Prezzo al cliente (€)','Materiali, terzi e altri costi (€)','Manodopera (€/h)','Macchina (€/h)','Margine obiettivo (%)','Ore lavoro previste','Ore macchina previste','Ore lavoro effettive','Ore macchina effettive'];
 const order=[0,1,2,3,8,4,5,6,7];
 const euros=n=>(n/100).toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'}),num=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2});
@@ -138,8 +157,18 @@ function calc(){
  const test=$(variant.field);
  const alt=Number(test.value.replace(',','.'))===variant.value;
  $('compare').textContent=alt?'Ripristina il valore iniziale':variant.label;
- if(errors.length)return;
+ if(errors.length){
+   describe(false,'Correggi i campi evidenziati per aggiornare il confronto.');
+   return;
+ }
  const [price,mats,l,m,pL,pM,aL,aM,target]=vals,cost=(a,b)=>mats+Math.round(l*a/100)+Math.round(m*b/100),expected=cost(pL,pM),actual=cost(aL,aM),margin=price-actual,delta=expected-actual;
+ // Calculate each difference from the same rounded amounts used in the totals.
+ const machine=Math.round(m*aM/100)-Math.round(m*pM/100), labour=-delta-machine;
+ const change=v=>v===0?'invariato':euros(Math.abs(v))+(v>0?' in più':' in meno');
+ $('split-cost').textContent='Costo macchina '+change(machine)+'. Costo del lavoro '+change(labour)+'.';
+ const isSample=qty==='50' && vals.every((v,i)=>v===Math.round(initial[i]*100));
+ const balance=margin<0?'una perdita di '+euros(-margin):margin===0?'il pareggio':'un margine di '+euros(margin);
+ describe(isSample,'Su '+(qty==='1'?'un pezzo':num(Number(qty))+' pezzi')+' hai '+balance+'. '+$('split-cost').textContent);
  $('result').classList.toggle('loss',margin<0);$('margin').textContent=euros(margin);$('title').textContent=margin<0?'Perdita sui costi inseriti':margin===0?'Pareggio':'Margine sui costi inseriti';
  $('ratio').textContent=num(100*margin/price)+'% del prezzo di vendita';$('cost').textContent=euros(actual);$('planned').textContent=euros(price-expected);$('delta').textContent=(delta>0?'+':'')+euros(delta);
  $('one').textContent=(delta>0?'+':'')+euros(Math.sign(delta)*Math.round(Math.abs(delta)/Number(qty)));

@@ -6,8 +6,8 @@
   },
   {
     "id": "commesio", "name": "Commesio", "path": "https://app.commesio.it/demo", "type": "business", "language": "it", "cover": "aqua",
-    "it": "Segui le commesse dal preventivo alla fattura e scopri quali lavori sono in perdita.",
-    "en": "Track jobs from estimate to invoice and spot projects that are losing money."
+    "it": "Apri Analisi commesse e confronta fatturato, costi registrati e margine di ogni lavoro.",
+    "en": "Open Analisi commesse to compare invoiced amounts, recorded costs and margins by job."
   },
   {
     "id": "order-desk", "name": "Order Desk", "path": "/tools/order-desk/#logistics", "type": "business", "language": "en", "cover": "sky",
