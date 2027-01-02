@@ -4,7 +4,7 @@ const lang=document.documentElement.lang;
 const t=(it,en)=>lang==='en'?en:it;
 const button=form.querySelector('button');
 const label=button.querySelector('span');
-const normal=label.textContent;
+
 const error=form.querySelector('[role=alert]');
 const success=document.querySelector('.success');
 const description=form.elements.details;
@@ -17,7 +17,25 @@ const workshops=new Map([
   ['articolo', t('Margine di commessa in officina','Job margins in the workshop')]
 ]);
 const source=new URLSearchParams(location.search).get('officina');
-if(workshops.has(source)){
+if(new URLSearchParams(location.search).get('prodotto')==='listini'){
+  document.title=t('Interesse per Listini','Listini interest')+' · Machina';
+  const title=document.querySelector('.copy h1');
+  title.replaceChildren(t('Listini offline','Listini offline'),document.createElement('br'),t('a 29 €','for €29'),title.querySelector('span'));
+  document.querySelector('.copy p').textContent=t(
+    'Stiamo valutando un prezzo di 29 € una tantum. Ti contatterò via email per questa richiesta. Nessun ordine, prenotazione o pagamento. Non allegare listini né dati dei clienti.',
+    'We’re considering a one-time price of €29. I’ll email you about this request. No purchase, reservation or payment. Keep price lists and customer details private.');
+  form.elements.topic.value='other';
+  form.querySelector('fieldset').hidden=true;
+  form.querySelector('label[for=details]').textContent=t('Il tuo interesse (testo modificabile)','Your interest (editable)');
+  description.value=t(
+    'Mi interessa Listini offline a 29 € una tantum. Vorrei ricevere informazioni sulla disponibilità.',
+    'I’m interested in Listini offline for a one-time price of €29. Please email me about availability.');
+  label.textContent=t('Segnala interesse','Register interest');
+  for(const a of document.querySelectorAll('.locales a'))a.search='?prodotto=listini';
+  const back=success.querySelector('a');
+  back.href='/demos/listini/'+t('','#en');
+  back.textContent=t('Torna a Listini →','Back to Listini →');
+} else if(workshops.has(source)){
   const topic=workshops.get(source);
   const title=document.querySelector('.copy h1');
   title.replaceChildren(t('Un esempio per','An example for'),document.createElement('br'),
@@ -30,6 +48,7 @@ if(workshops.has(source)){
     'Please send me a Commesio example with sample data comparing estimated and actual costs. I’m interested in “'+topic+'”.');
   for(const a of document.querySelectorAll('.locales a'))a.search='?officina='+source;
 }
+const normal=label.textContent;
 function measure(){
   counter.textContent=description.value.length+' / 4000';
 }

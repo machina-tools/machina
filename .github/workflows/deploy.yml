@@ -35,6 +35,8 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp CNAME _site/
+          mkdir -p _site/demos/listini
+          cp demos/listini/index.html _site/demos/listini/
           mkdir -p _site/demos/webhook-lab
           cp demos/webhook-lab/index.html _site/demos/webhook-lab/
           mkdir -p _site/demos/coloring-book-lab

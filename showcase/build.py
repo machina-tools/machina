@@ -40,7 +40,7 @@ def check(root):
     for entry in PROJECTS:
         key, url = entry['id'], entry['path']
         if (key in ids or url in urls or not re.fullmatch('[a-z][a-z0-9-]+', key)
-                or entry['language'] not in ('it','en') or entry['type'] not in SECTIONS or entry['type']=='all'
+                or entry['language'] not in ('it','en','it-en') or entry['type'] not in SECTIONS or entry['type']=='all'
                 or not re.fullmatch('[a-z]+', entry['cover']) or not all(entry[k].strip() for k in ('it','en','name'))):
             raise ValueError(f'Invalid or duplicate project: {key}')
         ids.add(key)
@@ -129,12 +129,13 @@ def render(root):
         for i,p in enumerate(PROJECTS):
             preview=asset(root,'previews/'+p['id']+'.webp')
             kind=SECTIONS[p['type']][en]
-            lang_name={'it':tr('Italiano','Italian'),'en':tr('Inglese','English')}[p['language']]
+            target_url=p['path']+('#en' if en and p['language']=='it-en' else '')
+            lang_name={'it-en':tr('Italiano e inglese','Italian and English'),'it':tr('Italiano','Italian'),'en':tr('Inglese','English')}[p['language']]
             name=escape(p['name'])
             label=tr('Apri','Open')+' '+name+' · '+lang_name+' · '+tr('nuova scheda','new tab')
             priority='loading="lazy"' if i>=3 else ('fetchpriority="high"' if not i else '')
             cards.append(f'''<article data-category="{p['type']}" data-language="{p['language']}">
-<a class="card" href="{escape(p['path'])}" target="_blank" rel="noopener noreferrer" aria-label="{label}" aria-describedby="desc-{i}">
+<a class="card" href="{escape(target_url)}" target="_blank" rel="noopener noreferrer" aria-label="{label}" aria-describedby="desc-{i}">
 <div class="art {p['cover']}"><img {priority} width="1100" height="740" src="{preview}" alt=""></div>
 <div class="body">
 <div class="meta"><span>{kind}</span><span class="sep"></span><span aria-label="{lang_name}">{p['language'].upper()}</span></div>

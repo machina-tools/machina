@@ -15,6 +15,11 @@
     "en": "Compare orders, shipments and stock. Find missing items and sales that never reached GA4."
   },
   {
+    "id": "listini", "name": "Listini", "path": "/demos/listini/", "type": "business", "language": "it-en", "cover": "aqua",
+    "it": "Confronta le scorte di due fornitori. Cambia la riserva e scopri quando puoi risparmiare 6,40 € su otto pezzi.",
+    "en": "Compare two suppliers. Change the stock buffer to see when you can save €6.40 on eight units."
+  },
+  {
     "id": "piccole-serie", "name": "Piccole serie", "path": "/demos/piccole-serie/", "type": "officine", "language": "it", "cover": "pear",
     "it": "Quanto costa un secondo attrezzaggio? Dividi 82,50 € su 50 o 10 pezzi e confronta i lotti.",
     "en": "Compare the cost per part when you spread an extra €82.50 setup over 50 or 10 parts."

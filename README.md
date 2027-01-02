@@ -6,6 +6,10 @@ Machina is an open-source suite of developer tools that closes the gap between "
 
 ---
 
+## Try a supplier comparison
+
+[Open Listini in English](https://machina.chat/demos/listini/#en) or [try it in Italian](https://machina.chat/demos/listini/). Which supplier can ship eight units without dipping into the stock buffer? Change one rule and inspect the decision for each SKU. The free interactive example runs on sample data, with no account or uploads.
+
 ## Tools
 
 | Tool | What it does | How to run |

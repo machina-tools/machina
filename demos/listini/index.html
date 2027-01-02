@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listini · Confronta prezzi e scorte di due fornitori | Machina</title>
+<meta name="description" content="Prova gratuita su otto articoli di esempio. Scegli la riserva e il margine minimo e confronta i fornitori senza caricare file.">
+<link rel="canonical" href="https://machina.chat/demos/listini/">
+<meta property="og:image" content="https://machina.chat/demos/previews/listini.webp">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4AzT6bv0Gf2bIbTBGiw8TDDOajgSZvkK/4xuRGgDPUs='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c39;background:#f1f5f5;font:15px/1.48 system-ui,sans-serif}
+header{background:#102e39;color:#fff;padding:22px 0 94px}main,nav,.intro,footer{max-width:1150px;margin:auto;width:92%}
+nav,.line,.actions,.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.line{justify-content:space-between}
+nav b{font-size:21px;letter-spacing:-.7px}nav b span{background:#aff3cb;color:#102e39;border-radius:8px;display:inline-block;padding:1px 9px;margin-right:8px}
+nav small{color:#d0e7e8;margin-left:auto}nav select{color:white;background:#193e4b;border-color:#587581;width:auto}
+.intro{margin-top:32px}.intro p{max-width:710px;color:#d2e7e7;font-size:16px;margin:12px 0 0}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,47px);line-height:1.12;letter-spacing:-1.6px}h2{font-size:20px;letter-spacing:-.45px}
+main{margin-top:-62px}section{border:1px solid #d6e1e4;background:white;border-radius:15px;padding:22px;margin-bottom:16px;box-shadow:0 3px 4px #0e2e3404}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bed0d4;padding:9px 12px;border-radius:7px;max-width:100%;min-width:0}
+input,select{width:100%}button{cursor:pointer;font-weight:650;font-size:14px}button:hover,summary:hover{color:#087562;border-color:#087562}
+button.primary{color:white;background:#076d5e;border-color:#076d5e}button:disabled{opacity:.5;cursor:default}
+.small,small,footer,summary{font-size:13px;color:#4d6571}summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}label{display:block;font-weight:550;font-size:13px;min-width:0}label input,label select{display:block;margin-top:5px;font-size:15px;font-weight:400}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr)) 2fr;gap:16px;align-items:end;margin:18px 0}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sources details{border:1px solid #d8e6e5;border-radius:9px;padding:13px;background:#f7fbfa;min-width:0}
+.sources summary{font-size:14px;color:#1c5054}
+.sources label{margin:9px 0} .sources input{padding:7px}
+.metrics{margin:15px 0 19px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metrics div{padding:11px 15px;border-radius:9px;background:#edf3f6;font-weight:550;color:#33505d;font-size:13px}.metrics div:nth-child(2){background:#def7ec;color:#06604c}.metrics div:last-child{background:#fff1dc;color:#874310}
+.metrics b{font-size:29px;display:block;font-variant-numeric:tabular-nums}
+.table{overflow:auto;max-height:520px;min-height:60px;margin:15px 0}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;font-size:14px}
+th{background:#f3f7f8;color:#49636c;font-size:12px;position:sticky;top:0;z-index:1}td,th{padding:10px;border-bottom:1px solid #e6eeef}
+td:nth-child(n+3):nth-child(-n+5),th:nth-child(n+3):nth-child(-n+5){text-align:right}td:first-child{font-family:monospace;font-weight:650}td span{display:inline-block;padding:4px 9px;border-radius:6px;color:#8b4004;background:#fff0df;font-size:13px}td .ok{color:#00634d;background:#def7ec}
+tr.more td{white-space:normal;overflow-wrap:anywhere;font:14px/1.55 system-ui;background:#f7fbfa;padding:14px}
+td button{font-weight:550;font-size:13px;padding:5px 8px}#query{max-width:240px}#filter{width:auto}#err{color:#a12718;font-weight:600;margin-top:10px}#err:empty{display:none}#tag{color:#735227;font-weight:600}footer{padding:4px 0 30px}
+#uploads{margin:10px 0;border-top:1px solid #e6eeef;padding-top:12px}.files{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin:12px 0}
+@media(max-width:760px){.sources,.files{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}.settings>p{grid-column:span 2}.metrics{gap:5px}.metrics div{padding:8px;min-height:94px;font-size:12px}.metrics b{font-size:23px}nav small{order:3;margin:0;width:100%}section{padding:14px}.actions{gap:7px}button{font-size:13px}.intro{margin-top:19px}}
+#pilot:not([hidden]){display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;background:#e2f6ec;border-color:#a6d9c2}
+#pilot div{flex:1 1 410px}#pilot p{margin-top:5px;font-size:14px}#contact{font-weight:650;color:#fff;background:#076d5e;border-radius:7px;padding:12px 18px;text-decoration:none}
+#guide:not([hidden]){margin:12px 0;padding:12px;background:#eef5ff;border-radius:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#guide p{flex:1 1 320px;font-size:14px}
+
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ee9b32;outline-offset:3px}
+#guide{font-variant-numeric:tabular-nums}
+#guide:not([hidden]){display:grid;grid-template-columns:1.13fr 1fr;gap:26px;margin:0 0 16px;padding:24px;background:white}
+#case{font-size:12px;letter-spacing:1.5px;color:#08705b;font-weight:750}
+#request{font-size:clamp(20px,2.1vw,26px);margin:7px 0 17px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote{border:1px solid #d5e0e3;border-radius:12px;padding:14px;min-width:0}
+.quote.chosen{box-shadow:inset 0 0 0 1px #0e8972;border-color:#0e8972;background:#f1fbf7}
+.quote strong{font-size:18px}.quote b{float:right;color:#08705b}
+.track{height:9px;background:#dfe9ec;border-radius:5px;margin:12px 0;overflow:hidden}
+.track i{display:block;height:100%;background:#c66a22}
+.track i.full{background:#00806d}
+.quote small{display:block;margin:5px 0;font-size:13px}.quote em{font-size:13px;font-weight:650;font-style:normal}
+#choice{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff;background:#123842;border-radius:12px;padding:22px}
+#choice small{color:#a7edcc;font-size:12px;font-weight:700;letter-spacing:1px}
+#verdict{font-size:clamp(25px,2.7vw,34px);line-height:1.15;letter-spacing:-.9px;margin:7px 0}
+#guide #step{flex:0 0 auto;margin:3px 0 16px;line-height:1.5;color:#d9ebec;font-size:15px}
+#switch{background:#aeffce;color:#0c3436;border-color:transparent;font-size:15px}
+#switch:hover{background:#dcffe3}#pilot{padding:16px 23px}#scope{max-width:760px}
+#sources:empty{display:none}#tag{margin-block:8px}#hero{font-size:clamp(26px,4.1vw,44px)}
+.intro{margin-top:22px}.intro p{max-width:820px}.settings{align-items:center}
+@media(max-width:850px){#guide:not([hidden]){grid-template-columns:1fr;padding:14px;gap:14px}#choice{padding:16px}.quote{padding:10px}.quote b{float:none;display:block;font-size:14px}#request{margin:5px 0 10px}.compare{gap:8px}#pilot{padding:16px}nav{gap:6px}nav small{order:3;flex:0 0 100%;text-align:left}nav select{width:auto}#lang{padding:6px}header{padding-top:13px}.intro{margin-top:14px}.intro p{font-size:14px;margin-top:8px}}
+</style>
+<header><nav><b><span>M</span>Listini</b><small id="privacy"></small><select id="lang" aria-label="Lingua / Language"><option value="it">Italiano</option><option value="en">English</option></select></nav>
+<div class="intro"><h1 id="hero"></h1><p id="subtitle"></p></div></header>
+<main>
+<section id="guide" hidden>
+ <div><div id="case"></div><h2 id="request"></h2>
+  <div class="compare"><div class="quote" id="north"></div><div class="quote" id="south"></div></div>
+ </div>
+ <div id="choice"><small id="policy"></small><div aria-live="polite"><h2 id="verdict"></h2><p id="step"></p></div><button class="primary" id="switch"></button></div>
+</section>
+<section id="pilot" hidden><div><h2 id="question"></h2><p id="scope"></p></div><a id="contact" rel="noreferrer"></a></section>
+
+<section>
+<div class="line"><h2 id="start"></h2><div class="actions"><button id="sample"></button><button id="clear"></button></div></div>
+<p class="small" id="tag"></p>
+
+<details id="uploads"><summary id="load"></summary>
+<div class="files"><label><span id="retail"></span><input id="shop" type="file" accept=".csv,.tsv,.txt"></label><label><span id="suppliers"></span><input type="file" id="vendors" accept=".csv,.tsv,.txt" multiple></label></div>
+<p class="small" id="format"></p><button class="primary" id="use"></button></details>
+<div id="sources" class="sources"></div>
+<div class="settings"><label><span id="target"></span><input type="number" value="25" min="0" max="99" id="margin"></label><label><span id="buffer"></span><input type="number" value="2" min="0" max="999999" id="reserve"></label><p class="small" id="explain"></p></div>
+<p id="err" role="alert"></p></section>
+<section>
+<div class="line"><h2 id="heading"></h2><div class="actions"><input id="query" type="search"><select id="filter"></select></div></div>
+<div class="metrics" aria-live="polite"></div><div class="table" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+<div class="line"><div class="actions"><button id="buy" class="primary"></button><button id="report"></button></div><div class="actions"><small id="page"></small><button id="prev">←</button><button id="next">→</button></div></div>
+<p id="tips" class="small" style="margin-top:15px"></p></section>
+</main><footer>Machina · Listini 0.1 &nbsp; / &nbsp; <span id="legal"></span></footer>
+<script>'use strict';
+const Listini = (() => {
+  const aliases = [
+    /^(sku|codice|codice articolo|ean|upc|barcode|item code|product sku|articolo)$/,
+    /^(prezzo|prezzo netto|prezzo vendita|vendita|price|sale price|regular price|retail|retail price)$/,
+    /^(richiesta|richiesti|pezzi|quantita|ordine|qty|quantity|need|demand|required|units)$/,
+    /^(costo|costo unitario|prezzo|prezzo netto|cost|unit price|unit cost|price)$/,
+    /^(disponibili|giacenza|scorta|quantita|stock|quantity|qty|available|stock quantity|disponibilita)$/
+  ];
+  function parse(text, supplier=false) {
+    if(typeof text!=='string'||text.length>5_000_000)throw Error('limit');
+    text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    if(!text.trim() || /[\u0000\uFFFD]/.test(text))throw Error('encoding');
+    const parseRows=(sep,headOnly=false)=>{
+      let quoted=false,closed=false,cell='',row=[],rows=[],line=1,start=1;
+      for(let i=0;i<=text.length;i++){
+        const ch=i===text.length?'\n':text[i];
+        if(quoted){
+          if(ch==='"' && text[i+1]==='"'){cell+='"';i++;}
+          else if(ch==='"'){quoted=false;closed=true;}
+          else cell+=ch;
+        }else if(ch===sep||ch==='\n'){
+          row.push(cell.trim()); cell='';closed=false;
+          if(row.length>120)throw Error('limit');
+          if(ch==='\n'){
+            if(row.length>1||row[0]){
+              if(headOnly)return row;
+              rows.push({cells:row,line:start});
+              if(rows.length>20001)throw Error('limit');
+            }
+            row=[];start=line+1;
+          }
+        }else if(ch==='"'&&!cell&&!closed)quoted=true;
+        else if(ch==='"'||(closed&&!/\s/.test(ch)))throw Error('quotes');
+        else cell+=ch;
+        if(ch==='\n')line++;
+      }
+      if(quoted)throw Error('quotes');
+      return rows;
+    };
+    const seps=[';',',','\t'].filter(s=>{try{return parseRows(s,true).length>=3;}catch{return false;}});
+    if(seps.length!==1)throw Error('separator');
+    const [head,...rows]=parseRows(seps[0]);
+    if(!rows.length)throw Error('empty');
+    const bad=rows.find(r=>r.cells.length!==head.cells.length);
+    if(bad)throw Error('width:'+bad.line);
+    const headers=head.cells;
+    const names=headers.map(h=>h.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]/g,' ').trim());
+    const mapping=(supplier?[0,3,4]:[0,1,2]).map(i=>{
+      const matches=names.flatMap((name,j)=>aliases[i].test(name)?[j]:[]);
+      return matches.length===1?matches[0]:-1;
+    });
+    return {headers,rows,mapping};
+  }
+  function cents(s){
+    if(!/^\d{1,7}([.,]\d{1,2})?$/.test(s)) return null;
+    const [a,b='']=s.split(/[.,]/),p=Number(a)*100+Number(b.padEnd(2,'0'));
+    return p>0?p:null;
+  }
+  function compare(tables,margin=25,reserve=0){
+    if(tables.length<2||tables.length>9)throw Error('files');
+    if(!Number.isInteger(margin)||margin<0||margin>99||!Number.isInteger(reserve)||reserve<0||reserve>999999)throw Error('rules');
+    const groups=new Map(),res=[];
+    tables.forEach(({headers,rows,mapping},i)=>{
+      if(mapping.length!==3||new Set(mapping).size!==3||!mapping.every(j=>Number.isInteger(j)&&j>=0&&j<headers.length))throw Error('mapping:'+(i+1));
+      for(const {cells,line} of rows){
+        const [sku,p,q]=mapping.map(j=>cells[j]);
+        const price=cents(p),qty=/^\d{1,7}$/.test(q)?Number(q):null;
+        let error=!sku||sku.length>100||/[\r\n\t]/.test(sku)?'code':!price?'price':qty===null||(!i&&!qty)?'qty':null;
+        const obj={i,line,price,qty,error};
+        if(!sku){res.push({sku:'',state:'code',refs:[obj],offers:[]});continue;}
+        if(!groups.has(sku))groups.set(sku,[]);
+        groups.get(sku).push(obj);
+      }
+    });
+    for(const [sku,refs] of groups){
+      const base=refs.find(r=>r.i===0);
+      const offers=refs.filter(r=>r.i>0);
+      let state=new Set(refs.map(r=>r.i)).size<refs.length?'duplicate':refs.find(r=>r.error)?.error;
+      const item={sku,state,refs,offers};
+      if(!state){
+        if(!base)item.state='unlisted';
+        else if(!offers.length)item.state='missing';
+        else {
+          const eligible=offers.filter(o=>o.qty>=base.qty+reserve).sort((a,b)=>a.price-b.price||a.i-b.i);
+          const best=eligible[0];
+          if(!best)item.state='stock';
+          else {
+            const delta=base.price-best.price;
+            Object.assign(item,{best,margin:delta/base.price*100,unit:base.price,need:base.qty,available:best.qty-reserve});
+            item.state=100*delta<margin*base.price?'margin':eligible[1]?.price===best.price?'tie':'ready';
+          }
+        }
+      }
+      res.push(item);
+    }
+    return res;
+  }
+  return {parse,compare};
+})();
+(() => {
+'use strict';
+const $=s=>document.querySelector(s),el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+const demo=true;
+let lang=location.hash==='#en'?1:0, tables=[],results=[],example=false,page=0,error='',seq=0;
+const t=(a,b)=>lang?b:a;
+const sample=[
+  ['Negozio.csv','SKU;Prezzo;Pezzi\n0012;12,00;8\n0034;20,00;12\n0056;6,00;4\n0078;14,00;3\n0090;29,00;9\n0102;11,00;5\n0124;15,00;20'],
+  ['Nord.csv','EAN;Costo;Giacenza\n0012;6,20;9\n0034;15,90;50\n0056;3,75;4\n0056;3,90;12\n0078;9,20;23\n0102;6,90;5\n0124;9,50;24'],
+  ['Sud.csv','SKU,Cost,Available\n0012,7.00,24\n0034,16.20,16\n0056,3.55,7\n0078,9.20,12\n0102,6.70,3\n0124,8.50,36\n0200,2.50,9']
+];
+const messages=()=>({
+  files:t('Seleziona un catalogo e da 1 a 8 listini diversi.','Select a catalog and 1 to 8 distinct supplier lists.'),
+  limit:t('Limite per file di 5 MB, 20.000 righe e 120 colonne.','Limit per file is 5 MB, 20,000 rows and 120 columns.'),
+  encoding:t('Serve un CSV UTF-8 leggibile.','A readable UTF-8 CSV is required.'),
+  quotes:t('Virgolette non valide.','Invalid CSV quotes.'),
+  separator:t('Servono almeno 3 colonne separate da virgola, tab o punto e virgola.','Use at least three columns separated by commas, tabs or semicolons.'),
+  empty:t('Nessuna riga di dati.','No data rows.'),
+  width:t('Numero di colonne errato alla riga','Wrong column count on line'),
+  rules:t('Usa numeri interi. Margine 0–99, riserva 0–999999.','Use integers. Margin 0–99, buffer 0–999999.'),
+  mapping:t('Seleziona tre colonne distinte nel file','Select three different columns in file'),
+  code:t('Codice non valido','Invalid code'),price:t('Prezzo non valido','Invalid price'),qty:t('Quantità non valida','Invalid quantity'),
+  duplicate:t('Codice ripetuto','Duplicate code'),unlisted:t('Fuori catalogo','Not in catalog'),missing:t('Nessuna offerta','No quote'),
+  stock:t('Scorta insufficiente','Low stock'),margin:t('Margine basso','Low margin'),tie:t('Pari prezzo','Equal prices'),ready:t('Proponibile','Eligible')
+});
+function labels(){
+  document.documentElement.lang=lang?'en':'it';$('#lang').value=lang?'en':'it';
+  const labels={
+    privacy:t('Offline  /  I file restano sul dispositivo','Offline  /  Files stay on this device'),
+    hero:t('Confronta i listini dei tuoi fornitori','Compare supplier price lists'),
+    subtitle:t('Listini incrocia il catalogo del tuo negozio con prezzi e scorte dei fornitori. Per ogni articolo propone il costo più basso che rispetta quantità e margine minimo.','Find the lowest unit cost that covers the entire request. Check stock, margin and exceptions before you place an order.'),
+    start:t('01   ·   Listini e regole','01   ·   Files and rules'),sample:t('Ripristina esempio','Reset example'),clear:t('Svuota','Clear'),
+    load:t('Carica file CSV dal dispositivo','Load CSV files from this device'),
+    retail:t('Catalogo con il prezzo di vendita e i pezzi richiesti','Catalog with retail prices and requested units'),
+    suppliers:t('Listini con costo e disponibilità (1–8)','Price lists with cost and stock (1–8)'),
+    format:t('CSV UTF-8, max 5 MB e 20.000 righe per file. Stessa unità, euro al netto di IVA e quantità intere. Codici identici fra i file, comprese maiuscole e zeri. Decimali con punto o virgola, senza separatori delle migliaia.','UTF-8 CSV, max 5 MB and 20,000 rows per file. Same units, EUR excluding VAT, whole quantities. Match codes exactly, including case and leading zeros. Decimal point or comma, no thousands separators.'),
+    use:t('Confronta i file','Compare files'),target:t('Margine minimo (%)','Minimum margin (%)'),buffer:t('Riserva per codice (pz)','Buffer per code (units)'),
+    explain:t('La riserva resta al fornitore. Il margine è la differenza tra vendita e costo, divisa per la vendita. Spese di trasporto escluse.','The supplier keeps the buffer. Margin is the difference between retail and cost, divided by retail. Freight excluded.'),
+    heading:t('02   ·   Decisioni per codice','02   ·   Decisions by code'),buy:t('Esporta proposte CSV','Export eligible CSV'),report:t('Esporta rapporto CSV','Export full report CSV'),
+    tips:demo?t('Apri i dettagli della riga 0012 per verificare quantità e costi dei due fornitori.','Open the details of 0012 to compare supplier quantities and costs.'):t('I filtri modificano solo la vista. I CSV comprendono tutte le pagine. I testi hanno un apostrofo iniziale per i fogli di calcolo. Controlla il rapporto prima di importare.','Filters apply only to this view. Exports include all pages. Text fields have an apostrophe prefix for spreadsheets. Review before importing.'),
+    legal:t('Nessun ordine inviato. Nessuna modifica al negozio.','No order is sent. Your store stays unchanged.')
+  };
+  Object.entries(labels).forEach(([k,v])=>$('#'+k).textContent=v);
+  if(demo){
+    $('#pilot').hidden=false;$('#sources').hidden=true;
+    $('.table').style.maxHeight='none';
+    $('#privacy').textContent=t('Anteprima gratuita · Dati di esempio','Free preview · Sample data');
+    $('#question').textContent=t('Useresti Listini offline a 29 € una tantum?','Would you pay €29 once for Listini offline?');
+    $('#scope').textContent=t('La versione completa confronta fino a 8 listini CSV sul tuo computer ed esporta le proposte. Lascia il tuo interesse senza acquistare né inviare file.','Compare up to 8 suppliers, export CSV reports and run recurring checks from the command line. No purchase, commitment or file upload.');
+    $('#contact').textContent=t('Mi interessa a 29 € →','Interested at €29 →');
+    $('#contact').href='https://machina.chat/contact/'+t('','en/')+'?prodotto=listini';
+  }
+  $('#query').placeholder=t('Cerca codice','Search code');$('#query').ariaLabel=$('#query').placeholder;
+  $('#prev').ariaLabel=t('Precedente','Previous');$('#next').ariaLabel=t('Successiva','Next');
+  const f=$('#filter'),v=f.value; f.ariaLabel=t('Stato','Status');
+  f.replaceChildren(...[t('Tutti','All'),t('Proponibili','Eligible'),t('Da verificare','Review')].map((s,i)=>new Option(s,i)));
+  f.value=v||'0';
+  $('#uploads').hidden=demo;$('#buy').hidden=demo;$('#report').hidden=demo;$('#clear').hidden=demo;
+  const tr=el('tr');
+  for(const name of t(['Codice','Fornitore','Costo €','Pezzi utili','Margine','Stato','Fonti'],['Code','Supplier','Cost €','Usable units','Margin','Status','Sources']))tr.append(el('th',name));
+  $('thead').replaceChildren(tr);
+}
+const fmt=(n,d=2)=>n==null?'—':n.toLocaleString(lang?'en-GB':'it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sourceUI(){
+  const target=$('#sources');target.replaceChildren();
+  tables.forEach(({name,headers,mapping},i)=>{
+    const box=el('details');box.open=mapping.includes(-1);
+    box.append(el('summary',(i+1)+' · '+name));
+    [t('Codice','Code'),i?t('Costo','Cost'):t('Prezzo','Price'),i?t('Scorta','Stock'):t('Richiesta','Demand')].forEach((label,j)=>{
+      const l=el('label',label),sel=el('select');sel.append(new Option('—',-1));
+      headers.forEach((s,k)=>sel.append(new Option((k+1)+' · '+s,k)));
+      sel.value=mapping[j];sel.disabled=demo;sel.onchange=()=>{mapping[j]=Number(sel.value);calculate()};l.append(sel);box.append(l);
+    });
+    target.append(box);
+  });
+}
+function display(){
+  const msg=messages(),total=results.length,good=results.filter(r=>r.state==='ready').length;
+const guide=$('#guide');
+  guide.hidden=!example || !tables.every(r=>r.mapping.join(',')==='0,1,2');
+  if(!guide.hidden){
+    const reserve=$('#reserve').valueAsNumber,alt=reserve===1;
+    const x=results.find(r=>r.sku==='0012'),ready=x?.state==='ready';
+    $('#case').textContent=t('ESEMPIO   /   ARTICOLO 0012','SAMPLE   /   SKU 0012');
+    $('#request').textContent=t('Servono 8 pezzi. Chi può consegnarli?','You need 8 units. Who can deliver?');
+    $('#policy').textContent=x?t('RISERVA PER FORNITORE · ','BUFFER PER SUPPLIER · ')+reserve:t('CONTROLLA LE REGOLE','CHECK THE RULES');
+    for(const [j,key] of ['#north','#south'].entries()){
+      const card=$(key),o=x?.offers.find(a=>a.i===j+1);
+      card.replaceChildren(el('strong',j?'Sud':'Nord'));
+      card.classList.toggle('chosen',!!ready&&x.best.i===j+1);
+      if(!o)continue;
+      const available=Math.max(0,o.qty-reserve),bar=el('div'),fill=el('i');
+      card.append(el('b',fmt(o.price/100)+' €'),el('small',t(o.qty+' in stock − '+reserve+' di riserva',o.qty+' in stock − '+reserve+' buffer')));
+      bar.className='track';fill.style.width=Math.min(100,available*12.5)+'%';fill.className=available>=8?'full':'';
+      bar.append(fill);card.append(bar,el('em',t(available+' utilizzabili su 8 richiesti',available+' usable / 8 required')));
+    }
+    const selected=ready&&x.best.i===1;
+    $('#verdict').textContent=ready?(selected?'Nord':'Sud')+'  ·  '+fmt(8*x.best.price/100)+' €':msg[x?.state]||msg.rules;
+    $('#step').textContent=!x?msg.rules:ready?(selected?
+      t('Nord ora copre gli 8 pezzi. Risparmi 6,40 € rispetto a Sud.','Nord now covers all 8 units. Save €6.40 compared with Sud.'):
+      t('Nord costa meno ma non ha abbastanza pezzi utilizzabili. Con Sud spendi 8 × 7,00 €.','Nord costs less but falls short. With Sud you pay 8 × €7.00.')):
+      x.state==='margin'?t('Il margine sul prezzo di 12 € è inferiore alla soglia impostata.','The margin on the €12 selling price is below your target.'):t('Nessun fornitore copre da solo gli 8 pezzi con questa riserva.','Neither supplier can fill the order alone with this buffer.');
+    $('#switch').textContent=alt?t('Ripristina riserva di 2','Reset buffer to 2'):t('Riduci la riserva a 1 →','Try a buffer of 1 →');
+    if(!alt&&reserve!==2)$('#switch').textContent=t('Prova una riserva di 1','Try a buffer of 1');
+    $('#switch').onclick=()=>{$('#query').value='';$('#filter').value='0';$('#reserve').value=alt?2:1;calculate()};
+  }
+  $('#tag').textContent=example?t('Esempio sintetico · modifica le regole','Sample data · adjust the rules'):tables.length?t('Dati locali','Local data'):'';
+  const [key,n,filename]=error.split(':');
+  $('#err').textContent=error?((filename?filename+' · ':'')+(msg[key]||msg.encoding)+(n?' '+n:'')):'';
+  $('#buy').disabled=!good;$('#report').disabled=!total;
+  const m=$('.metrics');m.replaceChildren();
+  for(const [a,b] of [[total,t('Voci','Entries')],[good,t('Proponibili','Eligible')],[total-good,t('Da verificare','Review')]]){
+    const c=el('div');c.append(el('b',a),b);m.append(c);
+  }
+  const q=$('#query').value.toLowerCase(),f=$('#filter').value;
+  const rows=results.filter(r=>r.sku.toLowerCase().includes(q)&&(f==='0'||(r.state==='ready')===(f==='1')));
+  const body=$('tbody');body.replaceChildren();
+  for(const r of rows.slice(page*50,page*50+50)){
+    const row=el('tr'),best=r.best;
+    for(const text of [r.sku||'—',!best||r.state==='tie'?'—':tables[best.i].name,fmt(best?.price/100||null),r.state==='tie'?'—':r.available??'—',r.margin!=null?fmt(r.margin,2)+'%':'—'])row.append(el('td',text));
+    const td=el('td'),status=el('span',msg[r.state]);status.className=r.state==='ready'?'ok':'';td.append(status);row.append(td);
+    const cell=el('td'),b=el('button',t('Dettagli','Details'));b.setAttribute('aria-expanded','false');
+    b.onclick=()=>{
+      if(b.getAttribute('aria-expanded')==='true'){row.nextElementSibling.remove();b.setAttribute('aria-expanded','false');return}
+      const extra=el('tr'),content=el('td');content.colSpan=7;extra.className='more';
+      for(const x of r.refs)content.append(el('div',tables[x.i].name+' · '+t('riga ','line ')+x.line+' · '+(x.error?msg[x.error]:fmt(x.price/100)+' € × '+x.qty+' '+t('pz','units'))));
+      extra.append(content);row.after(extra);b.setAttribute('aria-expanded','true');
+    };
+    cell.append(b);row.append(cell);body.append(row);
+  }
+  $('#page').textContent=rows.length?(1+50*page)+'–'+Math.min(rows.length,50*(page+1))+' / '+rows.length:t('Nessun risultato','No results');
+  $('#prev').disabled=!page;$('#next').disabled=rows.length<=50*(page+1);
+}
+function calculate(){
+  page=0;results=[];error='';
+  if(tables.length)try{results=Listini.compare(tables,$('#margin').valueAsNumber,$('#reserve').valueAsNumber)}catch(e){error=e.message}
+  display();
+}
+function reset(load){
+  seq++;example=load;tables=[];$('#query').value='';$('#filter').value='0';$('#shop').value='';$('#vendors').value='';
+  $('#margin').value='25';$('#reserve').value='2';$('#use').disabled=false;
+  if(load)tables=sample.map(([name,text],i)=>({name,...Listini.parse(text,i>0)}));
+  $('#uploads').open=!load;sourceUI();calculate();
+}
+$('#lang').onchange=e=>{lang=Number(e.target.value==='en');labels();sourceUI();display()};
+$('#sample').onclick=()=>reset(true);$('#clear').onclick=()=>reset(false);
+$('#margin').oninput=$('#reserve').oninput=calculate;
+$('#query').oninput=$('#filter').onchange=()=>{page=0;display()};
+$('#prev').onclick=()=>{page--;display()};$('#next').onclick=()=>{page++;display()};
+labels();reset(true);
+})();
+</script></html>

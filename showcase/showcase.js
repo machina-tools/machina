@@ -18,7 +18,7 @@ function renderSelection() {
   }
   let visible = 0;
   for (const p of projects) {
-    p.hidden = (type !== 'all' && type !== p.dataset.category) || (lang !== 'all' && lang !== p.dataset.language);
+    p.hidden = (type !== 'all' && type !== p.dataset.category) || (lang !== 'all' && !p.dataset.language.split('-').includes(lang));
     if (!p.hidden) visible++;
   }
   empty.hidden = visible > 0;
